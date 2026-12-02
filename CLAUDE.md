@@ -10,6 +10,13 @@ design system", "Components" and "Rules" sections. That file's "no build tools" 
 Astro **5.18** (pinned). Astro 7 needs Microsoft's Visual C++ Redistributable, which is not installed on this PC; once it is,
 `npm install astro@latest` can upgrade.
 
+## Viewing the site: http://localhost:8780
+
+The Windows task **"Medica localhost"** (runs at sign-in) starts `scripts/localhost-8780.ps1`, which runs this Astro site
+live at **http://localhost:8780** — the address the owner always uses. Save a file, refresh the browser, see the change.
+(Until 2 Dec 2026 that task served the old static folder.) Log: `scripts/localhost-8780.log`. Double-clicking the `.html`
+files in `src/site/pages` does NOT show the page (they are content only, no styles) — use localhost:8780.
+
 ## Commands (run in this folder, or double-click the .bat files)
 
 | | |
