@@ -1,9 +1,9 @@
 // Imports the static Medica site (Desktop\Medicawebsite) into this Astro project.
 //   node scripts/import-static.mjs [path-to-static-site]
 // For every page it writes
-//   src/content/pages/<slug>.json  — title, description, canonical, body class, stylesheets, scripts (in their original order)
-//   src/content/pages/<slug>.html  — what is inside <main>, untouched
-// and once: src/content/shell.json (favicon links + the #files-missing notice that start every page),
+//   src/site/pages/<slug>.json  — title, description, canonical, body class, stylesheets, scripts (in their original order)
+//   src/site/pages/<slug>.html  — what is inside <main>, untouched
+// and once: src/site/shell.json (favicon links + the #files-missing notice that start every page),
 // and copies assets/ + favicon.ico into public/. The shared head / header / footer / scripts live in src/layouts/Base.astro.
 // Safe to run again: it overwrites only what it writes. The 29 generated condition pages can still be rebuilt with the
 // PowerShell builder in the static site and then re-imported with this script.
@@ -12,7 +12,7 @@ import path from 'node:path';
 
 const SITE = process.argv[2] || 'C:/Users/HI/Desktop/Medicawebsite';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
-const OUT = path.join(ROOT, 'src/content/pages');
+const OUT = path.join(ROOT, 'src/site/pages');
 const SKIP = /backup|page-template/;
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -61,7 +61,7 @@ for (const file of pages) {
   fs.writeFileSync(path.join(OUT, slug + '.html'), main.replace(/^\n/, '').replace(/\s+$/, '\n'));
   summary.push(`${slug.padEnd(42)} css ${meta.css.length}  js ${meta.scripts.length}${meta.extraTail ? '  EXTRA TAIL' : ''}`);
 }
-fs.writeFileSync(path.join(ROOT, 'src/content/shell.json'), JSON.stringify(shell, null, 2) + '\n');
+fs.writeFileSync(path.join(ROOT, 'src/site/shell.json'), JSON.stringify(shell, null, 2) + '\n');
 
 // static files: assets/ and favicon.ico -> public/
 const copyDir = (from, to) => {
@@ -75,4 +75,4 @@ const copyDir = (from, to) => {
 copyDir(path.join(SITE, 'assets'), path.join(ROOT, 'public/assets'));
 fs.copyFileSync(path.join(SITE, 'favicon.ico'), path.join(ROOT, 'public/favicon.ico'));
 console.log(summary.join('\n'));
-console.log(`\nImported ${pages.length} pages into src/content/pages, assets into public/.`);
+console.log(`\nImported ${pages.length} pages into src/site/pages, assets into public/.`);

@@ -17,7 +17,7 @@ Astro **5.18** (pinned). Astro 7 needs Microsoft's Visual C++ Redistributable, w
 | `npm run dev` (Start Astro preview.bat) | live preview at http://localhost:4321 — pages reload as you save |
 | `npm run build` (Build site for upload.bat) | builds the finished site into `dist/` |
 | `npm run preview` | serves `dist/` at http://localhost:4322 to check the build |
-| `npm run import-static` | re-imports pages + assets from `Desktop\Medicawebsite` (overwrites src/content/pages and public/assets) |
+| `npm run import-static` | re-imports pages + assets from `Desktop\Medicawebsite` (overwrites src/site/pages and public/assets) |
 | `node scripts/compare.mjs` | after a build: checks every page in `dist/` against the static site |
 
 ## GitHub
@@ -41,10 +41,10 @@ astro.config.mjs            build.format 'file' (pages built as name.html), comp
 src/layouts/Base.astro      the shared skeleton of every page: head (title, description, canonical, theme colour,
                             favicons, Google Fonts, stylesheets), #files-missing notice, header + footer placeholders,
                             window.MEDICA_WP and the scripts, in order
-src/content/shell.json      favicon links + the #files-missing notice (used by Base.astro)
-src/content/pages/<p>.json  one page's settings: title, description, canonical, page (body data-page), bodyClass,
+src/site/shell.json      favicon links + the #files-missing notice (used by Base.astro)
+src/site/pages/<p>.json  one page's settings: title, description, canonical, page (body data-page), bodyClass,
                             css (stylesheets in order), preload, scripts ({ src, defer } in order)
-src/content/pages/<p>.html  what goes inside <main> for that page — the page's own content
+src/site/pages/<p>.html  what goes inside <main> for that page — the page's own content
 src/lib/pages.ts            reads all of the above
 src/pages/index.astro       the homepage (index.json + index.html)
 src/pages/[page].astro      every other page, built as <page>.html
@@ -57,19 +57,19 @@ The header, mega menu, footer and dynamic blocks are still drawn in the browser 
 
 ## Everyday edits
 
-- **Text / sections of a page**: edit `src/content/pages/<page>.html`.
-- **Title, description, stylesheets or scripts of a page**: edit `src/content/pages/<page>.json`.
+- **Text / sections of a page**: edit `src/site/pages/<page>.html`.
+- **Title, description, stylesheets or scripts of a page**: edit `src/site/pages/<page>.json`.
 - **Something on every page** (head tags, fonts, the scripts block): edit `src/layouts/Base.astro`.
 - **Styles / scripts / images**: `public/assets/…` (new page styles → `public/assets/css/custom.css`).
-- **New page**: add `src/content/pages/new-page.json` + `new-page.html` (copy a similar page's pair); it is built as
+- **New page**: add `src/site/pages/new-page.json` + `new-page.html` (copy a similar page's pair); it is built as
   `new-page.html` automatically. Add it to the menu in `public/assets/js/menu.js` / footer in `public/assets/js/data.js`.
 
 ## The 29 generated condition pages
 
 Their HTML was made by `Desktop\Medicawebsite\.claude\build-conditions.ps1` and imported here. Two ways to change them:
-1. Small edits: edit `src/content/pages/<condition>.html` directly here.
+1. Small edits: edit `src/site/pages/<condition>.html` directly here.
 2. Bigger / all-pages changes: change the PowerShell builder in the static site, rebuild there, then `npm run import-static`
-   here. **Careful:** importing overwrites every page in src/content/pages and the files in public/assets with the static
+   here. **Careful:** importing overwrites every page in src/site/pages and the files in public/assets with the static
    site's versions, so make edits in one place only. Until the builder is moved into Astro, the static site stays the
    source for those pages.
 

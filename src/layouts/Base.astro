@@ -1,8 +1,8 @@
 ---
 // The skeleton every Medica page shares: head (meta, favicons, Google Fonts, stylesheets), the #files-missing notice,
 // the header and footer placeholders (filled by site.js + menu.js from data.js) and the scripts, in this order.
-// A page passes its own settings in `meta` (see src/content/pages/<page>.json) and its content as the slot.
-import shell from '../content/shell.json';
+// A page passes its own settings in `meta` (see src/site/pages/<page>.json) and its content as the slot.
+import shell from '../site/shell.json';
 
 export interface Script { src: string; defer?: boolean }
 export interface PageMeta {
