@@ -20,6 +20,13 @@ Astro **5.18** (pinned). Astro 7 needs Microsoft's Visual C++ Redistributable, w
 | `npm run import-static` | re-imports pages + assets from `Desktop\Medicawebsite` (overwrites src/content/pages and public/assets) |
 | `node scripts/compare.mjs` | after a build: checks every page in `dist/` against the static site |
 
+## GitHub
+
+Private repo: https://github.com/anwarahmedkhan144-max/medica-website (branch `main`). Git + GitHub CLI are installed
+(`C:\Program Files\Git`, `C:\Program Files\GitHub CLI`); the PC is signed in as anwarahmedkhan144-max. Commits use the
+GitHub no-reply address. `node_modules/`, `dist/` and `.astro/` are not committed (`npm install` / `npm run build` recreate them).
+Save work with `git add -A`, `git commit -m "…"`, `git push`.
+
 ## Publishing
 
 `npm run build`, then upload **the contents of `dist/`** by FTP, exactly as the static folder was uploaded before
