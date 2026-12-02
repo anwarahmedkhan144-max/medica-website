@@ -529,6 +529,12 @@ main:has(> .msc-knee) { overflow-x: clip; }
 .cd-principle--art .ticks li { align-items: center; padding: 14px 18px; border-radius: 16px; background: rgba(9, 32, 56, .45); border: 1px solid rgba(127, 211, 247, .18);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform .4s cubic-bezier(.22, 1, .36, 1), border-color .4s, background .4s; }
 .cd-principle--art .ticks li:hover { transform: translateX(6px); border-color: rgba(127, 211, 247, .45); background: rgba(9, 32, 56, .6); }
+/* tick icons on the dark glass rows: a solid bright-blue circle with a white check and a soft glow (was dark blue on a faint circle) */
+.cd-principle--art .ticks li::before, .on-dark .cd-principle--art .ticks li::before {
+  width: 24px; height: 24px; margin-top: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 13px no-repeat,
+              linear-gradient(145deg, #4cc0f2, var(--plasma, #008ecf));
+  box-shadow: 0 0 0 3px rgba(76, 192, 242, .18), 0 0 14px rgba(76, 192, 242, .45); }
 .cd-principle__art img { opacity: .72; }
 
 /* ---------- "What to expect" (knee-surgery-alternative): clinic figures + recovery arc on glass cards ----------

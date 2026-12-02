@@ -171,7 +171,9 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
   transition: clip-path .7s var(--ease), visibility 0s .7s;
 }
 .menu-open .mobile-menu { clip-path: circle(150% at calc(100% - 44px) 40px); visibility: visible; transition: clip-path .7s var(--ease), visibility 0s; }
-.menu-open .site-header { color: var(--ink); background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* menu open: the header becomes a solid strip in the menu's own colour, so menu items scrolled up slide under it
+   (before, it was transparent and scrolled items showed through behind the logo and the close button) */
+.menu-open .site-header { color: var(--ink); background: var(--bone); border-bottom-color: var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 10px 24px -18px rgba(11, 42, 69, .35); }
 .mobile-menu nav a {
   display: flex; align-items: baseline; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line);
   font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(1.8rem, 7.5vw, 2.4rem); letter-spacing: -.01em; line-height: 1.1;
