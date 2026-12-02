@@ -1,6 +1,7 @@
 
-    <!-- HERO: scroll-driven photo + X-ray knee (assets/knee-hero/ — see embed/README-knee-hero.md) -->
-    <section class="msc-knee msc-knee--glass msc-knee--still" style="--still-x:74%" data-msc-knee aria-labelledby="msc-knee-title">
+    <!-- HERO: live 3D hip joint (assets/js/hip-joint-3d.js, models assets/models/hip-parts.bin); knee-hero.js pins the banner and
+         runs the three text steps; the still image shows until the 3D is ready (and stays if 3D can't run) -->
+    <section class="msc-knee msc-knee--glass" data-msc-knee data-glass3d data-module="assets/js/hip-joint-3d.js?v=2" data-assets="assets/knee-hero/" aria-labelledby="msc-knee-title">
       <div class="msc-knee__pin">
         <div class="msc-knee__bg" aria-hidden="true">
           <i style="--x:6%;--y:18%;--s:120px;--t:19s;--dx:30px;--dy:-50px"></i><i style="--x:22%;--y:70%;--s:60px;--t:15s;--dx:-20px;--dy:-30px"></i>
@@ -11,7 +12,7 @@
 
         <div class="msc-knee__stage">
           <div class="msc-knee__photos"><img class="msc-knee__glassimg" src="assets/img/cond/osteoarthritis-treatment/hero-3d.webp" width="1425" height="900" alt="Hero image: a glowing blue 3D X-ray view of the hip joint, with thinning, cracked cartilage on the ball of the hip highlighted in red" fetchpriority="high" decoding="async"><canvas class="msc-knee__glass" data-glass-view="hero" aria-hidden="true"></canvas></div>
-          <div class="msc-knee__labels msc-knee__labels--glass" aria-hidden="true"><svg class="msc-knee__lines"></svg></div>
+          <div class="msc-knee__labels msc-knee__labels--glass" aria-hidden="true"><svg class="msc-knee__lines"></svg><span class="msc-knee__tag" data-glass-label="joint">Ball &amp; socket (worn cartilage)</span><span class="msc-knee__tag" data-glass-label="labrum">Labrum</span><span class="msc-knee__tag" data-glass-label="tendons">Gluteal tendons</span><span class="msc-knee__tag" data-glass-label="bursa">Trochanteric bursa</span><span class="msc-knee__tag" data-glass-label="flexors">Hip flexors</span></div>
         </div>
 
         <div class="msc-knee__copy">
@@ -65,6 +66,7 @@
         <a href="#problems">Common problems</a>
         <a href="#conventional">Conventional care</a>
         <a href="#regenerative">Regenerative therapy</a>
+        <a href="#recovery">What to expect</a>
         <a href="#details">In detail</a>
         <a href="#candidate">Am I a candidate?</a>
       </div></div>
@@ -140,18 +142,22 @@
         <div class="cd-bento">
           <article class="cd-bx cd-bx--hinge cd-bx--tear reveal">
             <div class="cd-bx__head"><span class="cd-bx__tag">01 · How it develops</span><h3>Cartilage thins and cracks</h3><p>In osteoarthritis the cartilage covering the ball of the hip roughens, cracks and wears away, and the joint becomes inflamed.</p></div>
-            <div class="cd-tear cd-tear--still">
-              <img class="cd-tear__still" src="assets/img/cond/osteoarthritis-treatment/cause-3d.webp" alt="How it happens: a 3D close-up of the hip showing thinning, cracked cartilage on the ball of the hip in red" width="1000" height="700" loading="lazy">
+            <!-- live 3D: cartilage on the ball of the hip thins and roughens, bone surfaces rub, the joint turns red
+                 (assets/js/hip-wear-3d.js, loaded by condition.js [data-glass3d]; the still shows until it is ready, or if 3D can't run) -->
+            <div class="cd-tear cd-tear--hip" data-glass3d data-module="assets/js/hip-wear-3d.js?v=2" data-assets="assets/knee-hero/">
+              <img class="cd-tear__still" src="assets/img/cond/osteoarthritis-treatment/cause-3d.webp" alt="" width="1000" height="700" loading="lazy">
+              <canvas class="cd-tear__canvas" aria-hidden="true"></canvas>
               <div class="cd-tear__read">
-                <p class="cd-tear__deg cd-tear__deg--word" aria-hidden="true"><b>Gradual wear</b><small>The cause</small></p>
+                <p class="cd-tear__deg" aria-hidden="true"><b data-twist>100</b><span>%</span><small>cartilage thickness</small></p>
                 <ol class="cd-tear__steps" aria-label="Cartilage thins and cracks">
-                  <li style="--i:0"><i>1</i><span>Smooth, healthy cartilage</span></li>
-                  <li style="--i:1"><i>2</i><span>The surface roughens</span></li>
-                  <li style="--i:2"><i>3</i><span>Cracks and thin patches</span></li>
-                  <li style="--i:3" class="cd-tear__torn"><i>4</i><span>Inflamed, stiff joint</span></li>
+                  <li data-phase="1"><i>1</i><span>Smooth, healthy cartilage</span></li>
+                  <li data-phase="2"><i>2</i><span>The surface roughens</span></li>
+                  <li data-phase="3"><i>3</i><span>Cracks and thin patches</span></li>
+                  <li data-phase="4" class="cd-tear__torn"><i>4</i><span>Inflamed, stiff joint</span></li>
                 </ol>
               </div>
               <span class="cd-tear__flag" aria-hidden="true">Cartilage wear</span>
+              <p class="sr-only">Animation: a close-up of the hip's ball and socket. Smooth, healthy cartilage covers the joint; over time it roughens and thins; cracks and thin patches let the bone surfaces rub; then the joint glows red, inflamed and stiff.</p>
             </div>
             <div class="cd-bx__meta"><b>Gradual wear</b><span>Osteoarthritis develops over years, not overnight</span></div>
           </article>
@@ -246,6 +252,31 @@
     <!-- HOW IT WORKS: animated draw → spin → concentrate → inject (data-prp, rendered by site.js) -->
     <section class="section section--sand cd-prp">
       <div class="container"><div data-prp></div></div>
+    </section>
+
+    <!-- WHAT TO EXPECT: clinic figures (same as the homepage) + the recovery arc (wording from approach.html);
+         same block as knee-surgery-alternative (styles: condition-modern.css .cd-recovery) -->
+    <section class="section cd-recovery" id="recovery" data-cd-section>
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">What to expect</span><h2 class="h2">Healing takes time. <em>Here is the typical arc.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">It is your own body doing the healing, so the timeline is individual. This is what many patients experience after a hip treatment.</p>
+        </div>
+        <div class="cd-recovery__stats">
+          <div class="cd-recovery__stat reveal"><b><span data-count="6000">6,000</span><sup>+</sup></b><span>patients treated</span></div>
+          <div class="cd-recovery__stat reveal" style="--d:.08s"><b><span data-count="10000">10,000</span><sup>+</sup></b><span>treatments completed</span></div>
+          <div class="cd-recovery__stat reveal" style="--d:.16s"><b><span data-count="10">10</span><sup>+</sup></b><span>years of experience</span></div>
+        </div>
+        <ol class="cd-recovery__line" data-progress="h">
+          <li class="cd-recovery__fill" aria-hidden="true"><i></i></li>
+          <li class="cd-recovery__step reveal" data-step-on><small>Day 0</small><b>Treatment day</b><span>Outpatient procedure of up to two hours, under local anaesthetic. Home the same day.</span></li>
+          <li class="cd-recovery__step reveal" data-step-on style="--d:.08s"><small>2 weeks</small><b>Take it easy</b><span>Avoid long walks. Office workers can usually return to work straight away.</span></li>
+          <li class="cd-recovery__step reveal" data-step-on style="--d:.16s"><small>30 days</small><b>Early signs</b><span>The point where patients could start to notice improvement.</span></li>
+          <li class="cd-recovery__step reveal" data-step-on style="--d:.24s"><small>1–3 months</small><b>Steady progress</b><span>Many patients report marked improvement in their joint.</span></li>
+          <li class="cd-recovery__step reveal" data-step-on style="--d:.32s"><small>6 months</small><b>Full effect</b><span>The full effect of treatment, especially for joint interventions.</span></li>
+        </ol>
+        <p class="cd-recovery__note small reveal">Individual results vary and cannot be guaranteed. Your consultant will explain what to expect in your case.</p>
+      </div>
     </section>
 
     <!-- INSURANCE -->
