@@ -74,6 +74,12 @@
     W = pin.clientWidth || innerWidth; H = pin.clientHeight || innerHeight; mobile = W <= 820;
     base = (mobile ? .62 : .86) * H / 1509;                       // the person's height on screen at the start
     V.home = { cx: 511, cy: 761, z: 1, ax: mobile ? .5 : .68, ay: mobile ? .37 : .55 };
+    // phones / tablets: the fixed header covers the top of the banner, so the figure starts just below it
+    // (otherwise the head was cut off under the logo bar); 761 = the figure's centre, in photo pixels from the top
+    if (mobile) {
+      var hdrEl = document.querySelector("[data-site-header]"), hdr = hdrEl ? hdrEl.offsetHeight : 72;
+      V.home.ay = Math.max(V.home.ay, (hdr + 14 + base * 761) / H);
+    }
     V.knee = { cx: KNEE[0], cy: KNEE[1], z: mobile ? 2.7 : 3.1, ax: mobile ? .5 : .71, ay: mobile ? .36 : .52 };
     PARTS.forEach(function (pt) { if (pt.tag) { pt.tw = pt.tag.offsetWidth; pt.th = pt.tag.offsetHeight; } });
     if (svg) svg.setAttribute("viewBox", "0 0 " + W + " " + H);
