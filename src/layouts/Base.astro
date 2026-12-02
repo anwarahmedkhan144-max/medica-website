@@ -34,6 +34,7 @@ const { meta } = Astro.props as { meta: PageMeta };
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
   {meta.css.map((href) => <link rel="stylesheet" href={href}>)}
+  <noscript><style>[data-glass3d] :is(.msc-knee__glassimg, .cd-tear__still, .cd-mfn__still) { opacity: 1 !important; }</style></noscript>
 </head>
 <body data-page={meta.page || undefined} class={meta.bodyClass || undefined}>
   <Fragment set:html={shell.preMain} />

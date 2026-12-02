@@ -579,3 +579,7 @@ main:has(> .msc-knee) { overflow-x: clip; }
   .cd-recovery__step::before { left: 20px; top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .cd-recovery__step, .cd-recovery__fill i { transition: none; } .cd-recovery__step.is-on { transform: none; } }
+
+/* ---------- live 3D: keep the placeholder stills hidden while the 3D loads, so a refresh never flashes the still before the
+   3D appears. condition.js adds .glass-off when 3D can't run (or is too slow), which brings the stills back. ---------- */
+[data-glass3d]:not(.is-3d):not(.glass-off) :is(.msc-knee__glassimg, .cd-tear__still, .cd-mfn__still) { opacity: 0 !important; animation: none; }

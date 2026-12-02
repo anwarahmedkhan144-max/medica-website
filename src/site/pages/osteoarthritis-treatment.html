@@ -1,7 +1,7 @@
 
-    <!-- HERO: live 3D hip joint (assets/js/hip-joint-3d.js, models assets/models/hip-parts.bin); knee-hero.js pins the banner and
+    <!-- HERO: live 3D hologram hip (assets/js/hip-oa-hero-3d.js, models assets/models/hip-parts.bin); knee-hero.js pins the banner and
          runs the three text steps; the still image shows until the 3D is ready (and stays if 3D can't run) -->
-    <section class="msc-knee msc-knee--glass" data-msc-knee data-glass3d data-module="assets/js/hip-joint-3d.js?v=2" data-assets="assets/knee-hero/" aria-labelledby="msc-knee-title">
+    <section class="msc-knee msc-knee--glass" data-msc-knee data-glass3d data-module="assets/js/hip-oa-hero-3d.js?v=1" data-assets="assets/knee-hero/" aria-labelledby="msc-knee-title">
       <div class="msc-knee__pin">
         <div class="msc-knee__bg" aria-hidden="true">
           <i style="--x:6%;--y:18%;--s:120px;--t:19s;--dx:30px;--dy:-50px"></i><i style="--x:22%;--y:70%;--s:60px;--t:15s;--dx:-20px;--dy:-30px"></i>
@@ -142,9 +142,9 @@
         <div class="cd-bento">
           <article class="cd-bx cd-bx--hinge cd-bx--tear reveal">
             <div class="cd-bx__head"><span class="cd-bx__tag">01 · How it develops</span><h3>Cartilage thins and cracks</h3><p>In osteoarthritis the cartilage covering the ball of the hip roughens, cracks and wears away, and the joint becomes inflamed.</p></div>
-            <!-- live 3D: cartilage on the ball of the hip thins and roughens, bone surfaces rub, the joint turns red
-                 (assets/js/hip-wear-3d.js, loaded by condition.js [data-glass3d]; the still shows until it is ready, or if 3D can't run) -->
-            <div class="cd-tear cd-tear--hip" data-glass3d data-module="assets/js/hip-wear-3d.js?v=2" data-assets="assets/knee-hero/">
+            <!-- live 3D: a cut-away block of the cartilage surface — smooth, then rough, cracked and thin, then inflamed red
+                 (assets/js/hip-oa-wear-3d.js, loaded by condition.js [data-glass3d]; the still shows until it is ready, or if 3D can't run) -->
+            <div class="cd-tear cd-tear--hip" data-glass3d data-module="assets/js/hip-oa-wear-3d.js?v=1" data-assets="assets/knee-hero/">
               <img class="cd-tear__still" src="assets/img/cond/osteoarthritis-treatment/cause-3d.webp" alt="" width="1000" height="700" loading="lazy">
               <canvas class="cd-tear__canvas" aria-hidden="true"></canvas>
               <div class="cd-tear__read">
@@ -157,7 +157,7 @@
                 </ol>
               </div>
               <span class="cd-tear__flag" aria-hidden="true">Cartilage wear</span>
-              <p class="sr-only">Animation: a close-up of the hip's ball and socket. Smooth, healthy cartilage covers the joint; over time it roughens and thins; cracks and thin patches let the bone surfaces rub; then the joint glows red, inflamed and stiff.</p>
+              <p class="sr-only">Animation: a cut-away close-up of the cartilage on the ball of the hip, sitting on bone. The surface starts smooth and glossy with joint fluid gliding over it; it roughens and dulls; cracks and thin patches open and flakes break off; then the cracks and the bone below glow red as inflammatory cells float up.</p>
             </div>
             <div class="cd-bx__meta"><b>Gradual wear</b><span>Osteoarthritis develops over years, not overnight</span></div>
           </article>
@@ -170,8 +170,9 @@
             <div class="cd-wear__row">
               <div class="cd-bx__head"><span class="cd-bx__tag">03 · Wear</span><h3>Wears over time</h3><p>Injury, extra body weight and repeated impact can wear the cartilage and labrum.</p></div>
               <div class="cd-wear-photo cd-wear3d cd-wearimg">
-                <div class="cd-wearimg__stage"><img class="is-h" src="assets/img/area-hip.webp" alt="" width="900" height="1118" loading="lazy"><img class="is-w cd-xfilter" src="assets/img/area-hip.webp" alt="" width="900" height="1118" loading="lazy"></div>
-                <span class="cd-wear3d__state" aria-hidden="true"><span class="is-h">
+                <!-- the site owner's pictures: moderate hip osteoarthritis cross-fading to severe (cartilage breaking down, red and inflamed) -->
+                <div class="cd-wearimg__stage"><img class="is-h" src="assets/img/cond/osteoarthritis-treatment/hip-oa-moderate.webp" alt="Moderate hip osteoarthritis: the ball of the hip with thinning cartilage and early redness at its edge" width="887" height="887" loading="lazy"><img class="is-w" src="assets/img/cond/osteoarthritis-treatment/hip-oa-severe.webp" alt="Severe hip osteoarthritis: rough, broken-down cartilage on the ball and socket, red and inflamed" width="887" height="887" loading="lazy"></div>
+                <span class="cd-wear3d__state" aria-hidden="true"><span class="is-h">Moderate osteoarthritis</span><span class="is-w">Severe osteoarthritis</span></span>
               </div>
             </div>
             <ul class="cd-chips"><li>Injury &amp; sport</li><li>Extra body weight</li><li>Repeated impact</li></ul>
@@ -221,7 +222,7 @@
             <div class="cd-option"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2l4 4M14 6l4 4M5 15l-3 7 7-3 10-10-4-4z"/></svg></i><div><h3>Steroid injections</h3><p>Corticosteroid injections can give short-term relief, often for one to three weeks, and can have both local and wider side effects.</p><span class="cd-flag">Relief may last 1–3 weeks</span></div></div>
           </div>
           <figure class="cd-optvisual reveal" style="--d:.1s">
-            <div class="cd-optvisual__photo"><img src="assets/img/cond/osteoarthritis-treatment/treatment.jpg" alt="Treatment options: An older woman standing with her hand pressed to her aching hip" width="1000" height="1500" style="object-position:60% 50%" loading="lazy" decoding="async"></div>
+            <div class="cd-optvisual__photo"><img src="assets/img/cond/osteoarthritis-treatment/treatment-couple.jpg" alt="Treatment options: an older man holding his aching hip while a woman steadies him at home" width="2000" height="1412" style="object-position:64% 40%" loading="lazy" decoding="async"></div>
           </figure>
         </div>
       </div>

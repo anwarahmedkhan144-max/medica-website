@@ -176,8 +176,10 @@
     const load = () => import(new URL(el.getAttribute("data-module"), document.baseURI).href)
       .then((m) => m.mount(el))
       .catch((err) => { off(); if (window.console) console.warn("[glass-3d] 3D unavailable, keeping the images:", err); });
-    // a placeholder still is already showing, so start fetching straight away rather than after the whole page has loaded
+    // the stills stay hidden while the 3D loads (condition-modern.css); start fetching straight away, and fall back to the
+    // stills if the 3D still is not ready after 10 s (slow connection)
     load();
+    setTimeout(() => { if (!el.classList.contains("is-3d")) off(); }, 10000);
   });
 
   /* ---------- anatomy: cards <-> figure ---------- */
