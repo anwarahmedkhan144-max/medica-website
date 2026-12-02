@@ -1,0 +1,11 @@
+---
+// Every other page (built as <page>.html): its settings and content come from src/content/pages/<page>.json + .html
+import Base from '../layouts/Base.astro';
+import { pages, type SitePage } from '../lib/pages';
+
+export function getStaticPaths() {
+  return pages.filter((p) => p.slug !== 'index').map((p) => ({ params: { page: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: SitePage };
+---
+<Base meta={p.meta}><Fragment set:html={p.body} /></Base>

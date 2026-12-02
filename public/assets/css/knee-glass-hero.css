@@ -1,0 +1,35 @@
+/* Knee-page banner with the 3D glass runner instead of the jogger photo (.msc-knee--glass; the 3D is assets/js/glass-knee-3d.js,
+   loaded by condition.js). Same rules as the glass block in condition-modern.css, for pages that don't use the modern theme
+   (knee-surgery-alternative.html). */
+.msc-knee--glass .msc-knee__photos { position: absolute; inset: 0; }
+/* the still image sits on a navy backdrop on the pinned layer itself (the sticky pin is its own layer) */
+.msc-knee--glass .msc-knee__stage { z-index: auto; }
+.msc-knee--glass .msc-knee__pin { background: radial-gradient(120% 90% at 70% 30%, #13406a 0%, #0b2a45 55%, #071e33 100%); }
+/* the still of the glass figure shows at once, framed like the 3D (figure at 68% across), so the cross-fade has no jump */
+.msc-knee--glass .msc-knee__glassimg { position: absolute; top: 0; left: 68%; height: 100%; width: auto; max-width: none; transform: translateX(-68%);
+  opacity: 1; transition: opacity 1.2s cubic-bezier(.22, 1, .36, 1); pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent calc(var(--header-h, 80px) - 10px), #000 calc(var(--header-h, 80px) + 90px));
+  mask-image: linear-gradient(180deg, transparent 0, transparent calc(var(--header-h, 80px) - 10px), #000 calc(var(--header-h, 80px) + 90px)); }
+.msc-knee--glass .msc-knee__glass { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s cubic-bezier(.22, 1, .36, 1);
+  /* soft fade under the site header, so the figure never looks chopped off at the top */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent calc(var(--header-h, 80px) - 10px), #000 calc(var(--header-h, 80px) + 90px));
+  mask-image: linear-gradient(180deg, transparent 0, transparent calc(var(--header-h, 80px) - 10px), #000 calc(var(--header-h, 80px) + 90px)); }
+.msc-knee--glass.is-3d .msc-knee__glass { opacity: 1; }
+.msc-knee--glass.is-3d .msc-knee__glassimg { opacity: 0; }
+/* no JS / reduced motion: knee-hero.css stacks the banner; show the still image under the text */
+.msc-knee--glass:not(.msc-knee--js) .msc-knee__photos { position: relative; inset: auto; width: min(440px, 86%); margin: 0 auto; overflow: hidden; aspect-ratio: 3 / 4; }
+.msc-knee--glass:not(.msc-knee--js) .msc-knee__glassimg { -webkit-mask-image: none; mask-image: none; }
+.msc-knee--glass:not(.msc-knee--js) .msc-knee__glass { display: none; }
+/* intro text moved out of the banner: a band that continues the navy hero (same as condition-modern.css) */
+.cd-introband { position: relative; background: linear-gradient(180deg, #071e33 0%, #0b2a45 100%); color: #fff;
+  padding: clamp(40px, 6vw, 76px) 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.cd-introband__in { position: relative; max-width: 880px; margin: 0 auto; padding-left: clamp(22px, 3vw, 34px); }
+.cd-introband__mark { position: absolute; left: 0; top: .35em; bottom: .35em; width: 2px; border-radius: 2px;
+  background: linear-gradient(180deg, #7fd3f7, #4cc0f2 60%, transparent); box-shadow: 0 0 14px rgba(76, 192, 242, .6); }
+.cd-introband p { margin: 0; font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.5; letter-spacing: -.005em; color: rgba(255, 255, 255, .9); text-wrap: pretty; }
+.cd-introband p + p { margin-top: 14px; }
+.cd-introband a { color: #7fd3f7; }
+@media (max-width: 820px) {
+  .msc-knee--glass.msc-knee--js .msc-knee__glassimg { left: 50%; }   /* the 3D centres the figure on phones */
+}

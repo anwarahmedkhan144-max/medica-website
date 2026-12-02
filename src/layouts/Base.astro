@@ -1,0 +1,49 @@
+---
+// The skeleton every Medica page shares: head (meta, favicons, Google Fonts, stylesheets), the #files-missing notice,
+// the header and footer placeholders (filled by site.js + menu.js from data.js) and the scripts, in this order.
+// A page passes its own settings in `meta` (see src/content/pages/<page>.json) and its content as the slot.
+import shell from '../content/shell.json';
+
+export interface Script { src: string; defer?: boolean }
+export interface PageMeta {
+  title: string;
+  description: string;
+  canonical?: string;
+  themeColor?: string;
+  page?: string;           // body data-page
+  bodyClass?: string;      // e.g. "pg-modern" on the modern condition pages
+  css: string[];           // stylesheets, in order
+  preload?: string[];      // images to preload (homepage hero poster)
+  scripts: Script[];       // scripts after </main>, in order
+  extraTail?: string;      // anything else a page had after </main> (none at the moment)
+}
+const { meta } = Astro.props as { meta: PageMeta };
+---
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{meta.title}</title>
+  <meta name="description" content={meta.description}>
+  {meta.canonical && <link rel="canonical" href={meta.canonical}>}
+  <meta name="theme-color" content={meta.themeColor || '#0b2a45'}>
+  <Fragment set:html={shell.icons} />
+  {(meta.preload || []).map((href) => <link rel="preload" as="image" href={href}>)}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  {meta.css.map((href) => <link rel="stylesheet" href={href}>)}
+</head>
+<body data-page={meta.page || undefined} class={meta.bodyClass || undefined}>
+  <Fragment set:html={shell.preMain} />
+  <header data-site-header></header>
+  <main>
+    <slot />
+  </main>
+  <footer data-site-footer></footer>
+  <script is:inline>window.MEDICA_WP = { static: true };</script>
+  {meta.scripts.map((s) => s.defer ? <script is:inline src={s.src} defer></script> : <script is:inline src={s.src}></script>)}
+  {meta.extraTail && <Fragment set:html={meta.extraTail} />}
+</body>
+</html>

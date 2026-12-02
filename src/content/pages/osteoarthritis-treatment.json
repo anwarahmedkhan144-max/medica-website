@@ -1,0 +1,50 @@
+{
+  "title": "Best Treatment for Hip Arthritis Without Surgery | Ireland & India",
+  "description": "Looking for hip arthritis treatment? At Medica, we offer the best treatment for hip arthritis without surgery in Ahmedabad (India) & Ireland. opt for the best hip arthritis stem cell treatment.",
+  "canonical": "https://medicastemcells.com/osteoarthritis-treatment/",
+  "themeColor": "#0b2a45",
+  "page": "osteoarthritis-treatment",
+  "bodyClass": "pg-modern",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/condition.css",
+    "assets/knee-hero/knee-hero.css",
+    "assets/css/custom.css",
+    "assets/css/condition-modern.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/condition.js",
+      "defer": false
+    },
+    {
+      "src": "assets/knee-hero/knee-hero.js",
+      "defer": true
+    }
+  ]
+}

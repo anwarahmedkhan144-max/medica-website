@@ -1,0 +1,43 @@
+{
+  "title": "Results, patient stories & research — Medica Stem Cells",
+  "description": "Patient testimonials and published research behind Medica Stem Cells' non-surgical regenerative treatments.",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "results",
+  "bodyClass": "",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/custom.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/testimonials.js",
+      "defer": false
+    }
+  ]
+}

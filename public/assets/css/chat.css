@@ -1,0 +1,160 @@
+/* Chat widget (assets/js/chat.js): launcher + panel with "Chat" and "Request a callback" tabs.
+   Uses the design tokens from site.css. */
+.mchat { --mc-w: 400px; position: fixed; right: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2vw, 28px); z-index: 90; font-family: var(--sans); }
+
+/* ---------- launcher ---------- */
+.mchat__launch { position: relative; display: flex; align-items: center; gap: 0; height: 60px; padding: 0 0 0 0; margin-left: auto; border-radius: 999px; background: var(--ink); color: #fff; box-shadow: 0 18px 40px -14px rgba(11, 42, 69, .65), inset 0 0 0 1px rgba(255, 255, 255, .08); transition: transform .5s var(--ease-out), box-shadow .4s, background .3s; }
+.mchat__launch:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -14px rgba(0, 121, 181, .7), inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.mchat__launch-icon { position: relative; width: 60px; height: 60px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--plasma); color: var(--ink); }
+.mchat__launch-icon::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--plasma); animation: mchat-pulse 2.6s var(--ease-out) infinite; }
+.mchat__launch-icon svg { position: absolute; width: 24px; height: 24px; transition: transform .45s var(--ease-out), opacity .3s; }
+.mchat__launch-icon .is-close { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.mchat__launch-label { max-width: 0; overflow: hidden; white-space: nowrap; font-weight: 700; font-size: .92rem; opacity: 0; transition: max-width .6s var(--ease-out), opacity .4s, padding .6s var(--ease-out); }
+.mchat__launch:hover .mchat__launch-label, .mchat.is-nudge .mchat__launch-label { max-width: 260px; opacity: 1; padding: 0 22px 0 14px; }
+.mchat__launch { flex-direction: row-reverse; }
+.mchat__badge { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #e5484d; color: #fff; font: 700 .7rem/20px var(--sans); text-align: center; font-style: normal; box-shadow: 0 0 0 3px var(--bone); }
+.mchat.is-open .mchat__launch-icon .is-chat { opacity: 0; transform: rotate(90deg) scale(.6); }
+.mchat.is-open .mchat__launch-icon .is-close { opacity: 1; transform: none; }
+.mchat.is-open .mchat__launch-icon::after { animation: none; opacity: 0; }
+.mchat.is-open .mchat__launch-label { max-width: 0; opacity: 0; padding: 0; }
+@keyframes mchat-pulse { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.45); opacity: 0; } }
+
+/* ---------- panel ---------- */
+.mchat__panel { position: absolute; right: 0; bottom: 76px; width: min(var(--mc-w), calc(100vw - 28px)); height: min(640px, calc(100vh - 130px)); height: min(640px, calc(100dvh - 130px)); display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--paper); box-shadow: 0 40px 80px -30px rgba(11, 42, 69, .55), 0 0 0 1px rgba(11, 42, 69, .06); transform-origin: calc(100% - 30px) 100%; opacity: 0; transform: translateY(16px) scale(.96); transition: opacity .3s, transform .45s var(--ease-out); }
+.mchat.is-open .mchat__panel { opacity: 1; transform: none; }
+.mchat__panel[hidden] { display: none; }
+
+.mchat__head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 18px 16px 20px; background: var(--ink); color: #fff; overflow: hidden; isolation: isolate; }
+.mchat__head::before { content: ''; position: absolute; z-index: -1; width: 260px; height: 260px; right: -80px; top: -150px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 142, 207, .5), rgba(0, 142, 207, 0)); }
+.mchat__who { display: flex; align-items: center; gap: 12px; }
+.mchat__who b { display: block; font-family: var(--display); font-weight: var(--display-weight); font-size: 1.2rem; letter-spacing: .01em; }
+.mchat__who small { display: flex; align-items: center; gap: 7px; font-size: .76rem; color: rgba(255, 255, 255, .65); }
+.mchat__who small i { width: 7px; height: 7px; border-radius: 50%; background: #3ddc97; box-shadow: 0 0 0 3px rgba(61, 220, 151, .2); }
+.mchat__avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--plasma), var(--plasma-deep)); color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .1); }
+.mchat__avatar svg { width: 20px; height: 20px; }
+.mchat__x { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: rgba(255, 255, 255, .8); transition: background .3s, color .3s, transform .4s var(--ease-out); }
+.mchat__x:hover { background: rgba(255, 255, 255, .1); color: #fff; transform: rotate(90deg); }
+.mchat__x svg { width: 18px; height: 18px; }
+
+/* tabs */
+.mchat__tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 12px 14px 0; padding: 4px; border-radius: 999px; background: var(--bone); flex: none; }
+.mchat__tab { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; height: 38px; padding: 0 10px; border-radius: 999px; font-weight: 700; font-size: .84rem; color: var(--muted); white-space: nowrap; transition: color .3s, background .3s, box-shadow .3s; }
+.mchat__tab svg { width: 16px; height: 16px; flex: none; }
+.mchat__tab:hover { color: var(--ink); }
+/* the active tab is its own white pill, so it always sits inside its half of the track */
+.mchat__tab.is-active { color: var(--ink); background: var(--paper); box-shadow: 0 4px 12px -4px rgba(11, 42, 69, .25), 0 0 0 1px rgba(11, 42, 69, .04); }
+.mchat__tab:focus-visible { outline: 2px solid var(--plasma); outline-offset: 2px; }
+.mchat__tab-ink { display: none; }
+
+.mchat__body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.mchat__body[hidden] { display: none; }
+.mchat__body.is-active { animation: mchat-in .45s var(--ease-out); }
+@keyframes mchat-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- chat ---------- */
+.mchat__log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+.mchat__msg { max-width: 88%; padding: 12px 15px; border-radius: 18px; font-size: .9rem; line-height: 1.5; animation: mchat-msg .4s var(--ease-out); overflow-wrap: anywhere; }
+.mchat__msg p + p, .mchat__msg p + ul, .mchat__msg ul + p, .mchat__msg p + div, .mchat__msg div + p, .mchat__msg div + div, .mchat__msg p + .mchat__cta, .mchat__msg .mchat__cta + div { margin-top: 8px; }
+.mchat__msg--bot { align-self: flex-start; background: var(--bone); color: var(--text); border-bottom-left-radius: 6px; }
+.mchat__msg--user { align-self: flex-end; background: var(--plasma-deep); color: #fff; border-bottom-right-radius: 6px; }
+@keyframes mchat-msg { from { opacity: 0; transform: translateY(6px) scale(.98); } }
+.mchat__q { font-weight: 700; color: var(--ink); }
+.mchat__list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.mchat__list li { position: relative; padding-left: 16px; }
+.mchat__list li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--plasma); }
+.mchat__list span { color: var(--muted); font-size: .82rem; }
+.mchat__link { color: var(--plasma-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.mchat__meta { font-size: .8rem; color: var(--muted); }
+.mchat__meta a { color: var(--plasma-deep); }
+.mchat__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mchat__cta { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 999px; background: var(--plasma); color: #fff; font-weight: 700; font-size: .84rem; transition: background .3s, transform .4s var(--ease-out); }
+.mchat__cta:hover { background: var(--plasma-deep); transform: translateY(-2px); }
+.mchat__cta--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.mchat__cta--ghost:hover { background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.mchat__card { display: grid; gap: 6px; }
+.mchat__card a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--paper); color: var(--ink); font-weight: 700; transition: box-shadow .3s; }
+.mchat__card a:hover { box-shadow: inset 0 0 0 1.5px var(--plasma); }
+.mchat__card small { display: block; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.mchat__card svg, .mchat__clinic svg { width: 18px; height: 18px; flex: none; color: var(--plasma-deep); }
+.mchat__clinic { display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--paper); }
+.mchat__clinic + .mchat__clinic { margin-top: 6px; }
+.mchat__clinic b { display: block; color: var(--ink); }
+.mchat__clinic span { display: block; font-size: .8rem; color: var(--muted); }
+.mchat__clinic a { font-size: .84rem; font-weight: 700; color: var(--plasma-deep); }
+.mchat__typing { display: inline-flex; gap: 4px; padding: 4px 2px; }
+.mchat__typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: .4; animation: mchat-dot 1.1s infinite; }
+.mchat__typing i:nth-child(2) { animation-delay: .15s; }
+.mchat__typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes mchat-dot { 0%, 60%, 100% { transform: none; opacity: .35; } 30% { transform: translateY(-4px); opacity: .9; } }
+
+.mchat__chips { display: flex; gap: 8px; padding: 6px 16px 10px; overflow-x: auto; scrollbar-width: none; flex: none; mask-image: linear-gradient(90deg, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.mchat__chips::-webkit-scrollbar { display: none; }
+.mchat__chip { flex: none; height: 34px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 700; font-size: .8rem; transition: border-color .3s, background .3s, color .3s; }
+.mchat__chip:hover { border-color: var(--plasma); color: var(--plasma-deep); background: var(--plasma-soft); }
+.mchat__input { display: flex; align-items: center; gap: 8px; margin: 0 14px; padding: 6px 6px 6px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); flex: none; transition: border-color .3s, box-shadow .3s; }
+.mchat__input:focus-within { border-color: var(--plasma); box-shadow: 0 0 0 4px rgba(0, 142, 207, .14); }
+.mchat__input input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: .92rem; color: var(--text); padding: 8px 0; }
+.mchat__input button { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; transition: background .3s, transform .4s var(--ease-out); }
+.mchat__input button:hover { background: var(--plasma-deep); transform: translateX(2px); }
+.mchat__input button svg { width: 18px; height: 18px; }
+.mchat__note { padding: 8px 18px 12px; font-size: .7rem; color: var(--muted); text-align: center; flex: none; }
+
+/* ---------- callback form ---------- */
+.mchat__form, .mchat__done { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 18px 18px; }
+.mchat__form[hidden], .mchat__done[hidden] { display: none; }
+.mchat__intro { font-size: .86rem; color: var(--muted); margin-bottom: 14px; }
+.mchat__field { margin: 0 0 12px; padding: 0; border: 0; min-width: 0; }
+.mchat__field label, .mchat__field legend { display: block; margin-bottom: 6px; font-size: .78rem; font-weight: 700; color: var(--ink); padding: 0; }
+.mchat__field label span, .mchat__field legend span { font-weight: 500; color: var(--muted); }
+.mchat__field input, .mchat__field select, .mchat__field textarea { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper); font: inherit; font-size: .9rem; color: var(--text); transition: border-color .3s, box-shadow .3s; }
+.mchat__field textarea { resize: vertical; min-height: 72px; }
+.mchat__field input:focus, .mchat__field select:focus, .mchat__field textarea:focus { outline: 0; border-color: var(--plasma); box-shadow: 0 0 0 4px rgba(0, 142, 207, .14); }
+.mchat__field [aria-invalid="true"] { border-color: #e5484d; }
+.mchat__row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; }
+.mchat__picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.mchat__pick { position: relative; margin: 0 !important; cursor: pointer; }
+.mchat__pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.mchat__pick span { display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: 999px; border: 1.5px solid var(--line); font-size: .8rem; font-weight: 700; color: var(--ink); transition: border-color .3s, background .3s, color .3s; }
+.mchat__pick:hover span { border-color: var(--ink); }
+.mchat__pick input:checked + span { background: var(--plasma-soft); border-color: var(--plasma-deep); color: var(--plasma-deep); }
+.mchat__pick input:focus-visible + span { outline: 2px solid var(--plasma); outline-offset: 2px; }
+.mchat__consent { display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 14px; font-size: .8rem; color: var(--muted); cursor: pointer; }
+.mchat__consent input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--plasma-deep); flex: none; }
+/* submit: pinned to the bottom of the scrolling form, full width, label + small arrow */
+.mchat__form { padding-bottom: 0; scrollbar-width: thin; scrollbar-color: rgba(11, 42, 69, .25) transparent; scrollbar-gutter: stable both-edges; }
+.mchat__form::-webkit-scrollbar { width: 6px; }
+.mchat__form::-webkit-scrollbar-thumb { background: rgba(11, 42, 69, .25); border-radius: 6px; }
+.mchat__submit-bar { position: sticky; bottom: 0; z-index: 2; margin: 0 -18px; padding: 12px 18px 16px; background: linear-gradient(rgba(255, 255, 255, 0), var(--paper) 14px); }
+.mchat__submit { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--plasma); color: #fff; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; box-shadow: 0 12px 24px -12px rgba(0, 121, 181, .7); transition: background .3s, box-shadow .3s, transform .4s var(--ease-out); }
+.mchat__submit svg { width: 18px; height: 18px; flex: none; transition: transform .4s var(--ease-out); }
+.mchat__submit:hover { background: var(--plasma-deep); transform: translateY(-1px); box-shadow: 0 16px 28px -12px rgba(0, 121, 181, .8); }
+.mchat__submit:hover svg { transform: translateX(4px); }
+.mchat__submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.mchat__submit:active { transform: translateY(0); }
+.mchat__err { margin: -4px 0 12px; padding: 10px 12px; border-radius: 10px; background: #fdecec; color: #a8282c; font-size: .82rem; font-weight: 600; }
+.mchat__err[hidden] { display: none; }
+.mchat__done { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.mchat__done-tick { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--plasma-soft); color: var(--plasma-deep); animation: mchat-pop .6s var(--ease-out); }
+.mchat__done-tick svg { width: 30px; height: 30px; }
+.mchat__done h3 { font-family: var(--display); font-weight: var(--display-weight); font-size: 1.6rem; color: var(--ink); }
+.mchat__done p { font-size: .88rem; color: var(--muted); max-width: 30ch; }
+.mchat__calls { display: grid; gap: 6px; width: 100%; margin: 6px 0 8px; }
+.mchat__calls a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-radius: 12px; background: var(--bone); color: var(--ink); font-weight: 700; font-size: .88rem; }
+.mchat__calls svg { width: 16px; height: 16px; color: var(--plasma-deep); }
+@keyframes mchat-pop { from { transform: scale(.4); opacity: 0; } }
+
+/* ---------- mobile: full-height sheet, launcher sits above the sticky call/book bar ---------- */
+@media (max-width: 860px) {
+  .mchat { bottom: 86px; right: 14px; }
+  .mchat__launch, .mchat__launch-icon { height: 54px; }
+  .mchat__launch-label { display: none; } /* icon only on phones: the label would cover page content */
+  .mchat__launch-icon { width: 54px; }
+  .mchat.is-open { inset: 0; }
+  .mchat.is-open .mchat__launch { display: none; }
+  .mchat__who small { white-space: nowrap; }
+  .mchat__input input, .mchat__field input, .mchat__field select, .mchat__field textarea { font-size: 16px; } /* stops iPhone zooming in on focus */
+  .mchat__panel { position: fixed; inset: auto 0 0 0; width: 100%; height: 100%; height: 100dvh; border-radius: 0; bottom: 0; transform-origin: 50% 100%; transform: translateY(24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mchat *, .mchat *::before, .mchat *::after { animation: none !important; transition: none !important; }
+}

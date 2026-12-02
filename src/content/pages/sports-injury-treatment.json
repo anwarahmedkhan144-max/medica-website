@@ -1,0 +1,50 @@
+{
+  "title": "Sports Injuries Types, Treatment & Prevention | Medica Stem Cells",
+  "description": "Are you looking for the best sports injury treatment in Ireland, UK? Contact us to learn about the types of injuries and prevention with an orthopaedic surgeon!",
+  "canonical": "https://medicastemcells.com/sports-injury-treatment/",
+  "themeColor": "#0b2a45",
+  "page": "sports-injury-treatment",
+  "bodyClass": "pg-modern",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/condition.css",
+    "assets/knee-hero/knee-hero.css",
+    "assets/css/custom.css",
+    "assets/css/condition-modern.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/condition.js",
+      "defer": false
+    },
+    {
+      "src": "assets/knee-hero/knee-hero.js",
+      "defer": true
+    }
+  ]
+}

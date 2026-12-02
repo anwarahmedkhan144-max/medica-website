@@ -1,0 +1,40 @@
+/* Body map: ripple effect on every joint point (#008ECF + white). */
+
+/* the orbiting dot on the dashed ring looked like a misplaced joint point */
+.explorer__ring::before { display: none; }
+
+.hotspot { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+
+/* white core dot with a soft continuous ripple */
+.hotspot::before {
+  width: 10px; height: 10px; background: #fff; box-shadow: 0 0 0 0 rgba(255, 255, 255, .5), 0 0 0 0 rgba(255, 255, 255, .28);
+  animation: hsRipple 2.6s cubic-bezier(.2, .7, .3, 1) infinite; animation-delay: var(--hs-d, 0s);
+}
+@keyframes hsRipple {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .55), 0 0 0 0 rgba(255, 255, 255, .3), 0 0 10px 2px rgba(76, 192, 242, .45); }
+  70% { box-shadow: 0 0 0 9px rgba(255, 255, 255, 0), 0 0 0 16px rgba(255, 255, 255, 0), 0 0 10px 2px rgba(76, 192, 242, .45); }
+  100% { box-shadow: 0 0 0 9px rgba(255, 255, 255, 0), 0 0 0 16px rgba(255, 255, 255, 0), 0 0 10px 2px rgba(76, 192, 242, .45); }
+}
+/* stagger the points so the ripples don't pulse in unison */
+.hotspot:nth-of-type(3n + 1) { --hs-d: -.9s; }
+.hotspot:nth-of-type(3n + 2) { --hs-d: -1.8s; }
+.hotspot:nth-of-type(4n) { --hs-d: -.4s; }
+
+.hotspot:hover::before { transform: scale(1.35); }
+
+/* selected joint: blue core, glow and two expanding blue rings */
+.hotspot.is-active::before {
+  transform: scale(1.5); background: #008ecf; border: 2px solid #fff;
+  animation: hsRippleOn 1.8s cubic-bezier(.2, .7, .3, 1) infinite;
+}
+@keyframes hsRippleOn {
+  0% { box-shadow: 0 0 0 0 rgba(0, 142, 207, .7), 0 0 0 0 rgba(76, 192, 242, .45), 0 0 22px 6px rgba(0, 142, 207, .75); }
+  100% { box-shadow: 0 0 0 10px rgba(0, 142, 207, 0), 0 0 0 20px rgba(76, 192, 242, 0), 0 0 22px 6px rgba(0, 142, 207, .75); }
+}
+.hotspot::after { inset: 0; border: 1.5px solid #4cc0f2; }
+.hotspot.is-active::after { animation: hsRing 1.8s cubic-bezier(.2, .7, .3, 1) infinite .45s; }
+@keyframes hsRing { 0% { transform: scale(.3); opacity: .95; } 100% { transform: scale(1.9); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot::before, .hotspot.is-active::before, .hotspot.is-active::after { animation: none; }
+}

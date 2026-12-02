@@ -1,0 +1,7 @@
+---
+// Homepage: src/content/pages/index.json + index.html
+import Base from '../layouts/Base.astro';
+import { getPage } from '../lib/pages';
+const { meta, body } = getPage('index');
+---
+<Base meta={meta}><Fragment set:html={body} /></Base>

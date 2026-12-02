@@ -1,0 +1,39 @@
+{
+  "title": "Our doctors — Medica Stem Cells",
+  "description": "Meet the orthopaedic surgeons and pain-management consultants at Medica Stem Cells. All doctors are IMC or GMC registered.",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "doctors",
+  "bodyClass": "",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/custom.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    }
+  ]
+}

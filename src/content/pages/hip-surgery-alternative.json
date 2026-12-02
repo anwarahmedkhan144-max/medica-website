@@ -1,0 +1,50 @@
+{
+  "title": "Hip Pain Treatment Ireland | Hip Pain Treatment Clinic UK | Non-Surgical",
+  "description": "Medica Stem Cells provides hip pain treatment in Ireland. We offer the best non-surgical hip pain treatment in the UK. Contact us now.",
+  "canonical": "https://medicastemcells.com/hip-surgery-alternative/",
+  "themeColor": "#0b2a45",
+  "page": "hip-surgery-alternative",
+  "bodyClass": "pg-modern",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/condition.css",
+    "assets/knee-hero/knee-hero.css",
+    "assets/css/custom.css",
+    "assets/css/condition-modern.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/condition.js",
+      "defer": false
+    },
+    {
+      "src": "assets/knee-hero/knee-hero.js",
+      "defer": true
+    }
+  ]
+}

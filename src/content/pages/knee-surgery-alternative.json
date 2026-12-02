@@ -1,0 +1,50 @@
+{
+  "title": "Knee surgery alternative — Medica Stem Cells",
+  "description": "Non-surgical regenerative cell therapy and PRP as an alternative to knee surgery in Ireland and the UK. Minimally invasive, day procedure, using your body's own healing.",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "knee-surgery-alternative",
+  "bodyClass": "",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/condition.css",
+    "assets/css/condition-modern.css",
+    "assets/knee-hero/knee-hero.css",
+    "assets/css/custom.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/condition.js",
+      "defer": false
+    },
+    {
+      "src": "assets/knee-hero/knee-hero.js",
+      "defer": true
+    }
+  ]
+}

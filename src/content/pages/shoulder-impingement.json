@@ -1,0 +1,50 @@
+{
+  "title": "Shoulder Pain, Shoulder Bursitis Regenerative Treatment at London, UK",
+  "description": "Medica Stem Cells Clinics in London, UK, India & Ireland offer Stem Cell therapy for Shoulder Arthritis Treatment & Shoulder Bursitis Treatment.",
+  "canonical": "https://medicastemcells.com/shoulder-impingement/",
+  "themeColor": "#0b2a45",
+  "page": "shoulder-impingement",
+  "bodyClass": "pg-modern",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/condition.css",
+    "assets/knee-hero/knee-hero.css",
+    "assets/css/custom.css",
+    "assets/css/condition-modern.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/condition.js",
+      "defer": false
+    },
+    {
+      "src": "assets/knee-hero/knee-hero.js",
+      "defer": true
+    }
+  ]
+}
