@@ -1,0 +1,5 @@
+hip-parts.bin: right hip bone (FMA16586), right femur (FMA24474), sacrum (FMA16202), right gluteus medius (FMA22330),
+right gluteus minimus (FMA22332), right iliacus (FMA22322), right psoas major (FMA22342), simplified and packed by
+scripts/pack-hip-models.mjs. Source: BodyParts3D, (c) The Database Center for Life Science, licensed under
+CC Attribution-Share Alike 2.1 Japan (https://creativecommons.org/licenses/by-sa/2.1/jp/). This packed file is shared
+under the same licence.

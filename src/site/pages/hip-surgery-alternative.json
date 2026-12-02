@@ -4,7 +4,7 @@
   "canonical": "https://medicastemcells.com/hip-surgery-alternative/",
   "themeColor": "#0b2a45",
   "page": "hip-surgery-alternative",
-  "bodyClass": "pg-modern",
+  "bodyClass": "pg-modern pg-elevate",
   "css": [
     "assets/css/site.css",
     "assets/css/menu.css",
@@ -14,7 +14,8 @@
     "assets/css/condition.css",
     "assets/knee-hero/knee-hero.css",
     "assets/css/custom.css",
-    "assets/css/condition-modern.css"
+    "assets/css/condition-modern.css",
+    "assets/css/elevate.css"
   ],
   "preload": [],
   "scripts": [
@@ -44,6 +45,10 @@
     },
     {
       "src": "assets/knee-hero/knee-hero.js",
+      "defer": true
+    },
+    {
+      "src": "assets/js/elevate.js",
       "defer": true
     }
   ]

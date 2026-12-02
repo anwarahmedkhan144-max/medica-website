@@ -1,0 +1,119 @@
+/* "Elevate" layer — extra hover, scroll and ambient effects for pages with body.pg-elevate (hip-surgery-alternative).
+   Loaded after condition-modern.css; script: assets/js/elevate.js. Everything moving stops with prefers-reduced-motion,
+   and the hover effects only run with a mouse / trackpad. */
+
+/* ---------- reading progress (top of the page, above the header) ---------- */
+.ev-progress { position: fixed; left: 0; right: 0; top: 0; z-index: 95; height: 3px; pointer-events: none; transform: scaleX(0); transform-origin: left;
+  background: linear-gradient(90deg, var(--plasma-deep), var(--plasma), #7fd3f7); box-shadow: 0 0 10px rgba(0, 142, 207, .55); }
+
+/* ---------- cards: lift, blue edge and a glow that follows the pointer ---------- */
+.pg-elevate .ev-card { position: relative; isolation: isolate; overflow: hidden;
+  /* keeps the scroll fade-in (opacity / blur, with its stagger delay) and adds a quicker hover lift */
+  transition: opacity 1s var(--ease-out) var(--d, 0s), filter 1s var(--ease-out) var(--d, 0s),
+              transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s, border-color .5s, background-color .5s; }
+.pg-elevate .ev-spot { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .45s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 142, 207, .16), rgba(76, 192, 242, .06) 40%, transparent 70%); }
+.pg-elevate .on-dark .ev-spot, .pg-elevate .cd-bx--dark .ev-spot { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(127, 211, 247, .22), transparent 70%); }
+@media (hover: hover) and (pointer: fine) {
+  .pg-elevate .ev-card:hover .ev-spot { opacity: 1; }
+  .pg-elevate .cd-part:hover, .pg-elevate .cd-problem:hover, .pg-elevate .cd-option:hover, .pg-elevate .cd-recovery__stat:hover,
+  .pg-elevate .acc__item:hover, .pg-elevate [data-articles] > *:hover {
+    transform: translateY(-4px); border-color: rgba(0, 142, 207, .35);
+    box-shadow: 0 26px 46px -30px rgba(0, 94, 150, .55), 0 0 0 1px rgba(0, 142, 207, .12); }
+  /* treatment option rows (plain rows on the page): a slim accent bar slides in on the left */
+  .pg-elevate .cd-option::before { content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 3px; border-radius: 3px; z-index: 1;
+    background: linear-gradient(var(--plasma), var(--plasma-deep)); transform: scaleY(0); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  .pg-elevate .cd-option:hover::before { transform: scaleY(1); }
+  .pg-elevate .cd-option:hover { box-shadow: none; transform: translateX(6px); }
+  /* the icon tiles inside cards wake up */
+  .pg-elevate .cd-option > i, .pg-elevate .cd-part__n { transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s, background .45s, color .45s; }
+  .pg-elevate .cd-option:hover > i, .pg-elevate .cd-part:hover .cd-part__n { transform: scale(1.08) rotate(-4deg); box-shadow: 0 10px 20px -10px rgba(0, 121, 181, .7); }
+  /* FAQ: accent bar on the left of the hovered question */
+  .pg-elevate .acc__item::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px;
+    background: linear-gradient(var(--plasma), var(--plasma-deep)); transform: scaleY(0); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  .pg-elevate .acc__item:hover::before, .pg-elevate .acc__item.is-open::before { transform: scaleY(1); }
+  /* insurer tiles brighten */
+  .pg-elevate .cd-insure__logos li:hover img { transform: scale(1.06); }
+  .pg-elevate .cd-insure__logos img { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+}
+
+/* ---------- 3D tilt (bento cards, photo frames) + photo zoom ---------- */
+.pg-elevate .ev-tilt { rotate: var(--ev-rot, 0 0 1 0deg); transition: rotate .6s cubic-bezier(.2, .8, .2, 1), transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; will-change: rotate; }
+@media (hover: hover) and (pointer: fine) {
+  .pg-elevate .ev-tilt:hover { transition: rotate .15s linear, transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; }
+  .pg-elevate .cd-bx.ev-tilt:hover { box-shadow: 0 40px 70px -40px rgba(0, 60, 110, .55); }
+  .pg-elevate .ev-tilt img { transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+  .pg-elevate .ev-tilt:hover img { transform: scale(1.045); }
+}
+
+/* ---------- headings: the blue words get an underline that draws in as the heading appears ---------- */
+.pg-elevate .h2 em { position: relative; background-image: linear-gradient(90deg, var(--plasma), #7fd3f7); background-repeat: no-repeat;
+  background-size: 0% 3px; background-position: 0 100%; padding-bottom: 2px; transition: background-size 1.1s cubic-bezier(.2, .8, .2, 1) .35s; }
+.pg-elevate .reveal.is-in .h2 em, .pg-elevate .h2.is-in em, .pg-elevate .is-in > .h2 em { background-size: 100% 3px; }
+.pg-elevate .on-dark .h2 em { background-image: linear-gradient(90deg, #4cc0f2, #b8ecff); }
+
+/* ---------- ambient: soft light orbs drifting slowly in the pale sections ---------- */
+.pg-elevate .section--sand { position: relative; isolation: isolate; overflow: hidden; }
+.pg-elevate .section--sand::before, .pg-elevate .section--sand::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(10px); }
+.pg-elevate .section--sand::before { width: 420px; height: 420px; left: -120px; top: 8%;
+  background: radial-gradient(circle, rgba(76, 192, 242, .22), transparent 68%); animation: evDriftA 22s ease-in-out infinite alternate; }
+.pg-elevate .section--sand::after { width: 360px; height: 360px; right: -100px; bottom: 6%;
+  background: radial-gradient(circle, rgba(0, 142, 207, .16), transparent 68%); animation: evDriftB 26s ease-in-out infinite alternate; }
+@keyframes evDriftA { to { transform: translate(140px, 90px) scale(1.15); } }
+@keyframes evDriftB { to { transform: translate(-120px, -80px) scale(1.1); } }
+
+/* ---------- reveals: a touch of blur as sections fade in ---------- */
+.pg-elevate .reveal:not(.is-in) { filter: blur(6px); }
+.pg-elevate .reveal { transition-property: opacity, transform, filter; }
+.pg-elevate .reveal.is-in { filter: none; }
+
+/* ---------- the on-this-page bar: active link gets a soft glow ---------- */
+.pg-elevate .cd-toc a.is-active { box-shadow: 0 8px 20px -10px rgba(0, 94, 150, .7); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-elevate .section--sand::before, .pg-elevate .section--sand::after { animation: none; }
+  .pg-elevate .ev-tilt { rotate: none; }
+  .pg-elevate .reveal:not(.is-in) { filter: none; }
+  .pg-elevate .h2 em { transition: none; background-size: 100% 3px; }
+}
+
+/* ---------- overview, part 2 (hip page): text left, frosted glass panel right with the figures from the text ---------- */
+.cd-ov2 { position: relative; overflow: hidden; isolation: isolate;
+  background: radial-gradient(55% 70% at 90% 20%, rgba(76, 192, 242, .16), transparent 65%),
+              radial-gradient(45% 60% at 0% 100%, rgba(0, 142, 207, .10), transparent 70%),
+              linear-gradient(180deg, rgba(225, 237, 245, .55), rgba(242, 247, 251, 0)); }
+.cd-ov2__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.cd-ov2__text .h2 { margin: 14px 0 22px; }
+.cd-ov2__text p { color: var(--text); line-height: 1.75; }
+.cd-ov2__text p + p { margin-top: 16px; }
+.cd-ov2__text .lead { color: var(--ink); font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.65; }
+.cd-ov2__panel { position: sticky; top: 140px; padding: clamp(22px, 2.6vw, 32px); border-radius: 28px;
+  background: rgba(255, 255, 255, .66); border: 1px solid rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: 0 40px 70px -44px rgba(11, 42, 69, .5), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.cd-ov2__stats { display: grid; gap: 12px; }
+.cd-ov2__stat { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; padding: 16px 18px; border-radius: 18px;
+  background: linear-gradient(135deg, #fff, rgba(234, 244, 251, .9)); border: 1px solid rgba(0, 142, 207, .12);
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s, border-color .45s; }
+.cd-ov2__stat b { min-width: 4.6ch; font-family: var(--sans); font-weight: 600; font-size: clamp(1.9rem, 2.8vw, 2.4rem); line-height: 1; letter-spacing: -.02em;
+  color: var(--ink); font-variant-numeric: tabular-nums; }
+.cd-ov2__stat b sup, .cd-ov2__stat b small { margin-left: 2px; font-size: .5em; font-weight: 700;
+  background: linear-gradient(145deg, var(--plasma), var(--plasma-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cd-ov2__stat b sup { vertical-align: super; }
+.cd-ov2__stat b small { font-size: .42em; letter-spacing: .02em; }
+.cd-ov2__stat > span { font-size: .9rem; line-height: 1.45; color: var(--muted); }
+.cd-ov2__points { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+.cd-ov2__points li { position: relative; padding-left: 34px; font-size: .94rem; line-height: 1.6; color: var(--text); }
+.cd-ov2__points li::before { content: ''; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat,
+              linear-gradient(145deg, #4cc0f2, var(--plasma)); box-shadow: 0 6px 14px -6px rgba(0, 121, 181, .7); }
+.cd-ov2__note { margin: 16px 0 0; font-size: .78rem; color: var(--muted); }
+.cd-ov2__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+@media (hover: hover) and (pointer: fine) {
+  .pg-elevate .cd-ov2__stat:hover { transform: translateX(4px); border-color: rgba(0, 142, 207, .35); box-shadow: 0 18px 34px -24px rgba(0, 94, 150, .55); }
+}
+@media (max-width: 960px) {
+  .cd-ov2__grid { grid-template-columns: minmax(0, 1fr); }
+  .cd-ov2__panel { position: static; }
+}
+@media (max-width: 420px) { .cd-ov2__stat { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
