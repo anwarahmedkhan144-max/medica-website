@@ -1,6 +1,8 @@
 
-    <!-- HERO: scroll-driven photo + X-ray knee (assets/knee-hero/ — see embed/README-knee-hero.md) -->
-    <section class="msc-knee msc-knee--glass msc-knee--still" style="--still-x:74%" data-msc-knee aria-labelledby="msc-knee-title">
+    <!-- HERO: live 3D crystal hip with the labrum as a ring of light, torn at the front-top (assets/js/hip-labrum-hero-3d.js,
+         models assets/models/hip-parts.bin); knee-hero.js pins the banner and runs the three text steps; the still image shows
+         until the 3D is ready (and stays if 3D can't run) -->
+    <section class="msc-knee msc-knee--glass" data-msc-knee data-glass3d data-module="assets/js/hip-labrum-hero-3d.js?v=1" data-assets="assets/knee-hero/" aria-labelledby="msc-knee-title">
       <div class="msc-knee__pin">
         <div class="msc-knee__bg" aria-hidden="true">
           <i style="--x:6%;--y:18%;--s:120px;--t:19s;--dx:30px;--dy:-50px"></i><i style="--x:22%;--y:70%;--s:60px;--t:15s;--dx:-20px;--dy:-30px"></i>
@@ -11,7 +13,7 @@
 
         <div class="msc-knee__stage">
           <div class="msc-knee__photos"><img class="msc-knee__glassimg" src="assets/img/cond/hip-labrum-tear/hero-3d.webp" width="1425" height="900" alt="Hero image: a glowing blue 3D X-ray view of the hip joint, with the torn labrum on the rim of the socket highlighted in red" fetchpriority="high" decoding="async"><canvas class="msc-knee__glass" data-glass-view="hero" aria-hidden="true"></canvas></div>
-          <div class="msc-knee__labels msc-knee__labels--glass" aria-hidden="true"><svg class="msc-knee__lines"></svg></div>
+          <div class="msc-knee__labels msc-knee__labels--glass" aria-hidden="true"><svg class="msc-knee__lines"></svg><span class="msc-knee__tag" data-glass-label="joint">Ball &amp; socket</span><span class="msc-knee__tag" data-glass-label="labrum">Torn labrum</span><span class="msc-knee__tag" data-glass-label="tendons">Gluteal tendons</span><span class="msc-knee__tag" data-glass-label="bursa">Trochanteric bursa</span><span class="msc-knee__tag" data-glass-label="flexors">Hip flexors</span></div>
         </div>
 
         <div class="msc-knee__copy">
@@ -65,6 +67,7 @@
         <a href="#problems">Common problems</a>
         <a href="#conventional">Conventional care</a>
         <a href="#regenerative">Regenerative therapy</a>
+        <a href="#recovery">What to expect</a>
         <a href="#details">In detail</a>
         <a href="#candidate">Am I a candidate?</a>
       </div></div>
@@ -75,7 +78,7 @@
       <div class="container">
         <div class="cd-story">
           <div class="cd-story__media reveal">
-            <div class="img-reveal"><img src="assets/img/life-garden.webp" alt="An older woman kneeling comfortably in her garden" loading="lazy"></div>
+            <div class="img-reveal"><img src="assets/img/cond/hip-labrum-tear/overview-hip-pain.webp?v=2" alt="A man bending forward and holding his painful hip, with an inset showing a damaged hip joint" loading="lazy" style="object-position:50% 45%"></div>
             <figure class="cd-quote"><p>“Walking, driving and sleeping comfortably again — without an operation.”</p><span>The goal of treatment</span></figure>
           </div>
           <div class="reveal stack" style="--d:.1s">
@@ -141,18 +144,23 @@
         <div class="cd-bento">
           <article class="cd-bx cd-bx--hinge cd-bx--tear reveal">
             <div class="cd-bx__head"><span class="cd-bx__tag">01 · How it tears</span><h3>Bend and twist</h3><p>Deep bending with a twist, common in football, dance and golf, pinches the labrum between the ball and the rim of the socket.</p></div>
-            <div class="cd-tear cd-tear--still">
-              <img class="cd-tear__still" src="assets/img/cond/hip-labrum-tear/cause-3d.webp" alt="How it happens: a 3D close-up of the hip showing the torn labrum on the rim of the socket in red" width="1000" height="700" loading="lazy">
+            <!-- live 3D: the real hip bones from the side; the thigh bends, turns in and levers on the socket rim until the labrum
+                 pinches and splits (assets/js/hip-labrum-cause-3d.js, loaded by condition.js [data-glass3d]; the still shows until
+                 it is ready, or if 3D can't run) -->
+            <div class="cd-tear cd-tear--hip" data-glass3d data-module="assets/js/hip-labrum-cause-3d.js?v=1" data-assets="assets/knee-hero/">
+              <img class="cd-tear__still" src="assets/img/cond/hip-labrum-tear/cause-3d.webp" alt="" width="1000" height="700" loading="lazy">
+              <canvas class="cd-tear__canvas" aria-hidden="true"></canvas>
               <div class="cd-tear__read">
-                <p class="cd-tear__deg cd-tear__deg--word" aria-hidden="true"><b>Bend + twist</b><small>The cause</small></p>
+                <p class="cd-tear__deg" aria-hidden="true"><b data-twist>0</b><span>°</span><small>hip bend</small></p>
                 <ol class="cd-tear__steps" aria-label="Bend and twist">
-                  <li style="--i:0"><i>1</i><span>Hip bent deeply</span></li>
-                  <li style="--i:1"><i>2</i><span>Thigh turns inwards</span></li>
-                  <li style="--i:2"><i>3</i><span>Ball levers on the socket rim</span></li>
-                  <li style="--i:3" class="cd-tear__torn"><i>4</i><span>Labrum pinched and torn</span></li>
+                  <li data-phase="1"><i>1</i><span>Hip bent deeply</span></li>
+                  <li data-phase="2"><i>2</i><span>Thigh turns inwards</span></li>
+                  <li data-phase="3"><i>3</i><span>Ball levers on the socket rim</span></li>
+                  <li data-phase="4" class="cd-tear__torn"><i>4</i><span>Labrum pinched and torn</span></li>
                 </ol>
               </div>
               <span class="cd-tear__flag" aria-hidden="true">Labrum tear</span>
+              <p class="sr-only">Animation: a side view of the hip bones. The thigh bends up to about 100 degrees and turns inwards, the neck of the thigh bone levers against the front of the socket rim, and the labrum, the ring of cartilage on the rim, is squeezed and then splits, glowing red.</p>
             </div>
             <div class="cd-bx__meta"><b>Bend + twist</b><span>The most common way a hip labrum tears</span></div>
           </article>
@@ -165,8 +173,8 @@
             <div class="cd-wear__row">
               <div class="cd-bx__head"><span class="cd-bx__tag">03 · Wear</span><h3>Wears over time</h3><p>Injury, extra body weight and repeated impact can wear the cartilage and labrum.</p></div>
               <div class="cd-wear-photo cd-wear3d cd-wearimg">
-                <div class="cd-wearimg__stage"><img class="is-h" src="assets/img/area-hip.webp" alt="" width="900" height="1118" loading="lazy"><img class="is-w cd-xfilter" src="assets/img/area-hip.webp" alt="" width="900" height="1118" loading="lazy"></div>
-                <span class="cd-wear3d__state" aria-hidden="true"><span class="is-h">
+                <div class="cd-wearimg__stage"><img class="is-h" src="assets/img/cond/hip-labrum-tear/labrum-healthy.webp" alt="A healthy hip labrum: a smooth, intact ring of cartilage around the rim of the socket, with a close-up" width="887" height="887" loading="lazy"><img class="is-w" src="assets/img/cond/hip-labrum-tear/labrum-worn.webp" alt="The same hip with a worn, torn labrum glowing red on the rim of the socket, with a close-up of the tear" width="887" height="887" loading="lazy"></div>
+                <span class="cd-wear3d__state" aria-hidden="true"><span class="is-h">Healthy labrum</span><span class="is-w">Worn labrum</span></span>
               </div>
             </div>
             <ul class="cd-chips"><li>Injury &amp; sport</li><li>Extra body weight</li><li>Repeated impact</li></ul>
@@ -201,7 +209,7 @@
       <div class="container">
         <div class="section-head">
           <div class="reveal"><span class="eyebrow">Conventional hip pain treatment</span><h2 class="h2">What is usually <em>tried first.</em></h2></div>
-          <p class="lead reveal" style="--d:.1s">Knee pain treatment aims to ease pain, address the cause, manage symptoms and improve how the hip works. Care at home usually starts with R.I.C.E.</p>
+          <p class="lead reveal" style="--d:.1s">Hip pain treatment aims to ease pain, address the cause, manage symptoms and improve how the hip works. Care at home usually starts with R.I.C.E.</p>
         </div>
         <div class="cd-rice" data-rice><!-- hover / tap a card to show its photo; the first is active by default (condition.js) -->
           <article class="reveal is-active" tabindex="0" data-letter="R"><img class="cd-rice__img" src="assets/img/rice-rest.webp" width="900" height="600" alt="Older woman resting in an armchair at home" loading="lazy" decoding="async"><b><em>R</em>est</b><p>Avoid the movements that bring on the pain, and give the hip time to settle.</p></article>
@@ -216,7 +224,7 @@
             <div class="cd-option"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2l4 4M14 6l4 4M5 15l-3 7 7-3 10-10-4-4z"/></svg></i><div><h3>Steroid injections</h3><p>Corticosteroid injections can give short-term relief, often for one to three weeks, and can have both local and wider side effects.</p><span class="cd-flag">Relief may last 1–3 weeks</span></div></div>
           </div>
           <figure class="cd-optvisual reveal" style="--d:.1s">
-            <div class="cd-optvisual__photo"><img src="assets/img/cond/hip-labrum-tear/treatment.jpg" alt="Treatment options: A physiotherapist bending a patient's hip and knee up to test the hip joint" width="1000" height="1500" style="object-position:60% 50%" loading="lazy" decoding="async"></div>
+            <div class="cd-optvisual__photo"><img src="assets/img/cond/hip-labrum-tear/treatment-hip-pain.webp" alt="Treatment options: an older man holding his painful hip as he gets up from a chair, steadied by an older woman with a walking stick" width="525" height="350" style="object-position:58% 50%" loading="lazy" decoding="async"></div>
           </figure>
         </div>
       </div>
@@ -247,6 +255,31 @@
     <!-- HOW IT WORKS: animated draw → spin → concentrate → inject (data-prp, rendered by site.js) -->
     <section class="section section--sand cd-prp">
       <div class="container"><div data-prp></div></div>
+    </section>
+
+    <!-- WHAT TO EXPECT: clinic figures (same as the homepage) + the recovery arc (wording from approach.html);
+         same block as osteoarthritis-treatment (styles: condition-modern.css .cd-recovery) -->
+    <section class="section cd-recovery" id="recovery" data-cd-section>
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">What to expect</span><h2 class="h2">Healing takes time. <em>Here is the typical arc.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">It is your own body doing the healing, so the timeline is individual. Treatment is usually combined with a physiotherapy programme to strengthen the muscles that support the hip.</p>
+        </div>
+        <div class="cd-recovery__stats">
+          <div class="cd-recovery__stat reveal"><b><span data-count="6000">6,000</span><sup>+</sup></b><span>patients treated</span></div>
+          <div class="cd-recovery__stat reveal" style="--d:.08s"><b><span data-count="10000">10,000</span><sup>+</sup></b><span>treatments completed</span></div>
+          <div class="cd-recovery__stat reveal" style="--d:.16s"><b><span data-count="10">10</span><sup>+</sup></b><span>years of experience</span></div>
+        </div>
+        <ol class="cd-recovery__line" data-progress="h">
+          <li class="cd-recovery__fill" aria-hidden="true"><i></i></li>
+          <li class="cd-recovery__step reveal" data-step-on><small>Day 0</small><b>Treatment day</b><span>Outpatient procedure of up to two hours, under local anaesthetic. Home the same day.</span></li>
+          <li class="cd-recovery__step reveal" data-step-on style="--d:.08s"><small>2 weeks</small><b>Take it easy</b><span>Avoid deep bending, twisting and long walks. Office workers can usually return to work straight away.</span></li>
+          <li class="cd-recovery__step reveal" data-step-on style="--d:.16s"><small>30 days</small><b>Early signs</b><span>The point where patients could start to notice improvement.</span></li>
+          <li class="cd-recovery__step reveal" data-step-on style="--d:.24s"><small>1–3 months</small><b>Steady progress</b><span>Many patients report marked improvement in their joint.</span></li>
+          <li class="cd-recovery__step reveal" data-step-on style="--d:.32s"><small>6 months</small><b>Full effect</b><span>The full effect of treatment, especially for joint interventions.</span></li>
+        </ol>
+        <p class="cd-recovery__note small reveal">Individual results vary and cannot be guaranteed. Your consultant will explain what to expect in your case.</p>
+      </div>
     </section>
 
     <!-- INSURANCE -->
