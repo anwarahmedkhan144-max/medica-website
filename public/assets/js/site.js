@@ -592,6 +592,151 @@
     });
   }
 
+  // "Am I a candidate?" popup: any [data-candidate-open] (homepage hero button) opens a dialog holding the quiz with a
+  // call-back form under the result. Must run before quiz(), which renders the [data-quiz] it adds. The link keeps its
+  // href, so without JavaScript it still goes to the page section.
+  // ---- phone fields: country picker with flags + per-country number check ([data-phone] on an input[type=tel]) ----
+  // The visible input holds the local number; a hidden input with the field's name gets the full international number (+353871234567).
+  const FLAG = (() => {
+    const v = (a, b, c) => `<rect width="10" height="20" fill="${a}"/><rect x="10" width="10" height="20" fill="${b}"/><rect x="20" width="10" height="20" fill="${c}"/>`;
+    const h = (a, b, c) => `<rect width="30" height="6.67" fill="${a}"/><rect y="6.67" width="30" height="6.67" fill="${b}"/><rect y="13.33" width="30" height="6.67" fill="${c}"/>`;
+    const us = () => { let s = '<rect width="30" height="20" fill="#B22234"/>'; for (let i = 1; i < 13; i += 2) s += `<rect y="${(i * 20 / 13).toFixed(2)}" width="30" height="${(20 / 13).toFixed(2)}" fill="#fff"/>`; s += '<rect width="12" height="10.77" fill="#3C3B6E"/>'; for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) s += `<circle cx="${1.4 + c * 2.3}" cy="${1.5 + r * 2.6}" r=".55" fill="#fff"/>`; return s; };
+    return {
+      IE: v('#169B62', '#fff', '#FF883E'),
+      GB: '<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.4"/>',
+      BE: v('#000', '#FDDA24', '#EF3340'),
+      FR: v('#0055A4', '#fff', '#EF4135'),
+      DE: h('#000', '#DD0000', '#FFCE00'),
+      IN: h('#FF9933', '#fff', '#138808') + '<circle cx="15" cy="10" r="2.5" fill="none" stroke="#000080" stroke-width=".8"/>',
+      IT: v('#009246', '#fff', '#CE2B37'),
+      NL: h('#AE1C28', '#fff', '#21468B'),
+      PL: '<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#DC143C"/>',
+      PT: '<rect width="30" height="20" fill="#FF0000"/><rect width="12" height="20" fill="#006600"/><circle cx="12" cy="10" r="3.6" fill="#FFCC00"/><circle cx="12" cy="10" r="2.3" fill="#FF0000"/>',
+      ES: '<rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/>',
+      CH: '<rect width="30" height="20" fill="#DA291C"/><path d="M13 4h4v4h4v4h-4v4h-4v-4H9V8h4z" fill="#fff"/>',
+      AE: h('#00732F', '#fff', '#000') + '<rect width="8" height="20" fill="#FF0000"/>',
+      US: us(),
+      XX: '<rect width="30" height="20" fill="#e1edf5"/><g fill="none" stroke="#4d6479" stroke-width="1.2"><circle cx="15" cy="10" r="6.5"/><ellipse cx="15" cy="10" rx="2.8" ry="6.5"/><path d="M8.5 10h13"/></g>'
+    };
+  })();
+  // re = the national number once spaces and the leading 0 are removed (trunk:false keeps the 0, as in Italy)
+  const COUNTRIES = [
+    { c: 'IE', name: 'Ireland', adj: 'Irish', code: '353', re: /^(8[35679]\d{7}|[1-9]\d{6,8})$/, ex: '087 123 4567' },
+    { c: 'GB', name: 'United Kingdom', adj: 'UK', code: '44', re: /^[1-9]\d{8,9}$/, ex: '07700 900123' },
+    { c: 'BE', name: 'Belgium', adj: 'Belgian', code: '32', re: /^[1-9]\d{7,8}$/, ex: '0470 12 34 56' },
+    { c: 'FR', name: 'France', adj: 'French', code: '33', re: /^[1-9]\d{8}$/, ex: '06 12 34 56 78' },
+    { c: 'DE', name: 'Germany', adj: 'German', code: '49', re: /^[1-9]\d{6,10}$/, ex: '0151 23456789' },
+    { c: 'IN', name: 'India', adj: 'Indian', code: '91', re: /^[6-9]\d{9}$/, ex: '98765 43210' },
+    { c: 'IT', name: 'Italy', adj: 'Italian', code: '39', re: /^(3\d{8,9}|0\d{5,10})$/, ex: '312 345 6789', trunk: false },
+    { c: 'NL', name: 'Netherlands', adj: 'Dutch', code: '31', re: /^[1-9]\d{8}$/, ex: '06 12345678' },
+    { c: 'PL', name: 'Poland', adj: 'Polish', code: '48', re: /^[1-9]\d{8}$/, ex: '512 345 678' },
+    { c: 'PT', name: 'Portugal', adj: 'Portuguese', code: '351', re: /^[29]\d{8}$/, ex: '912 345 678' },
+    { c: 'ES', name: 'Spain', adj: 'Spanish', code: '34', re: /^[6-9]\d{8}$/, ex: '612 34 56 78' },
+    { c: 'CH', name: 'Switzerland', adj: 'Swiss', code: '41', re: /^[1-9]\d{8}$/, ex: '078 123 45 67' },
+    { c: 'AE', name: 'United Arab Emirates', adj: 'UAE', code: '971', re: /^[1-9]\d{7,8}$/, ex: '050 123 4567' },
+    { c: 'US', name: 'United States / Canada', adj: 'US or Canadian', code: '1', re: /^[2-9]\d{2}[2-9]\d{6}$/, ex: '(201) 555-0123' },
+    { c: 'XX', name: 'Other country', code: '', ex: '+971 50 123 4567' }
+  ];
+  const flag = (c) => `<svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${FLAG[c]}</svg>`;
+  let phoneN = 0;
+  function phoneField(input) {
+    if (input.dataset.phoneReady) return; input.dataset.phoneReady = '1';
+    const field = input.closest('.field'), id = 'tel' + (++phoneN), form = input.form;
+    const hidden = document.createElement('input'); hidden.type = 'hidden'; hidden.name = input.name; input.name = input.name + '_local';
+    input.removeAttribute('placeholder'); input.setAttribute('inputmode', 'tel'); input.setAttribute('autocomplete', 'tel-national');
+    const wrap = document.createElement('div'); wrap.className = 'tel';
+    wrap.innerHTML = `<button type="button" class="tel__cc" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-list"><span class="tel__flag"></span><span class="tel__code"></span><svg class="tel__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="tel__list" id="${id}-list" role="listbox" tabindex="-1" aria-label="Country code" hidden>${COUNTRIES.map((k, i) => `<li role="option" id="${id}-o${i}" data-i="${i}" aria-selected="false">${flag(k.c)}<span>${k.name}</span><em>${k.code ? '+' + k.code : ''}</em></li>`).join('')}</ul>`;
+    input.parentNode.insertBefore(wrap, input); wrap.appendChild(input); wrap.after(hidden);
+    const err = document.createElement('p'); err.className = 'field__err'; err.id = id + '-err'; err.setAttribute('aria-live', 'polite'); hidden.after(err);
+    input.setAttribute('aria-describedby', err.id);
+    const btn = $('.tel__cc', wrap), list = $('.tel__list', wrap), opts = $$('li', list);
+    let cur = COUNTRIES[0], active = 0, shown = false;
+    const pick = (k) => {
+      cur = k; const i = COUNTRIES.indexOf(k);
+      $('.tel__flag', btn).innerHTML = flag(k.c); $('.tel__code', btn).textContent = k.code ? '+' + k.code : '+';
+      btn.setAttribute('aria-label', `Country code: ${k.name}${k.code ? ' +' + k.code : ''}`);
+      opts.forEach((o, j) => o.setAttribute('aria-selected', j === i));
+      input.placeholder = k.ex;
+    };
+    const check = (loud) => {
+      const raw = input.value.trim(); let msg = '', intl = '', shownNum = '';
+      if (!raw) msg = input.required ? 'Please enter your phone number.' : '';
+      else if (!cur.code) {
+        const d = raw.replace(/\D/g, '').replace(/^00/, '');
+        if (!/^(\+|00)/.test(raw) || d.length < 8 || d.length > 15) msg = 'Please enter your full number with the country code, e.g. +971 50 123 4567.';
+        else { intl = '+' + d; shownNum = raw; }
+      } else {
+        let d = raw.replace(/\D/g, ''); if (cur.trunk !== false) d = d.replace(/^0+/, '');
+        if (!cur.re.test(d)) msg = `Please enter a valid ${cur.adj} number, e.g. ${cur.ex}.`;
+        else { intl = '+' + cur.code + d; shownNum = '+' + cur.code + ' ' + raw.replace(/^0(?=\d)/, cur.trunk === false ? '0' : ''); }
+      }
+      input.setCustomValidity(msg); hidden.value = intl; hidden.dataset.display = shownNum;
+      if (loud) { err.textContent = msg; field.classList.toggle('is-error', !!msg); }
+      return !msg;
+    };
+    // typing or pasting a number that starts with +code / 00code switches the country to match
+    const sniff = () => {
+      const v = input.value.replace(/[^\d\s()+\-.]/g, '').replace(/(?!^)\+/g, '');
+      if (v !== input.value) input.value = v;
+      const m = v.match(/^\s*(?:\+|00)\s*(\d[\d\s]*)$/); if (!m) return;
+      const d = m[1].replace(/\D/g, '');
+      const hit = COUNTRIES.filter(k => k.code && d.startsWith(k.code) && d.length > k.code.length).sort((a, b) => b.code.length - a.code.length)[0];
+      if (hit) { pick(hit); let n = hit.code.length, i = 0; while (n && i < m[1].length) { if (/\d/.test(m[1][i])) n--; i++; } input.value = m[1].slice(i).trim(); }
+      else if (d.length >= 4) pick(COUNTRIES[COUNTRIES.length - 1]);
+    };
+    const move = (i) => { active = (i + opts.length) % opts.length; opts.forEach((o, j) => o.classList.toggle('is-active', j === active)); list.setAttribute('aria-activedescendant', opts[active].id); opts[active].scrollIntoView({ block: 'nearest' }); };
+    const open = () => { if (shown) return; shown = true; list.hidden = false; btn.setAttribute('aria-expanded', 'true'); wrap.classList.add('is-open'); move(COUNTRIES.indexOf(cur)); list.focus(); };
+    const shut = (focusTo) => { if (!shown) return; shown = false; list.hidden = true; btn.setAttribute('aria-expanded', 'false'); wrap.classList.remove('is-open'); if (focusTo) focusTo.focus(); };
+    const choose = (i) => {
+      const prev = cur; pick(COUNTRIES[i]); shut(input);
+      if (!cur.code && prev.code && input.value && !/^(\+|00)/.test(input.value.trim())) input.value = '+' + prev.code + ' ' + input.value.trim().replace(/^0/, '');
+      if (input.value.trim()) check(true); else check(false);
+    };
+    btn.addEventListener('click', () => shown ? shut(btn) : open());
+    btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+    list.addEventListener('click', e => { const o = e.target.closest('li'); if (o) choose(+o.dataset.i); });
+    list.addEventListener('mousemove', e => { const o = e.target.closest('li'); if (o && +o.dataset.i !== active) move(+o.dataset.i); });
+    list.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); move(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); move(active - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); move(0); }
+      else if (e.key === 'End') { e.preventDefault(); move(opts.length - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(active); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(btn); }
+      else if (e.key === 'Tab') shut();
+      else if (/^[a-z]$/i.test(e.key)) { const k = e.key.toLowerCase(); const from = active + 1; for (let j = 0; j < opts.length; j++) { const n = (from + j) % opts.length; if (COUNTRIES[n].name.toLowerCase().startsWith(k)) { move(n); break; } } }
+    });
+    list.addEventListener('focusout', e => { if (!wrap.contains(e.relatedTarget)) shut(); });
+    document.addEventListener('pointerdown', e => { if (shown && !wrap.contains(e.target)) shut(); });
+    input.addEventListener('input', () => { sniff(); check(field.classList.contains('is-error')); });
+    input.addEventListener('blur', () => { if (input.value.trim()) check(true); });
+    input.addEventListener('invalid', () => check(true));
+    if (form) form.addEventListener('reset', () => setTimeout(() => { pick(COUNTRIES[0]); check(false); err.textContent = ''; field.classList.remove('is-error'); }));
+    pick(COUNTRIES[0]); check(false);
+  }
+  const phones = (scope) => $$('input[type=tel][data-phone]', scope).forEach(phoneField);
+
+  function candidate() {
+    const openers = $$('[data-candidate-open]'); if (!openers.length) return;
+    const dlg = document.createElement('div');
+    dlg.className = 'dialog dialog--cand'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'cand-title');
+    dlg.innerHTML = `<div class="dialog__box"><button class="round-btn dialog__close" type="button" aria-label="Close">${ICON.close}</button>
+      <div class="cand__head"><span class="eyebrow">Am I a candidate?</span><h2 class="h2" id="cand-title">Find out in <em>four quick questions.</em></h2>
+        <p>Tell us a little about your pain. It takes under a minute, and you can ask us to call you afterwards.</p></div>
+      <div data-quiz data-quiz-lead></div></div>`;
+    document.body.appendChild(dlg);
+    let last = null;
+    const close = () => { if (!dlg.classList.contains('is-open')) return; dlg.classList.remove('is-open'); document.body.style.overflow = ''; if (last) last.focus(); };
+    openers.forEach(b => b.addEventListener('click', e => {
+      e.preventDefault(); last = b;
+      dlg.classList.add('is-open'); document.body.style.overflow = 'hidden'; $('.dialog__box', dlg).scrollTop = 0;
+      setTimeout(() => $('.dialog__close', dlg).focus(), 60);
+    }));
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.dialog__close')) close(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  }
+
   function quiz() {
     const Q = [
       { q: 'Where do you feel the pain?', multi: true, opts: ['Knees', 'Hips', 'Shoulders', 'Hands or wrists', 'Back', 'Somewhere else'] },
@@ -600,6 +745,7 @@
       { q: 'What have you already tried?', multi: true, none: 3, opts: ['Medications', 'Physical therapy', 'Injections', 'Nothing yet'], score: [1, 1, 1, 0] }
     ];
     $$('[data-quiz]').forEach(root => {
+      const lead = root.hasAttribute('data-quiz-lead');   // the homepage popup: a call-back form under the result
       root.classList.add('quiz');
       root.innerHTML = `
         <div class="quiz__bar"><i></i></div>
@@ -617,11 +763,27 @@
               <span class="eyebrow">Your result</span>
               <h3 class="quiz__q" style="margin:12px 0 10px" data-r-title></h3>
               <p style="color:var(--muted)" data-r-text></p>
-              <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn btn--plasma" data-r-cta href="book.html">Book a consultation ${ICON.arrow}</a><button class="btn btn--ghost" data-restart>Start again</button></div>
+              ${lead ? '<button class="quiz__back" style="margin-top:14px" data-restart>↻ Start again</button>' : `<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn btn--plasma" data-r-cta href="book.html">Book a consultation ${ICON.arrow}</a><button class="btn btn--ghost" data-restart>Start again</button></div>`}
               <p class="small" style="margin-top:16px">This is a guide, not a diagnosis. Suitability for treatment is only confirmed at a clinical consultation.</p>
             </div>
           </div>
+          ${lead ? `
+          <form class="cand-lead" novalidate>
+            <h4>Request a call back</h4>
+            <p class="small">A member of our team will call you to talk through your result and answer your questions.</p>
+            <div class="field-row"><div class="field"><label for="cl-name">Full name</label><input id="cl-name" name="name" autocomplete="name" required><p class="field__err">Please enter your name.</p></div><div class="field"><label for="cl-phone">Phone number</label><input id="cl-phone" name="phone" type="tel" autocomplete="tel" required data-phone></div></div>
+            <div class="field"><label for="cl-email">Email (optional)</label><input id="cl-email" name="email" type="email" autocomplete="email"><p class="field__err">Please enter a valid email address.</p></div>
+            <div class="cand-lead__act"><button class="btn btn--plasma" type="submit">Request a call back ${ICON.arrow}</button><a class="link" data-r-cta href="book.html">Or book online</a></div>
+            <p class="proto-note">Design prototype — this form is not yet connected, so nothing is sent.</p>
+          </form>
+          <div class="success cand-done" hidden>
+            <svg class="success__tick" viewBox="0 0 92 92"><circle cx="46" cy="46" r="41"/><path d="M29 47l12 12 23-25"/></svg>
+            <h3 class="quiz__q" style="margin:0">Thank you, <span data-first></span>.</h3>
+            <p class="small" style="max-width:42ch;margin:0">Your request has been received. A member of our team will call you to talk through your result.</p>
+            <button class="btn btn--ghost" type="button" data-close-dlg>Close</button>
+          </div>` : ''}
         </div>`;
+      phones(root);
       const ans = Q.map(() => []);
       let step = 0;
       const show = (n) => {
@@ -666,7 +828,18 @@
         }
         if (e.target.closest('[data-next]')) return show(step + 1);
         if (e.target.closest('.quiz__back')) return show(step - 1);
-        if (e.target.closest('[data-restart]')) { ans.forEach((a, i) => ans[i] = []); $$('.opt', root).forEach(b => { b.classList.remove('is-picked'); if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false'); }); $$('[data-next]', root).forEach(b => b.disabled = true); preselect(); show(0); }
+        if (e.target.closest('[data-close-dlg]')) { const d = root.closest('.dialog'); if (d) $('.dialog__close', d).click(); return; }
+        if (e.target.closest('[data-restart]')) { if (lead) { const f = $('.cand-lead', root); f.reset(); f.hidden = false; $('.cand-done', root).hidden = true; $$('.is-error', f).forEach(x => x.classList.remove('is-error')); }
+          ans.forEach((a, i) => ans[i] = []); $$('.opt', root).forEach(b => { b.classList.remove('is-picked'); if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false'); }); $$('[data-next]', root).forEach(b => b.disabled = true); preselect(); show(0); }
+      });
+      // call-back form (popup only): check the required fields, then show the thank-you (prototype: nothing is sent)
+      if (lead) root.addEventListener('submit', e => {
+        e.preventDefault();
+        const f = e.target; let ok = true;
+        $$('input:not([type=hidden])', f).forEach(i => { const good = i.checkValidity() && (!i.required || i.value.trim()); i.closest('.field').classList.toggle('is-error', !good); if (!good) ok = false; });
+        if (!ok) { const bad = $('.is-error input', f); if (bad) bad.focus(); return; }
+        $('[data-first]', root).textContent = $('#cl-name', f).value.trim().split(' ')[0];
+        f.hidden = true; $('.cand-done', root).hidden = false; $('[data-close-dlg]', root).focus();
       });
       // data-quiz-default="Knees" (comma-separated) pre-ticks those answers on question 1, e.g. on the knee page
       const preselect = () => {
@@ -739,8 +912,8 @@
           <div class="pick-grid">${times.map(t => `<button type="button" class="pick" data-time="${t}"><b>${t}</b><span>Mon – Sat</span></button>`).join('')}</div>`,
         details: `
           <h2>Your details</h2><p class="hint">No GP referral needed. We will only use these details to arrange your appointment.</p>
-          <div class="field-row"><div class="field"><label for="bk-name">Full name</label><input id="bk-name" name="name" autocomplete="name" required></div><div class="field"><label for="bk-phone">Phone number</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" placeholder="+353" required></div></div>
-          <div class="field"><label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field-row"><div class="field"><label for="bk-name">Full name</label><input id="bk-name" name="name" autocomplete="name" required><p class="field__err">Please enter your name.</p></div><div class="field"><label for="bk-phone">Phone number</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" required data-phone></div></div>
+          <div class="field"><label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" required><p class="field__err">Please enter a valid email address.</p></div>
           <div class="field"><label for="bk-msg">Anything we should know? (optional)</label><textarea id="bk-msg" name="message" placeholder="Where is the pain, and how long have you had it?">${state.area ? 'Area of concern: ' + state.area : ''}</textarea></div>`,
         confirm: `
           <h2>Check and confirm</h2><p class="hint">We will call you to confirm your appointment. Please give at least 48 hours' notice if you need to cancel.</p>
@@ -763,10 +936,11 @@
           </div>
         </div>
         <div class="form__nav"><button type="button" class="quiz__back" data-prev>← Back</button><button type="button" class="btn btn--plasma" data-next>Continue ${ICON.arrow}</button></div>`;
+      phones(root);
       let pane = 0, auto = 0;
       const nextBtn = $('[data-next]', root), prevBtn = $('[data-prev]', root);
       const summary = () => {
-        const rows = [['Request', state.intent], ['Clinic', state.clinic], ['Preferred day', state.date], ['Best time', state.time], ['Name', $('#bk-name', root).value], ['Phone', $('#bk-phone', root).value], ['Email', $('#bk-email', root).value]];
+        const rows = [['Request', state.intent], ['Clinic', state.clinic], ['Preferred day', state.date], ['Best time', state.time], ['Name', $('#bk-name', root).value], ['Phone', $('input[name=phone]', root).dataset.display || $('#bk-phone', root).value], ['Email', $('#bk-email', root).value]];
         $$('[data-summary]', root).forEach(s => s.innerHTML = rows.map(r => `<div><span>${r[0]}</span><b>${String(r[1]).replace(/</g, '&lt;')}</b></div>`).join(''));
       };
       const show = (n) => {
@@ -790,7 +964,7 @@
         if (k === 'date') return !!state.date;
         if (k === 'time') return !!state.time;
         if (k === 'when') return state.date && state.time;
-        if (k === 'details') { let ok = true; $$('[required]', root).forEach(i => { const good = i.value.trim() && i.checkValidity(); i.parentElement.classList.toggle('is-error', !good); if (!good) ok = false; }); return ok; }
+        if (k === 'details') { let ok = true; $$('[required]', root).forEach(i => { const good = i.checkValidity() && i.value.trim(); i.closest('.field').classList.toggle('is-error', !good); if (!good) ok = false; }); return ok; }
         return true;
       };
       const nudge = () => { nextBtn.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 320 }); };
@@ -943,7 +1117,7 @@
 
   /* ---------------- Boot ---------------- */
 
-  chrome(); marquee(); bodymap(); prp(); doctors(); quotes(); lists(); clinics(); faq(); quiz(); booking();
+  chrome(); marquee(); bodymap(); prp(); doctors(); quotes(); lists(); clinics(); faq(); candidate(); quiz(); booking();
   reveals(); counters(); scrollFx(); videos(); cells(); cursor();
   $$('.rail[id]').forEach(el => { if (!el.dataset.doctors) dragRail(el); });
   if (location.hash) setTimeout(() => { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }, 60);
