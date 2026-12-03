@@ -599,3 +599,5 @@ main:has(> .msc-knee) { overflow-x: clip; }
   /* short phones: the intro paragraph shows its first three lines, so the 3D keeps room above the text */
   .msc-knee--stack .msc-knee__station--intro .msc-knee__text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 }
+/* photos with a face at the top (e.g. hip-tendon-tears): the quote card hangs off the bottom-left edge instead */
+@media (min-width: 861px) { .pg-modern .cd-story__media.cd-story__media--quote-low .cd-quote { top: auto; bottom: -34px; } }
