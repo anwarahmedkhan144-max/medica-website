@@ -28,6 +28,22 @@
   /* the icon tiles inside cards wake up */
   .pg-elevate .cd-option > i, .pg-elevate .cd-part__n { transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s, background .45s, color .45s; }
   .pg-elevate .cd-option:hover > i, .pg-elevate .cd-part:hover .cd-part__n { transform: scale(1.08) rotate(-4deg); box-shadow: 0 10px 20px -10px rgba(0, 121, 181, .7); }
+  /* option rows: the row itself (and its divider lines) stays still and grey; only the icon + text slide right, clear of the accent bar */
+  .pg-elevate .cd-options:not(.cd-options--solo) .cd-option:hover { transform: none; box-shadow: none; border-color: var(--line); }
+  .pg-elevate .cd-options:not(.cd-options--solo) .cd-option { padding-right: 22px; }   /* room for the text to slide without being cut off */
+  .pg-elevate .cd-options:not(.cd-options--solo) .cd-option::before { top: 26px; bottom: 26px; }
+  .pg-elevate .cd-options:not(.cd-options--solo) .cd-option > div { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  .pg-elevate .cd-options:not(.cd-options--solo) .cd-option h3 { transition: color .35s; }
+  .pg-elevate .cd-options:not(.cd-options--solo) .cd-option:hover h3 { color: var(--plasma-deep); }
+  .pg-elevate .cd-options:not(.cd-options--solo) .cd-option:hover > div { transform: translateX(20px); }
+  /* the icon tile fills with the brand blue (no tilt, no drop shadow) */
+  .pg-elevate .cd-options:not(.cd-options--solo) .cd-option:hover > i { transform: translateX(20px); background: var(--plasma); color: #fff; box-shadow: none; }
+  /* article list rows (articles 2+ in the editorial layout) are plain rows, not cards: no lift, box or glow on hover;
+     the title turns blue, the photo zooms and the arrow nudges (custom.css) */
+  .pg-elevate .articles-feature .article:not(:first-child):hover { transform: none; box-shadow: none; border-color: var(--line); }
+  .pg-elevate .articles-feature .article:not(:first-child) .ev-spot { display: none; }
+  /* a calm wash from the left instead of the pointer-following glow */
+  .pg-elevate .cd-options:not(.cd-options--solo) .cd-option .ev-spot { background: linear-gradient(90deg, rgba(0, 142, 207, .06), rgba(0, 142, 207, 0) 60%); }
   /* FAQ: accent bar on the left of the hovered question */
   .pg-elevate .acc__item::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px;
     background: linear-gradient(var(--plasma), var(--plasma-deep)); transform: scaleY(0); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
