@@ -381,7 +381,11 @@
     el.classList.add('rail--auto');
     const SPEED = 34;   // px per second
     let pos = el.scrollLeft, last = 0, raf = 0, hold = 0, hover = false, seen = true;
-    const loopW = () => el.children[originals.length].offsetLeft - el.children[0].offsetLeft;   // width of one full set of cards
+    // width of one full set of cards; measured once (and again after a resize), not on every frame, which forced a layout each frame
+    let lw = 0;
+    const loopW = () => lw || (lw = el.children[originals.length].offsetLeft - el.children[0].offsetLeft);
+    addEventListener('resize', () => { lw = 0; }, { passive: true });
+    if (document.fonts) document.fonts.ready.then(() => { lw = 0; });
     const frame = (t) => {
       raf = 0;
       const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
@@ -459,9 +463,13 @@
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const box = document.createElement('div');
     box.className = 'pub-preview'; box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = '<div class="pub-preview__card">' + pubs.map((p) => p.img ? `<img src="${p.img}" alt="" width="720" height="720" decoding="async">` : '<i></i>').join('') + '</div><span class="pub-preview__ring"></span>';
+    box.innerHTML = '<div class="pub-preview__card">' + pubs.map((p) => p.img ? `<img data-src="${p.img}" alt="" width="720" height="720" decoding="async">` : '<i></i>').join('') + '</div><span class="pub-preview__ring"></span>';
     document.body.appendChild(box);
     const imgs = $$('.pub-preview__card > *', box), W = () => box.firstElementChild.offsetWidth || 300;
+    // the cover images are only downloaded when the pointer (or keyboard) first reaches the list, not with the page
+    let fetched = false;
+    const fetchCovers = () => { if (fetched) return; fetched = true; imgs.forEach((im) => { if (im.dataset.src) im.src = im.dataset.src; }); };
+    list.addEventListener('pointerenter', fetchCovers); list.addEventListener('focusin', fetchCovers);
     let tx = 0, ty = 0, x = 0, y = 0, vx = 0, raf = 0, on = false, cur = -1;
     const place = () => {
       const w = W(), gap = 36, flip = tx + gap + w > innerWidth - 16;

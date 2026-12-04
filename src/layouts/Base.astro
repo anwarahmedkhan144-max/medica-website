@@ -32,7 +32,10 @@ const { meta } = Astro.props as { meta: PageMeta };
   {(meta.preload || []).map((href) => <link rel="preload" as="image" href={href}>)}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  {/* Google Fonts loads without holding up the first paint (text shows in the fallback font for a moment, as display=swap does anyway) */}
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet"></noscript>
   {meta.css.map((href) => <link rel="stylesheet" href={href}>)}
   <noscript><style>[data-glass3d] :is(.msc-knee__glassimg, .cd-tear__still, .cd-mfn__still) { opacity: 1 !important; }</style></noscript>
 </head>
@@ -44,7 +47,8 @@ const { meta } = Astro.props as { meta: PageMeta };
   </main>
   <footer data-site-footer></footer>
   <script is:inline>window.MEDICA_WP = { static: true };</script>
-  {meta.scripts.map((s) => s.defer ? <script is:inline src={s.src} defer></script> : <script is:inline src={s.src}></script>)}
+  {/* every script is deferred: they still run in this order, but only once the page has been read, so the first paint is not held up */}
+  {meta.scripts.map((s) => <script is:inline src={s.src} defer></script>)}
   {meta.extraTail && <Fragment set:html={meta.extraTail} />}
 </body>
 </html>
