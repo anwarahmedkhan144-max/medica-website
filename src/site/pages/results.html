@@ -14,7 +14,7 @@
             <h1 class="h1"><span class="line"><span style="--i:0">Real people.</span></span><span class="line"><span style="--i:1"><em>Real results.</em></span></span></h1>
             <p class="lead fade-in" style="--d:.7s">Hear it from the people we have treated. Read their stories, watch them on camera or listen to longer conversations, then see the research behind the treatments.</p>
             <div class="rh-hero__cta fade-in" style="--d:.85s">
-              <a class="btn btn--plasma" href="#hear">Start exploring <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--plasma" href="#stories">Start exploring <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
               <a class="link" href="#research">See the research</a>
             </div>
           </div>
@@ -29,86 +29,55 @@
       </div>
     </section>
 
-    <!-- PORTALS: three ways to hear from patients -->
-    <section class="section rh-portals-sec" id="hear">
+    <!-- QUOTE BAND: two rows of short patient quotes drifting in opposite directions (the same quotes are in the list below) -->
+    <section class="rs-band on-dark" aria-label="Short patient quotes">
+      <div data-rs-marquee aria-hidden="true"></div>
+    </section>
+
+    <section class="section rs-stories" id="stories" data-rs-stories>
       <div class="container">
         <div class="section-head">
-          <div class="reveal"><span class="eyebrow">Three ways to hear it</span><h2 class="h2">Read it, watch it, <em>or listen.</em></h2></div>
-          <p class="lead reveal" style="--d:.1s">Every story here comes from a patient treated at our clinics. Individual results vary and cannot be guaranteed.</p>
+          <div class="reveal"><span class="eyebrow">Written testimonials</span><h2 class="h2">In their <em>own words.</em></h2></div>
+          <div class="section-head__aside reveal" style="--d:.1s"><p class="lead">Unedited feedback from patients treated at our clinics. Individual results vary and cannot be guaranteed.</p><a class="link" href="video-testimonials.html">Watch video testimonials</a></div>
         </div>
-        <div class="rh-portals">
-          <a class="rh-portal rh-portal--read reveal" href="patient-stories.html">
-            <span class="rh-portal__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="pen" d="M30 8l10 10-20 20H10V28z"/><path class="line" d="M8 44h32"/></svg></span>
-            <span class="rh-portal__n"><b data-rh-n="written">136</b> written stories</span>
-            <h3>Read their stories</h3>
-            <p>Written feedback, exactly as patients wrote it. Search by what matters to you.</p>
-            <span class="rh-portal__go">Patient stories <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="rh-portal rh-portal--watch reveal" style="--d:.08s" href="video-testimonials.html">
-            <span class="rh-portal__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="ring" cx="24" cy="24" r="18"/><path class="tri" d="M20 16.5v15l12-7.5z"/></svg></span>
-            <span class="rh-portal__n"><b data-rh-n="videos">188</b> video stories</span>
-            <h3>Watch them on camera</h3>
-            <p>Short videos of patients talking about their treatment and recovery.</p>
-            <span class="rh-portal__go">Video testimonials <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="rh-portal rh-portal--listen reveal" style="--d:.16s" href="podcast-testimonials.html">
-            <span class="rh-portal__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect class="b b1" x="9" y="14" width="4" height="20" rx="2"/><rect class="b b2" x="17" y="9" width="4" height="30" rx="2"/><rect class="b b3" x="25" y="16" width="4" height="16" rx="2"/><rect class="b b4" x="33" y="11" width="4" height="26" rx="2"/></svg></span>
-            <span class="rh-portal__n"><b data-rh-n="podcasts">29</b> podcast episodes</span>
-            <h3>Listen to the podcast</h3>
-            <p>Longer, unhurried conversations about life before and after treatment.</p>
-            <span class="rh-portal__go">Podcast testimonials <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
-          </a>
-        </div>
+        <div data-testimonials><!-- all written testimonials from medicastemcells.com, rendered by assets/js/testimonials.js --></div>
       </div>
     </section>
 
-    <!-- READ: a swipeable carousel of short written stories -->
-    <section class="section rh-read-sec" id="stories">
+    <!-- VIDEO TESTIMONIALS: a 3D carousel. The front video is large, the others turn away behind it; a blurred copy of the
+         front thumbnail lights the background. Built by results-hub.js from MEDICA_VIDEOS. -->
+    <section class="section rh-cine on-dark" id="videos">
+      <span class="rh-cine__amb" data-rh-cineamb aria-hidden="true"></span>
       <div class="container">
         <div class="rh-head">
-          <div class="reveal"><span class="eyebrow">Read</span><h2 class="h2">In their <em>own words.</em></h2></div>
+          <div class="reveal"><span class="eyebrow">Video testimonials</span><h2 class="h2">See it <em>in their faces.</em></h2></div>
           <div class="rh-head__side reveal" style="--d:.1s">
-            <div class="rh-nav"><button type="button" class="rh-nav__btn" data-rh-prev aria-label="Previous stories"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="rh-nav__btn" data-rh-next aria-label="Next stories"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
-            <a class="link" href="patient-stories.html">Read all <span data-rh-n="written">136</span> stories</a>
+            <div class="rh-nav"><button type="button" class="rh-nav__btn rh-nav__btn--dark" data-rh-cprev aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="rh-nav__btn rh-nav__btn--dark" data-rh-cnext aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+            <a class="link" href="video-testimonials.html">Browse all <span data-rh-n="videos">188</span> videos</a>
           </div>
         </div>
       </div>
-      <div class="rh-rail reveal" data-rh-rail tabindex="0" aria-label="Patient stories, scroll sideways for more"></div>
-      <div class="container"><div class="rh-progress" aria-hidden="true"><i data-rh-progress></i></div></div>
-    </section>
-
-    <!-- WATCH: featured video mosaic -->
-    <section class="section rh-watch-sec on-dark" id="videos">
-      <span class="rh-watch-sec__glow" aria-hidden="true"></span>
+      <div class="rh-cine__stage reveal" data-rh-cine aria-roledescription="carousel" aria-label="Video testimonials"></div>
       <div class="container">
-        <div class="rh-head">
-          <div class="reveal"><span class="eyebrow">Watch</span><h2 class="h2">On camera, <em>in their words.</em></h2></div>
-          <div class="rh-head__side reveal" style="--d:.1s"><a class="link" href="video-testimonials.html">Browse all <span data-rh-n="videos">188</span> videos</a></div>
+        <div class="rh-cine__foot">
+          <p class="rh-cine__cap" data-rh-cinecap aria-live="polite"></p>
+          <div class="rh-cine__dots" data-rh-cinedots aria-hidden="true"></div>
         </div>
-        <div class="rh-mosaic reveal" data-rh-videos></div>
       </div>
     </section>
 
-    <!-- LISTEN: podcast episodes as record sleeves -->
-    <section class="section rh-listen-sec" id="podcasts">
+    <!-- PODCAST TESTIMONIALS: episode cards with full covers, a light border that sweeps round on hover and live sound bars.
+         Built by results-hub.js from MEDICA_PODCASTS. -->
+    <section class="section rh-air" id="podcasts">
+      <svg class="rh-air__wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 C 120 40 240 160 360 100 S 600 40 720 100 960 160 1080 100 1320 40 1440 100"/><path d="M0 110 C 140 170 260 50 380 110 S 620 170 740 110 980 50 1100 110 1340 170 1440 110"/></svg>
       <div class="container">
         <div class="rh-head">
-          <div class="reveal"><span class="eyebrow">Listen</span><h2 class="h2">Longer <em>conversations.</em></h2></div>
+          <div class="reveal"><span class="eyebrow">Podcast testimonials</span><h2 class="h2">Pull up a chair <em>and listen.</em></h2></div>
           <div class="rh-head__side reveal" style="--d:.1s"><a class="link" href="podcast-testimonials.html">All <span data-rh-n="podcasts">29</span> episodes</a></div>
         </div>
-        <div class="rh-sleeves" data-rh-podcasts></div>
+        <div class="rh-eps" data-rh-eps></div>
       </div>
     </section>
-
-    <!-- player used by the video and podcast previews -->
-    <div class="rh-box" data-rh-box hidden role="dialog" aria-modal="true" aria-label="Patient testimonial player">
-      <div class="rh-box__scrim" data-rh-close></div>
-      <div class="rh-box__panel">
-        <button type="button" class="rh-box__close" data-rh-close aria-label="Close the player"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <div class="rh-box__media" data-rh-media></div>
-        <p class="rh-box__cap" data-rh-cap></p>
-      </div>
-    </div>
 
     <!-- WHAT PATIENTS REPORT: framed photo with a turning light edge; the four changes as glass tiles with small looping icons -->
     <section class="section section--ink on-dark rs-given">
@@ -156,3 +125,14 @@
         <div data-articles></div>
       </div>
     </section>
+
+    <!-- player used by the video and podcast previews -->
+    <div class="rh-box" data-rh-box hidden role="dialog" aria-modal="true" aria-label="Patient testimonial player">
+      <div class="rh-box__scrim" data-rh-close></div>
+      <div class="rh-box__panel">
+        <button type="button" class="rh-box__close" data-rh-close aria-label="Close the player"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="rh-box__media" data-rh-media></div>
+        <p class="rh-box__cap" data-rh-cap></p>
+      </div>
+    </div>
+
