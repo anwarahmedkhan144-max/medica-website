@@ -1,0 +1,80 @@
+    <!-- HERO: studio feel; copy on the left, a spinning record with a live audio ring and a tonearm on the right,
+         plus a "now featuring" card that cycles through the guests (styles: assets/css/podcast-testimonials.css;
+         behaviour: assets/js/podcast-testimonials.js) -->
+    <section class="pc-hero on-dark">
+      <span class="pc-hero__aura pc-hero__aura--a" aria-hidden="true"></span><span class="pc-hero__aura pc-hero__aura--b" aria-hidden="true"></span>
+      <div class="container">
+        <div class="pc-hero__grid">
+          <div class="pc-hero__copy">
+            <nav class="crumbs fade-in" style="--d:.1s" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="results.html">Results</a><span>/</span><span>Podcast testimonials</span></nav>
+            <span class="pc-onair fade-in" style="--d:.15s"><i aria-hidden="true"></i>Podcast testimonials</span>
+            <h1 class="h1"><span class="line"><span style="--i:0">Pull up a chair.</span></span><span class="line"><span style="--i:1"><em>Hear it from them.</em></span></span></h1>
+            <p class="lead fade-in" style="--d:.7s">Longer, unhurried conversations with our patients about their experience with Medica Stem Cells clinic, and about life before and after treatment.</p>
+            <div class="pc-hero__cta fade-in" style="--d:.85s">
+              <button type="button" class="btn btn--plasma" data-pc-play-latest>Play the latest episode <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+              <a class="link" href="#episodes">Browse all episodes</a>
+            </div>
+            <dl class="pc-hero__stats fade-in" style="--d:1s">
+              <div><dt>Episodes</dt><dd data-pc-count="all">29</dd></div>
+              <div><dt>Knee stories</dt><dd data-pc-count="knee">15</dd></div>
+              <div><dt>Joints covered</dt><dd>6</dd></div>
+            </dl>
+          </div>
+
+          <div class="pc-deck fade-in" style="--d:.45s" data-pc-deck>
+            <div class="pc-deck__ring" data-pc-ring aria-hidden="true"></div>
+            <button type="button" class="pc-disc" data-pc-disc aria-label="Play the featured episode">
+              <span class="pc-disc__grooves" aria-hidden="true"></span>
+              <span class="pc-disc__shine" aria-hidden="true"></span>
+              <span class="pc-disc__label"><small data-pc-disc-ep>EP 29</small><b data-pc-disc-name>Patsy</b><em data-pc-disc-area>Knee pain</em></span>
+              <span class="pc-disc__hole" aria-hidden="true"></span>
+            </button>
+            <svg class="pc-arm" viewBox="0 0 120 260" aria-hidden="true"><circle cx="92" cy="26" r="20"/><circle class="pc-arm__pivot" cx="92" cy="26" r="7"/><path d="M92 26 L92 170 Q92 196 70 214"/><rect x="52" y="204" width="30" height="40" rx="6" transform="rotate(38 67 224)"/></svg>
+            <div class="pc-now" data-pc-now>
+              <span class="pc-now__thumb"><img alt="" data-pc-now-img referrerpolicy="no-referrer"></span>
+              <span class="pc-now__txt"><small><i class="pc-eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i>Now featuring</small><b data-pc-now-name>Patsy</b><span data-pc-now-area>Knee pain</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUEST BAND: the names of everyone who came on the podcast, drifting past in large outlined type -->
+    <section class="pc-band on-dark" aria-label="Podcast guests">
+      <div class="pc-band__row" data-pc-band aria-hidden="true"></div>
+    </section>
+
+    <!-- EPISODES: a pinned player on the left, the full episode guide on the right -->
+    <section class="section pc-eps-sec" id="episodes">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">The episode guide</span><h2 class="h2">Every episode. <em>Press play.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">Choose a conversation from the guide and it plays here, on this page. Individual results vary and cannot be guaranteed.</p>
+        </div>
+        <div class="pc-eps" data-pc-episodes>
+          <div class="pc-player reveal" data-pc-player></div>
+          <div class="pc-guide reveal" style="--d:.1s">
+            <div class="pc-chips" role="group" aria-label="Filter episodes by area" data-pc-chips></div>
+            <ol class="pc-list" data-pc-list></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA: an "on air" sign -->
+    <section class="section section--tight pc-cta-sec">
+      <div class="container">
+        <div class="pc-cta reveal on-dark">
+          <span class="pc-cta__wave" aria-hidden="true" data-pc-ctawave></span>
+          <div class="pc-cta__copy">
+            <span class="pc-onair pc-onair--lit"><i aria-hidden="true"></i>Your story could be next</span>
+            <h2 class="h2">Ready to talk about <em>your joint pain?</em></h2>
+            <p class="lead">Book a consultation with one of our doctors to find out whether regenerative treatment may be suitable for you.</p>
+          </div>
+          <div class="pc-cta__actions">
+            <a class="btn btn--plasma" href="book.html">Book a consultation <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            <a class="link" href="video-testimonials.html">Watch video testimonials</a>
+          </div>
+        </div>
+      </div>
+    </section>

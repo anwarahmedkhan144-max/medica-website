@@ -1,0 +1,76 @@
+    <!-- HERO: dark stage, copy on the left; on the right three drifting columns of patient video thumbnails behind a glowing
+         play button that opens the newest story (styles: assets/css/video-testimonials.css; behaviour: assets/js/video-testimonials.js) -->
+    <section class="vt-hero on-dark">
+      <span class="vt-hero__aura vt-hero__aura--a" aria-hidden="true"></span><span class="vt-hero__aura vt-hero__aura--b" aria-hidden="true"></span>
+      <div class="container">
+        <div class="vt-hero__grid">
+          <div class="vt-hero__copy">
+            <nav class="crumbs fade-in" style="--d:.1s" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="results.html">Results</a><span>/</span><span>Video testimonials</span></nav>
+            <span class="eyebrow fade-in" style="--d:.15s">Video testimonials</span>
+            <h1 class="h1"><span class="line"><span style="--i:0">Real patients.</span></span><span class="line"><span style="--i:1"><em>Real recoveries.</em></span></span></h1>
+            <p class="lead fade-in" style="--d:.7s">Over 100 patients talking about their experience with Medica Stem Cells clinic, in their own words and on camera.</p>
+            <div class="vt-hero__cta fade-in" style="--d:.85s">
+              <a class="btn btn--plasma" href="#library">Browse all videos <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+              <a class="link" href="results.html#stories">Read written testimonials</a>
+            </div>
+            <div class="vt-hero__stats fade-in" style="--d:1s">
+              <div><b data-vt-count="all">188</b><span>patient videos</span></div>
+              <div><b data-vt-count="knee">114</b><span>knee stories</span></div>
+              <div><b data-vt-count="hip">35</b><span>hip stories</span></div>
+              <div><b data-vt-count="shoulder">32</b><span>shoulder stories</span></div>
+            </div>
+          </div>
+          <div class="vt-hero__stage fade-in" style="--d:.5s">
+            <div class="vt-reel" data-vt-reel aria-hidden="true"></div>
+            <button type="button" class="vt-hero__play" data-vt-play-latest aria-label="Play the newest video testimonial">
+              <span class="vt-play vt-play--hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><i></i><i></i><i></i></span>
+              <span class="vt-hero__playtxt"><b>Watch the newest story</b><small>Press play, sound on</small></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED: the five newest stories; a large player on the left, the list on the right (advances on its own) -->
+    <section class="section vt-feat-sec">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">Latest stories</span><h2 class="h2">Just <em>added.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">The newest conversations with our patients, recorded after their treatment. Individual results vary and cannot be guaranteed.</p>
+        </div>
+        <div class="vt-feat reveal" data-vt-featured>
+          <div class="vt-feat__main"></div>
+          <div class="vt-feat__list" role="group" aria-label="Latest video testimonials"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIBRARY: every video, filtered by area -->
+    <section class="section vt-lib on-dark" id="library">
+      <span class="vt-lib__glow" aria-hidden="true"></span>
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">The full library</span><h2 class="h2">Every story, <em>by area.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">Pick a part of the body to see the patients who were treated for it. Videos play here, on this page.</p>
+        </div>
+        <div data-vt-library></div>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="section section--tight vt-cta-sec">
+      <div class="container">
+        <div class="vt-cta reveal">
+          <span class="vt-cta__rings" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="vt-cta__copy">
+            <span class="eyebrow">Your story could be next</span>
+            <h2 class="h2">Talk to us about <em>your joint pain.</em></h2>
+            <p class="lead">Book a consultation with one of our doctors to find out whether regenerative treatment may be suitable for you.</p>
+          </div>
+          <div class="vt-cta__actions">
+            <a class="btn btn--plasma" href="book.html">Book a consultation <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            <a class="link" href="results.html">Results &amp; research</a>
+          </div>
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,76 @@
+    <!-- HERO: the same hero as the Results page: slow-zooming photo with drifting light, copy on the left, a live stack of
+         short patient quotes on the right (styles: assets/css/results-motion.css .rs-hero / .rs-live; built by assets/js/results-motion.js) -->
+    <section class="page-hero page-hero--media on-dark rs-hero">
+      <div class="page-hero__bg"><img src="assets/img/life-grandchild.webp" alt="" style="object-position:50% 35%"></div>
+      <span class="rs-hero__glow" aria-hidden="true"></span><span class="rs-hero__grain" aria-hidden="true"></span>
+      <div class="container">
+        <div class="rs-hero__grid">
+          <div class="rs-hero__copy">
+            <nav class="crumbs fade-in" style="--d:.1s" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="results.html">Results</a><span>/</span><span>Patient stories</span></nav>
+            <span class="eyebrow fade-in" style="--d:.15s">Patient stories</span>
+            <h1 class="h1"><span class="line"><span style="--i:0">Stairs. Gardens.</span></span><span class="line"><span style="--i:1"><em>Grandchildren.</em></span></span></h1>
+            <p class="lead fade-in" style="--d:.7s">The results that matter are the everyday ones. Here is what our patients tell us, in their own words and exactly as they wrote it.</p>
+            <div class="hero__stats rs-stats fade-in" style="--d:.9s">
+              <div class="stat"><b><span data-count="6000">6,000</span><sup>+</sup></b><span>patients treated</span></div>
+              <div class="stat"><b><span data-count="10000">10,000</span><sup>+</sup></b><span>treatments completed</span></div>
+              <div class="stat"><b><span data-count="136">136</span></b><span>written stories</span></div>
+            </div>
+          </div>
+          <div class="rs-live fade-in" style="--d:1s" data-rs-live aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE BAND: two rows of short patient quotes drifting in opposite directions -->
+    <section class="rs-band on-dark" aria-label="Short patient quotes">
+      <div data-rs-marquee aria-hidden="true"></div>
+    </section>
+
+    <!-- WHAT THEY MENTION: phrase bars counted live from the stories -->
+    <section class="section ps-themes-sec">
+      <div class="container">
+        <div class="ps-themes">
+          <div class="ps-themes__head reveal">
+            <span class="eyebrow">What they mention most</span>
+            <h2 class="h2">The words that <em>keep coming up.</em></h2>
+            <p class="lead">We counted how many of the written stories mention each of these. Pick one to read those stories.</p>
+          </div>
+          <ol class="ps-bars" data-ps-bars></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE STORIES: search, area filters and an editorial grid of letters -->
+    <section class="section ps-lib on-dark" id="stories">
+      <span class="ps-lib__glow" aria-hidden="true"></span>
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">Every story</span><h2 class="h2">Read them <em>all.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">Search for something that matters to you, like stairs, sleep or golf, or choose a part of the body.</p>
+        </div>
+        <div data-ps-library></div>
+      </div>
+    </section>
+
+    <!-- MORE WAYS TO HEAR FROM PATIENTS + booking -->
+    <section class="section section--tight ps-more-sec">
+      <div class="container">
+        <div class="ps-more">
+          <a class="ps-more__card ps-more__card--video reveal" href="video-testimonials.html">
+            <span class="ps-more__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+            <span class="ps-more__txt"><small>Video testimonials</small><b>Watch patients on camera</b></span>
+            <svg class="ps-more__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </a>
+          <a class="ps-more__card ps-more__card--pod reveal" style="--d:.08s" href="podcast-testimonials.html">
+            <span class="ps-more__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+            <span class="ps-more__txt"><small>Podcast testimonials</small><b>Listen to longer conversations</b></span>
+            <svg class="ps-more__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </a>
+          <div class="ps-more__book reveal on-dark" style="--d:.16s">
+            <span class="eyebrow">Your story could be next</span>
+            <h2 class="h2">Talk to us about <em>your joint pain.</em></h2>
+            <a class="btn btn--plasma" href="book.html">Book a consultation <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>

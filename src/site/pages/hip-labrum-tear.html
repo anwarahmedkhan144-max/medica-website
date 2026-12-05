@@ -64,6 +64,7 @@
       <div class="container"><div class="cd-toc__in">
         <a href="#overview">Overview</a>
         <a href="#anatomy">Hip anatomy</a>
+        <a href="#causes">Causes</a>
         <a href="#problems">Common problems</a>
         <a href="#conventional">Conventional care</a>
         <a href="#regenerative">Regenerative therapy</a>
@@ -91,6 +92,59 @@
               <a class="link" href="#anatomy">Explore the hip</a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY IT MATTERS: the labrum as a seal. Cross-section of ball + socket; healthy ⇄ torn flips by itself while on screen
+         (fluid held in vs leaking out through the tear, the ball catching). assets/js/labrum-motion.js + assets/css/labrum-motion.css -->
+    <section class="section section--ink on-dark lm-seal" id="seal" data-lm-seal data-state="healthy" aria-labelledby="lm-seal-t">
+      <div class="container">
+        <div class="lm-seal__grid">
+          <div class="lm-seal__text reveal stack">
+            <span class="eyebrow">Why a small tear matters</span>
+            <h2 class="h2" id="lm-seal-t">The labrum seals <em>the joint.</em></h2>
+            <p>Like the rubber ring on a jar lid, the labrum runs around the rim of the socket. It deepens the socket, helps to keep the joint fluid in and holds the ball of the thigh bone steady as you move.</p>
+            <p>When it tears, that seal can break. The torn edge may catch as the hip moves, which can bring on the clicking, locking and pain many patients describe.</p>
+            <div class="lm-toggle" role="group" aria-label="Show the labrum">
+              <button type="button" data-lm-state="healthy" aria-pressed="true">Healthy labrum</button>
+              <button type="button" data-lm-state="torn" aria-pressed="false">Torn labrum</button>
+            </div>
+            <ul class="lm-read" aria-live="polite">
+              <li><small>Seal</small><b><span class="is-h">Intact all the way round</span><span class="is-t">Broken at the tear</span></b></li>
+              <li><small>Joint fluid</small><b><span class="is-h">Held in the joint</span><span class="is-t">Can escape</span></b></li>
+              <li><small>Movement</small><b><span class="is-h">Smooth and steady</span><span class="is-t">May catch or click</span></b></li>
+            </ul>
+          </div>
+          <figure class="lm-seal__fig reveal" style="--d:.12s">
+            <div class="lm-seal__stage">
+              <!-- live 3D: the real hip bones (assets/js/hip-labrum-seal-3d.js, models assets/models/hip-parts.bin, loaded by
+                   condition.js [data-glass3d]); the drawing below shows only if 3D can't run -->
+              <div class="lm-seal__3d" data-glass3d data-module="assets/js/hip-labrum-seal-3d.js?v=3" data-assets="assets/knee-hero/">
+                <canvas class="lm-seal__canvas" aria-hidden="true"></canvas>
+                <span class="lm-tag" data-lm-tag="socket" aria-hidden="true"><i></i>Socket</span>
+                <span class="lm-tag" data-lm-tag="ball" aria-hidden="true"><i></i>Ball of the thigh bone</span>
+                <span class="lm-tag" data-lm-tag="labrum" data-side="l" aria-hidden="true"><i></i>Labrum</span>
+                <span class="lm-tag lm-tag--tear" data-lm-tag="tear" aria-hidden="true"><i></i>Tear</span>
+              </div>
+              <svg class="lm-svg" viewBox="0 0 480 480" aria-hidden="true" focusable="false">
+                <defs><radialGradient id="lmBone" cx=".4" cy=".32" r=".85"><stop offset="0" stop-color="#e9f5fd" stop-opacity=".5"/><stop offset="1" stop-color="#7fb7da" stop-opacity=".1"/></radialGradient></defs>
+                <circle class="lm-ring" cx="240" cy="250" r="140"/>
+                <g class="lm-ball"><path class="lm-bone" d="M318 300C350 312 380 318 402 306C428 296 450 318 441 346C434 382 432 440 432 520L352 520C352 450 344 410 316 385C296 368 270 362 246 362Z"/><circle class="lm-bone" cx="240" cy="250" r="112"/><path class="lm-cart" d="M344.3,278 A108 108 0 1 0 135.7,278"/>
+                  <text class="lm-label" x="240" y="246" text-anchor="middle">Ball of the</text><text class="lm-label" x="240" y="268" text-anchor="middle">thigh bone</text></g>
+                <path class="lm-bone" d="M389.7,276.4 A152 152 0 1 0 90.3,276.4 L119.9,271.2 A122 122 0 1 1 360.1,271.2Z"/>
+                <g class="lm-fluid"><circle cx="355.9" cy="233.7" r="4.2"/><circle cx="349.5" cy="208.8" r="3"/><circle cx="337.9" cy="185.9" r="3"/><circle cx="321.6" cy="166.1" r="4.2"/><circle cx="301.3" cy="150.3" r="3"/><circle cx="278.1" cy="139.4" r="3"/><circle cx="253" cy="133.7" r="4.2"/><circle cx="227.4" cy="133.7" r="3"/><circle cx="202.3" cy="139.2" r="3"/><circle cx="179" cy="150.1" r="4.2"/><circle cx="158.7" cy="165.8" r="3"/><circle cx="142.3" cy="185.6" r="3"/><circle cx="130.6" cy="208.5" r="4.2"/><circle cx="124.2" cy="233.3" r="3"/></g>
+                <path class="lm-lab lm-lab--l" d="M120 271L88 277Q108 300 144 314Q130 292 120 271Z"/><path class="lm-lab lm-lab--r" d="M360 271L392 277Q386 286 380 291L366 290Q364 281 360 271Z"/><path class="lm-lab lm-lab--r lm-lab--b" d="M366 290L380 291Q362 306 336 314Q352 302 366 290Z"/>
+                <path class="lm-crack" d="M363 287L384 294"/>
+                <g class="lm-leak"><circle style="--k:0" cx="352" cy="298" r="3.6"/><circle style="--k:1" cx="354" cy="297" r="3.3000000000000003"/><circle style="--k:2" cx="356" cy="296" r="3"/><circle style="--k:3" cx="358" cy="295" r="2.7"/><circle style="--k:4" cx="360" cy="294" r="2.4000000000000004"/></g>
+                <circle class="lm-ping" cx="376" cy="292" r="14"/>
+                <path class="lm-lead" d="M240 92V70"/><text class="lm-label" x="240" y="60" text-anchor="middle">Socket</text>
+                <path class="lm-lead" d="M100 292L62 336"/><text class="lm-label" x="30" y="358">Labrum</text>
+                <path class="lm-lead" d="M138.7,191.5L70 140"/><text class="lm-label" x="22" y="130">Joint fluid</text>
+              </svg>
+            </div>
+            <figcaption class="lm-seal__cap">3D model of the hip bones · labrum and joint fluid illustrative</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -183,16 +237,60 @@
       </div>
     </section>
 
+    <!-- CAUSES: explorer. Tabs auto-advance while on screen (a progress bar fills under the active one; hover pauses,
+         a click or the arrow keys take over); the hip schematic changes for each cause: the cam bump levering on the rim,
+         the thigh twisting, an impact, the cartilage fraying, a shallow socket letting the ball drift.
+         assets/js/labrum-motion.js + assets/css/labrum-motion.css (.lm-cause) -->
+    <section class="section" id="causes" data-cd-section>
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">What causes a labral tear?</span><h2 class="h2">Five ways <em>it can tear.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">Some tears follow a single injury; many build up over time. Select a cause to see what happens inside the hip.</p>
+        </div>
+        <div class="lm-cause" data-lm-cause>
+          <div class="lm-tabs reveal" role="tablist" aria-label="Causes of a hip labral tear" aria-orientation="vertical">
+            <button type="button" class="lm-tab" role="tab" id="lm-tab-fai" data-c="fai" aria-controls="lm-stage" aria-selected="true"><span class="lm-tab__i" aria-hidden="true">01</span><b>Impingement (FAI)</b><span class="lm-tab__d"><span>The shape of the ball or socket makes the bones pinch the labrum when the hip bends.</span></span><span class="lm-tab__bar" aria-hidden="true"></span></button>
+            <button type="button" class="lm-tab" role="tab" id="lm-tab-sport" data-c="sport" aria-controls="lm-stage" aria-selected="false" tabindex="-1"><span class="lm-tab__i" aria-hidden="true">02</span><b>Twisting and pivoting</b><span class="lm-tab__d"><span>Repeated turning in sports such as football, hurling, golf and dance.</span></span><span class="lm-tab__bar" aria-hidden="true"></span></button>
+            <button type="button" class="lm-tab" role="tab" id="lm-tab-injury" data-c="injury" aria-controls="lm-stage" aria-selected="false" tabindex="-1"><span class="lm-tab__i" aria-hidden="true">03</span><b>A fall or accident</b><span class="lm-tab__d"><span>A sudden injury, such as a fall or a car accident, can tear the labrum.</span></span><span class="lm-tab__bar" aria-hidden="true"></span></button>
+            <button type="button" class="lm-tab" role="tab" id="lm-tab-wear" data-c="wear" aria-controls="lm-stage" aria-selected="false" tabindex="-1"><span class="lm-tab__i" aria-hidden="true">04</span><b>Wear and tear</b><span class="lm-tab__d"><span>The labrum can fray as the joint wears, often alongside hip osteoarthritis.</span></span><span class="lm-tab__bar" aria-hidden="true"></span></button>
+            <button type="button" class="lm-tab" role="tab" id="lm-tab-dys" data-c="dys" aria-controls="lm-stage" aria-selected="false" tabindex="-1"><span class="lm-tab__i" aria-hidden="true">05</span><b>Shallow socket or loose joint</b><span class="lm-tab__d"><span>Hip dysplasia or lax joints put extra load on the rim of the socket.</span></span><span class="lm-tab__bar" aria-hidden="true"></span></button>
+          </div>
+          <div class="lm-stage reveal" style="--d:.12s" id="lm-stage" role="tabpanel" aria-labelledby="lm-tab-fai" data-c="fai">
+            <svg class="lm-svg" viewBox="0 0 480 440" aria-hidden="true" focusable="false">
+                <g class="lm-x lm-x-sport"><g class="lm-rot-g"><circle class="lm-rot" cx="240" cy="250" r="172"/><path class="lm-arrow" d="M412 250l-10-16 20 0z"/><path class="lm-arrow" d="M68 250l10 16-20 0z"/></g></g>
+                <g class="lm-femur"><path class="lm-bone" d="M318 300C350 312 380 318 402 306C428 296 450 318 441 346C434 382 432 440 432 520L352 520C352 450 344 410 316 385C296 368 270 362 246 362Z"/><circle class="lm-bone" cx="240" cy="250" r="112"/><path class="lm-cart" d="M344.3,278 A108 108 0 1 0 135.7,278"/>
+                  <g class="lm-x lm-x-fai"><circle class="lm-cam" cx="328.5" cy="310.1" r="15"/></g><g class="lm-x lm-x-wear"><path class="lm-wearcart" d="M344.3,278 A108 108 0 1 0 135.7,278"/></g></g>
+                <g class="lm-socket"><path class="lm-bone" d="M389.7,276.4 A152 152 0 1 0 90.3,276.4 L119.9,271.2 A122 122 0 1 1 360.1,271.2Z"/><path class="lm-lab lm-lab--l" d="M120 271L88 277Q108 300 144 314Q130 292 120 271Z"/><path class="lm-lab lm-lab--r" d="M360 271L392 277Q386 286 380 291L366 290Q364 281 360 271Z"/><path class="lm-lab lm-lab--r lm-lab--b" d="M366 290L380 291Q362 306 336 314Q352 302 366 290Z"/></g>
+                <g class="lm-x lm-x-fai"><path class="lm-hit" d="M356 286l5 -13 3 12 12 -5 -8 10 12 5 -13 2 3 12 -8 -10 -6 11 -1 -13 -12 2 10 -8z"/></g>
+                <g class="lm-x lm-x-injury"><g class="lm-impact"><path class="lm-arrow" d="M446 330L474 308V321H530V339H474V352Z"/></g>
+                  <circle class="lm-shock" cx="440" cy="330" r="16" style="transform-origin:440px 330px"/><circle class="lm-shock" cx="440" cy="330" r="28" style="transform-origin:440px 330px"/></g>
+                <g class="lm-x lm-x-dys"><path class="lm-lead" d="M96 210Q60 180 64 140"/><text class="lm-label" x="30" y="128">Shallow socket</text></g>
+              </svg>
+            <div class="lm-stage__cap"><p class="lm-stage__name" aria-hidden="true"><span class="n-fai">Impingement (FAI)</span><span class="n-sport">Twisting and pivoting</span><span class="n-injury">A fall or accident</span><span class="n-wear">Wear and tear</span><span class="n-dys">Shallow socket or loose joint</span></p><span class="lm-stage__tag">Illustrative</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- COMMON PROBLEMS -->
     <section class="section section--sand" id="problems" data-cd-section>
       <div class="container">
         <div class="section-head">
           <div class="reveal"><span class="eyebrow">Common hip problems</span><h2 class="h2">When the hip <em>starts to complain.</em></h2></div>
           <div class="reveal" style="--d:.1s">
-            <p class="lead">Hip problems can bring a mix of symptoms:</p>
-            <ul class="cd-symptoms"><li>Groin or outer-hip pain</li><li>Stiffness</li><li>Limping</li><li>Restricted movement</li><li>Clicking or catching</li><li>Pain at night</li></ul>
+            <p class="lead">Some labral tears cause few symptoms. Others can show up in the ways below.</p>
           </div>
         </div>
+        <!-- symptom signals (from the FAQ below): each glyph animates once as it scrolls in and loops on hover / focus;
+             cards tilt and light up towards the pointer (assets/js/labrum-motion.js, assets/css/labrum-motion.css .lm-sig) -->
+        <ul class="lm-sig" aria-label="Common signs of a hip labral tear">
+          <li class="lm-sig__card reveal" style="--d:0.00s" tabindex="0"><span class="lm-sig__ico" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><circle class="g g-pulse" cx="20" cy="20" r="11"/><circle class="g g-pulse2" cx="20" cy="20" r="11"/><circle class="hot" cx="20" cy="20" r="5"/></svg></span><span><span class="lm-sig__n" aria-hidden="true">01</span><b>Groin or front-of-hip pain</b><p>Often felt deep inside the joint</p></span></li>
+          <li class="lm-sig__card reveal" style="--d:0.07s" tabindex="0"><span class="lm-sig__ico" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M7 31a13 13 0 0 1 26 0"/><circle cx="20" cy="30" r="5"/><g class="g g-spark"><path d="M20 6v5M30 9l-3 3.5M10 9l3 3.5M35 18h-4.5M5 18h4.5"/></g></svg></span><span><span class="lm-sig__n" aria-hidden="true">02</span><b>Clicking or catching</b><p>A torn edge can catch as the hip moves</p></span></li>
+          <li class="lm-sig__card reveal" style="--d:0.14s" tabindex="0"><span class="lm-sig__ico" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><rect x="10" y="18" width="20" height="15" rx="3.5"/><path class="g g-shackle" d="M14 18v-5a6 6 0 0 1 12 0v5"/><circle class="hot" cx="20" cy="25.5" r="2.4"/></svg></span><span><span class="lm-sig__n" aria-hidden="true">03</span><b>Locking</b><p>The hip may briefly stick or lock</p></span></li>
+          <li class="lm-sig__card reveal" style="--d:0.21s" tabindex="0"><span class="lm-sig__ico" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M6 31a14 14 0 0 1 28 0"/><path d="M28.6 20a14 14 0 0 1 5.4 11" stroke="#ff6b55"/><path class="g g-needle" d="M20 31V15"/><circle class="hot" cx="20" cy="31" r="2.6"/></svg></span><span><span class="lm-sig__n" aria-hidden="true">04</span><b>Stiffness</b><p>Less range when bending or turning the hip</p></span></li>
+          <li class="lm-sig__card reveal" style="--d:0.28s" tabindex="0"><span class="lm-sig__ico" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><g class="g g-pivot"><circle cx="20" cy="20" r="13" stroke="none"/><path d="M20 7a13 13 0 0 1 12.6 9.8"/><path d="M33.6 11.2l-1 5.6-5.4-1.6"/><path d="M20 33a13 13 0 0 1-12.6-9.8"/><path d="M6.4 28.8l1-5.6 5.4 1.6"/></g><circle class="hot" cx="20" cy="20" r="3.6"/></svg></span><span><span class="lm-sig__n" aria-hidden="true">05</span><b>Worse sitting or pivoting</b><p>Long sitting, twisting and turning can bring it on</p></span></li>
+          <li class="lm-sig__card reveal" style="--d:0.35s" tabindex="0"><span class="lm-sig__ico" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><g class="g g-wobble"><path d="M5 22h30"/><circle class="hot" cx="28" cy="16.5" r="3.6"/></g><path d="M20 22l-6 11h12z"/></svg></span><span><span class="lm-sig__n" aria-hidden="true">06</span><b>Feeling unstable</b><p>A sense that the hip may give way</p></span></li>
+        </ul>
         <div class="cd-problems">
           <article class="cd-problem reveal"><b>Hip surgery alternative</b><span>Non-surgical options to consider before a hip replacement.</span><a class="cd-problem__link" href="hip-surgery-alternative.html">Hip surgery alternative →</a></article>
           <article class="cd-problem reveal" style="--d:.04s"><b>Arthritis &amp; osteoarthritis</b><span>Targeting the inflammation and stiffness of a wearing joint.</span><a class="cd-problem__link" href="osteoarthritis-treatment.html">Arthritis &amp; osteoarthritis →</a></article>

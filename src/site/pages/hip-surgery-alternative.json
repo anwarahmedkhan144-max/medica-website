@@ -15,7 +15,8 @@
     "assets/knee-hero/knee-hero.css",
     "assets/css/custom.css",
     "assets/css/condition-modern.css",
-    "assets/css/elevate.css"
+    "assets/css/elevate.css",
+    "assets/css/sa-motion.css"
   ],
   "preload": [],
   "scripts": [
@@ -49,6 +50,10 @@
     },
     {
       "src": "assets/js/elevate.js",
+      "defer": true
+    },
+    {
+      "src": "assets/js/sa-motion.js",
       "defer": true
     }
   ]

@@ -1,17 +1,19 @@
 {
-  "title": "Results, patient stories & research — Medica Stem Cells",
-  "description": "Patient testimonials and published research behind Medica Stem Cells' non-surgical regenerative treatments.",
+  "title": "Results — patient stories, videos, podcasts & research | Medica Stem Cells",
+  "description": "Read, watch and listen to patients treated at Medica Stem Cells, and see the research behind our non-surgical regenerative treatments.",
   "canonical": "",
   "themeColor": "#0b2a45",
   "page": "results",
-  "bodyClass": "",
+  "bodyClass": "rs-page rh-page",
   "css": [
     "assets/css/site.css",
     "assets/css/menu.css",
     "assets/css/clinics.css",
     "assets/css/bodymap.css",
     "assets/css/chat.css",
-    "assets/css/custom.css"
+    "assets/css/custom.css",
+    "assets/css/results-motion.css",
+    "assets/css/results-hub.css"
   ],
   "preload": [],
   "scripts": [
@@ -38,6 +40,22 @@
     {
       "src": "assets/js/testimonials.js",
       "defer": false
+    },
+    {
+      "src": "assets/js/video-data.js",
+      "defer": true
+    },
+    {
+      "src": "assets/js/podcast-data.js",
+      "defer": true
+    },
+    {
+      "src": "assets/js/results-motion.js",
+      "defer": true
+    },
+    {
+      "src": "assets/js/results-hub.js",
+      "defer": true
     }
   ]
 }

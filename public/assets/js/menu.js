@@ -96,9 +96,9 @@
       ["Our approach", "approach.html", "Our five-step, joined-up treatment plan", "steps"],
       ["How PRP works", "approach.html#prp", "Draw, spin, concentrate, inject", "vial"]] },
     { label: "Results", href: "results.html", children: [
-      ["Patient stories", "results.html#stories", "Real feedback from people we have treated", "heart"],
-      ["Video Testimonials", "https://medicastemcells.com/video-testimonials/", "Watch patients share their treatment stories", "play"],
-      ["Podcast Testimonials", "https://medicastemcells.com/podcast-testimonials/", "Listen to patients talk about their recovery", "mic"]] },
+      ["Patient stories", "patient-stories.html", "Real feedback from people we have treated", "heart"],
+      ["Video Testimonials", "video-testimonials.html", "Watch patients share their treatment stories", "play"],
+      ["Podcast Testimonials", "podcast-testimonials.html", "Listen to patients talk about their recovery", "mic"]] },
     { label: "Resources", href: "faq.html", children: [
       ["FAQs", "faq.html", "Straight answers before you decide", "help"],
       ["Research & studies", "results.html#research", "Published studies behind our treatments", "book"],

@@ -78,7 +78,7 @@
       <div class="container">
         <div class="cd-story">
           <div class="cd-story__media cd-story__media--quote-low reveal">
-            <div class="img-reveal"><img src="assets/img/cond/hip-bursitis-treatment/overview-hip-bursitis.webp" alt="An older man at home bending forward in pain and holding the outer side of his hip, with an inset showing the gluteal muscle and the inflamed area over the bony point of the hip" loading="lazy" style="object-position:100% 30%"></div>
+            <div class="img-reveal"><img src="assets/img/cond/hip-bursitis-treatment/overview-hip-bursitis.webp?v=2" alt="An older man at home bending forward in pain and holding the outer side of his hip, with an inset showing the gluteal muscle and the inflamed area over the bony point of the hip" loading="lazy" style="object-position:100% 30%"></div>
             <figure class="cd-quote"><p>“Walking, driving and sleeping comfortably again — without an operation.”</p><span>The goal of treatment</span></figure>
           </div>
           <div class="reveal stack" style="--d:.1s">
@@ -171,9 +171,24 @@
           <article class="cd-bx cd-bx--wear reveal" style="--d:.16s">
             <div class="cd-wear__row">
               <div class="cd-bx__head"><span class="cd-bx__tag">03 · Wear</span><h3>Wears over time</h3><p>A fall onto the hip, extra body weight and repeated friction can irritate the bursa and the tendons above it.</p></div>
-              <div class="cd-wear-photo cd-wear3d cd-wearimg">
-                <div class="cd-wearimg__stage"><img class="is-h" src="assets/img/area-hip.webp" alt="" width="900" height="1118" loading="lazy"><img class="is-w cd-xfilter" src="assets/img/area-hip.webp" alt="" width="900" height="1118" loading="lazy"></div>
-                <span class="cd-wear3d__state" aria-hidden="true"><span class="is-h">Outer hip</span><span class="is-w">Inside view</span></span>
+              <div class="cd-wear-photo cd-bursa" role="img" aria-label="Animation: the outer hip in cross-section. A flat, healthy bursa sits between the bony point of the thigh bone and the tendon gliding over it; it then swells, turns red and throbs when inflamed.">
+                <svg class="cd-bursa__svg" viewBox="22 22 168 168" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="cdBsBone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7eedd"/><stop offset="1" stop-color="#d8c4a2"/></linearGradient>
+                    <linearGradient id="cdBsMus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e88a8c"/><stop offset=".6" stop-color="#d4646b"/><stop offset=".9" stop-color="#f6efe6"/></linearGradient>
+                    <radialGradient id="cdBsCalm" cx="38%" cy="36%" r="70%"><stop offset="0" stop-color="#f1faff"/><stop offset=".6" stop-color="#9fd4f2"/><stop offset="1" stop-color="#4fa9de"/></radialGradient>
+                    <radialGradient id="cdBsHot" cx="38%" cy="34%" r="72%"><stop offset="0" stop-color="#ffe0d4"/><stop offset=".5" stop-color="#f2655a"/><stop offset="1" stop-color="#b8212a"/></radialGradient>
+                    <radialGradient id="cdBsGlow"><stop offset="0" stop-color="#ff5146" stop-opacity=".6"/><stop offset="1" stop-color="#ff5146" stop-opacity="0"/></radialGradient>
+                  </defs>
+                  <circle class="cd-bursa__glow" cx="66" cy="112" r="46" fill="url(#cdBsGlow)"/>
+                  <g class="cd-bursa__bone"><circle cx="158" cy="64" r="27"/><path d="M98 200C97 172 95 150 90 134C82 124 75 110 78 97C80 87 87 80 95 82C102 84 105 92 111 95C120 92 132 82 142 72L170 92C160 100 148 108 140 118C136 126 134 140 134 160L136 200Z"/><ellipse cx="139" cy="134" rx="6" ry="9"/></g>
+                  <path class="cd-bursa__mus" d="M24 0H116C110 30 101 58 95 80L91 96C86 92 82 88 80 82C70 56 48 26 24 0Z"/>
+                  <g class="cd-bursa__fib"><path d="M40 0C58 30 74 58 84 86"/><path d="M62 0C74 30 84 58 88 88"/><path d="M86 0C90 30 92 58 92 90"/><path d="M106 0C102 30 98 58 94 86"/></g>
+                  <path class="cd-bursa__band" d="M50 20C46 80 46 140 54 200"/>
+                  <g class="cd-bursa__sac"><ellipse class="is-calm" cx="70" cy="112" rx="6" ry="21"/><ellipse class="is-hot" cx="70" cy="112" rx="6" ry="21"/></g>
+                  <circle class="cd-bursa__ring" cx="66" cy="112" r="16"/><circle class="cd-bursa__ring cd-bursa__ring--2" cx="66" cy="112" r="16"/>
+                </svg>
+                <span class="cd-bursa__state" aria-hidden="true"><span class="is-h">Healthy bursa</span><span class="is-w">Inflamed bursa</span></span>
               </div>
             </div>
             <ul class="cd-chips"><li>Falls &amp; injury</li><li>Extra body weight</li><li>Repeated friction</li></ul>
@@ -188,9 +203,40 @@
         <div class="section-head">
           <div class="reveal"><span class="eyebrow">Common hip problems</span><h2 class="h2">When the hip <em>starts to complain.</em></h2></div>
           <div class="reveal" style="--d:.1s">
-            <p class="lead">Hip problems can bring a mix of symptoms:</p>
-            <ul class="cd-symptoms"><li>Groin or outer-hip pain</li><li>Stiffness</li><li>Limping</li><li>Restricted movement</li><li>Clicking or catching</li><li>Pain at night</li></ul>
+            <p class="lead">Hip bursitis usually shows itself as:</p>
+            <ul class="cd-symptoms"><li>Pain on the outer hip</li><li>Pain lying on that side</li><li>Tender to the touch</li><li>Ache down the outer thigh</li><li>Swelling or warmth</li><li>Stiffness after rest</li></ul>
           </div>
+        </div>
+
+        <!-- everyday moments that often hurt (from the FAQ below); line figures draw themselves on hover, the hip point pulses -->
+        <div class="cd-triggers">
+          <p class="cd-triggers__lead reveal"><span class="cd-triggers__dot" aria-hidden="true"></span>Everyday moments that often hurt</p>
+          <ul class="cd-triggers__list">
+            <li class="cd-trig reveal" style="--d:0.00s;--i:0" tabindex="0">
+              <svg class="cd-trig__fig" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="cd-trig__prop" d="M4 50H60M6 44h12"/><circle cx="12" cy="37" r="5"/><path d="M17 39L40 42L52 39L60 43M26 40L30 47"/><circle class="cd-trig__hot" cx="40" cy="42" r="4"/><circle class="cd-trig__wave" cx="40" cy="42" r="4"/></svg>
+              <b>Lying on that side</b><span>Weight presses on the bursa at night</span>
+            </li>
+            <li class="cd-trig reveal" style="--d:0.06s;--i:1" tabindex="0">
+              <svg class="cd-trig__fig" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="cd-trig__prop" d="M4 60V52H18V44H32V36H46V28H60"/><circle cx="30" cy="9" r="5"/><path d="M30 14L29 29M29 29L37 33L37 36M29 29L25 39L25 44M30 18L24 25M30 18L36 24"/><circle class="cd-trig__hot" cx="29" cy="29" r="4"/><circle class="cd-trig__wave" cx="29" cy="29" r="4"/></svg>
+              <b>Climbing stairs</b><span>Each step loads the outer hip</span>
+            </li>
+            <li class="cd-trig reveal" style="--d:0.12s;--i:2" tabindex="0">
+              <svg class="cd-trig__fig" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="cd-trig__prop" d="M6 18V34H20M8 34V50M19 34V50"/><circle cx="31" cy="13" r="5"/><path d="M31 18L24 31M24 31L35 36L35 50M24 31L33 41M29 22L37 28"/><circle class="cd-trig__hot" cx="24" cy="31" r="4"/><circle class="cd-trig__wave" cx="24" cy="31" r="4"/></svg>
+              <b>Getting up from a chair</b><span>Pushing up from sitting</span>
+            </li>
+            <li class="cd-trig reveal" style="--d:0.18s;--i:3" tabindex="0">
+              <svg class="cd-trig__fig" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="9" r="5"/><path d="M32 14L32 32M32 32L25 45L23 56M32 32L40 43L45 52M32 19L25 27M32 19L39 26"/><path class="cd-trig__prop" d="M8 58H56"/><circle class="cd-trig__hot" cx="32" cy="32" r="4"/><circle class="cd-trig__wave" cx="32" cy="32" r="4"/></svg>
+              <b>Walking or running</b><span>Repeated friction with every stride</span>
+            </li>
+            <li class="cd-trig reveal" style="--d:0.24s;--i:4" tabindex="0">
+              <svg class="cd-trig__fig" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="cd-trig__prop" d="M8 20V36H22M10 36V54M21 36V54"/><circle cx="26" cy="12" r="5"/><path d="M26 17L24 34M24 34L40 32L44 42M24 34L36 37L36 54M25 22L33 28"/><circle class="cd-trig__hot" cx="24" cy="34" r="4"/><circle class="cd-trig__wave" cx="24" cy="34" r="4"/></svg>
+              <b>Sitting with crossed legs</b><span>The tendons stretch over the bone</span>
+            </li>
+            <li class="cd-trig reveal" style="--d:0.30s;--i:5" tabindex="0">
+              <svg class="cd-trig__fig" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="28" cy="9" r="5"/><path d="M28 14L28 32M28 32L27 56M28 32L46 44M28 19L20 27M28 19L36 26"/><path class="cd-trig__prop" d="M10 58H54"/><circle class="cd-trig__hot" cx="28" cy="32" r="4"/><circle class="cd-trig__wave" cx="28" cy="32" r="4"/></svg>
+              <b>Lifting the leg to the side</b><span>The gluteal muscles pull over the bursa</span>
+            </li>
+          </ul>
         </div>
         <div class="cd-problems">
           <article class="cd-problem reveal"><b>Hip surgery alternative</b><span>Non-surgical options to consider before a hip replacement.</span><a class="cd-problem__link" href="hip-surgery-alternative.html">Hip surgery alternative →</a></article>
@@ -223,9 +269,45 @@
             <div class="cd-option"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2l4 4M14 6l4 4M5 15l-3 7 7-3 10-10-4-4z"/></svg></i><div><h3>Steroid injections</h3><p>Corticosteroid injections can give short-term relief, often for one to three weeks, and can have both local and wider side effects.</p><span class="cd-flag">Relief may last 1–3 weeks</span></div></div>
           </div>
           <figure class="cd-optvisual reveal" style="--d:.1s">
-            <div class="cd-optvisual__photo"><img src="assets/img/cond/hip-bursitis-treatment/treatment.jpg" alt="Treatment options: A woman lying on her side while a therapist treats the outer side of her hip" width="1000" height="1500" style="object-position:60% 50%" loading="lazy" decoding="async"></div>
+            <div class="cd-optvisual__photo"><img src="assets/img/cond/hip-bursitis-treatment/treatment-hip-bursitis.webp" alt="Treatment options: a Medica Stem Cells doctor going through a patient report with an older man who holds his painful outer hip" width="1536" height="1024" style="object-position:55% 50%" loading="lazy" decoding="async"></div>
           </figure>
         </div>
+
+        <!-- illustrative comparison: timings from this page (steroid relief 1–3 weeks; regenerative: improvement in 1–2 weeks,
+             recovery 4–12 weeks) and refs 5–6; the curves draw themselves when the chart scrolls into view -->
+        <figure class="cd-relief reveal">
+          <figcaption class="cd-relief__head">
+            <span class="eyebrow">Short-term relief vs lasting repair</span>
+            <h3 class="cd-relief__title">How the two approaches <em>typically compare</em></h3>
+            <p>A steroid injection damps the inflammation quickly, but the relief often fades within one to three weeks. Regenerative treatment works with your body's own healing, so it builds more slowly and aims to last.</p>
+          </figcaption>
+          <div class="cd-relief__chart">
+            <svg viewBox="0 0 640 290" role="img" aria-labelledby="cd-relief-t" focusable="false">
+              <title id="cd-relief-t">Illustrative chart of relief over 12 weeks: the steroid injection curve rises fast in the first week and falls back by weeks three to four; the regenerative treatment curve rises gradually from week one or two and keeps climbing to week twelve.</title>
+              <defs>
+                <linearGradient id="cdRfRegen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#008ecf" stop-opacity=".28"/><stop offset="1" stop-color="#008ecf" stop-opacity="0"/></linearGradient>
+                <linearGradient id="cdRfSter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0864a" stop-opacity=".22"/><stop offset="1" stop-color="#e0864a" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g class="cd-relief__grid"><path d="M50 60H590"/><path d="M50 110H590"/><path d="M50 160H590"/><path d="M50 210H590"/><path class="cd-relief__axis" d="M50 250H600"/></g>
+              <g class="cd-relief__x"><text x="50" y="276">Day 0</text><text x="120" y="276">1 wk</text><text x="190" y="276">2 wk</text><text x="260" y="276">3 wk</text><text x="330" y="276">4 wk</text><text x="460" y="276">8 wk</text><text x="590" y="276">12 wk</text></g>
+              <text class="cd-relief__y" x="16" y="150" transform="rotate(-90 16 150)">Relief</text>
+              <path class="cd-relief__band" d="M110 250V44H270V250Z"/>
+              <path class="cd-relief__area cd-relief__area--ster" d="M50 250C80 250 92 92 120 82C150 74 170 96 200 140C230 190 262 222 330 232C400 240 500 242 590 242V250Z"/>
+              <path class="cd-relief__area cd-relief__area--regen" d="M50 250C110 248 150 222 190 196C240 166 290 132 330 116C390 94 460 76 590 58V250Z"/>
+              <path class="cd-relief__line cd-relief__line--ster" pathLength="1" d="M50 250C80 250 92 92 120 82C150 74 170 96 200 140C230 190 262 222 330 232C400 240 500 242 590 242"/>
+              <path class="cd-relief__line cd-relief__line--regen" pathLength="1" d="M50 250C110 248 150 222 190 196C240 166 290 132 330 116C390 94 460 76 590 58"/>
+              <g class="cd-relief__pt cd-relief__pt--ster" style="--pd:.9s"><circle cx="120" cy="82" r="6"/><text x="132" y="70">Fast relief</text></g>
+              <g class="cd-relief__pt cd-relief__pt--regen" style="--pd:1.3s"><circle cx="190" cy="196" r="6"/><text x="178" y="186" text-anchor="end">Early signs</text></g>
+              <g class="cd-relief__pt cd-relief__pt--regen" style="--pd:1.7s"><circle cx="590" cy="58" r="6"/><text x="578" y="40" text-anchor="end">Lasting improvement</text></g>
+              <text class="cd-relief__bandt" x="190" y="36">Steroid relief often fades</text>
+            </svg>
+          </div>
+          <ul class="cd-relief__legend">
+            <li class="is-ster"><i aria-hidden="true"></i><span><b>Steroid injection</b>Relief may last 1–3 weeks</span></li>
+            <li class="is-regen"><i aria-hidden="true"></i><span><b>Regenerative treatment</b>Improvement from 1–2 weeks; recovery usually 4–12 weeks</span></li>
+          </ul>
+          <p class="cd-relief__note">Illustrative only, not measured data: drawn from the timings on this page and the studies listed under References (5, 6). Individual results vary and cannot be guaranteed.</p>
+        </figure>
       </div>
     </section>
 

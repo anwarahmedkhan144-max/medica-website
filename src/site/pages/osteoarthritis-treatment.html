@@ -63,6 +63,7 @@
       <div class="container"><div class="cd-toc__in">
         <a href="#overview">Overview</a>
         <a href="#anatomy">Hip anatomy</a>
+        <a href="#risk">Risk factors</a>
         <a href="#problems">Common problems</a>
         <a href="#conventional">Conventional care</a>
         <a href="#regenerative">Regenerative therapy</a>
@@ -82,7 +83,7 @@
           </div>
           <div class="reveal stack" style="--d:.1s">
             <span class="eyebrow">Can it help my hip?</span>
-            <h2 class="h2">Are steroid injections and physical Therapy the only BEST TREATMENTS <em>FOR HIP OSTEOARTHRITIS?</em></h2>
+            <h2 class="h2">Are steroid injections and physiotherapy the only <em>options for hip osteoarthritis?</em></h2>
             <p><b>Medica Stem Cells offer minimally invasive, non-surgical, safe alternatives for Hip Osteoarthritis treatment to get your life back on track without steroid injections!</b></p>
             <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px">
               <a class="btn btn--plasma" href="#regenerative">How the treatment works <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
@@ -181,14 +182,73 @@
       </div>
     </section>
 
+    <!-- RISK FACTORS: five risks orbit the hip (from the causes FAQ below); hover / focus / tap one and a beam links it to the
+         core and its card shows beside it; auto-advances while on screen. assets/js/oa-motion.js + assets/css/oa-motion.css (.oa-orbit) -->
+    <section class="section section--ink on-dark oa-risk" id="risk" data-cd-section data-oa-orbit>
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">Who gets it</span><h2 class="h2">What raises <em>the risk.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">Several factors are linked with a higher chance of developing osteoarthritis. Select one to find out how it affects the hip.</p>
+        </div>
+        <div class="oa-risk__grid">
+          <div class="oa-orbit reveal">
+            <div class="oa-orbit__core" aria-hidden="true"><b>Your hip</b><small>5 risk factors</small></div>
+            <div class="oa-orbit__spin">
+              <div class="oa-orbit__arm" style="--t:-90deg"><span class="oa-orbit__beam" aria-hidden="true"></span><span class="oa-orbit__node"><button type="button" class="oa-orbit__btn" aria-pressed="true" aria-controls="oa-risk-dna" aria-label="Family history"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 3c0 7 10 11 10 18M17 3c0 7-10 11-10 18M8.5 7h7M8.5 17h7M10 12h4"/></svg></i>Family history</button></span></div>
+              <div class="oa-orbit__arm" style="--t:-18deg"><span class="oa-orbit__beam" aria-hidden="true"></span><span class="oa-orbit__node"><button type="button" class="oa-orbit__btn" aria-pressed="false" aria-controls="oa-risk-weight" aria-label="Extra body weight"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/></svg></i>Extra body weight</button></span></div>
+              <div class="oa-orbit__arm" style="--t:54deg"><span class="oa-orbit__beam" aria-hidden="true"></span><span class="oa-orbit__node"><button type="button" class="oa-orbit__btn" aria-pressed="false" aria-controls="oa-risk-injury" aria-label="A past injury"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i>A past injury</button></span></div>
+              <div class="oa-orbit__arm" style="--t:126deg"><span class="oa-orbit__beam" aria-hidden="true"></span><span class="oa-orbit__node"><button type="button" class="oa-orbit__btn" aria-pressed="false" aria-controls="oa-risk-overuse" aria-label="Joint overuse"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></i>Joint overuse</button></span></div>
+              <div class="oa-orbit__arm" style="--t:198deg"><span class="oa-orbit__beam" aria-hidden="true"></span><span class="oa-orbit__node"><button type="button" class="oa-orbit__btn" aria-pressed="false" aria-controls="oa-risk-ra" aria-label="Rheumatoid arthritis"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 0-6 1-9z"/></svg></i>Rheumatoid arthritis</button></span></div>
+            </div>
+          </div>
+          <div class="reveal" style="--d:.12s">
+            <div class="oa-risk__panel" aria-live="polite">
+              <div class="oa-risk__item is-on" id="oa-risk-dna"><span class="oa-risk__n">01 / 05</span><h3>Family history</h3><p>Osteoarthritis can run in families, so the genes you inherit may play a part in how your joints age.</p></div>
+              <div class="oa-risk__item" id="oa-risk-weight"><span class="oa-risk__n">02 / 05</span><h3>Extra body weight</h3><p>Every extra kilo adds to the load that goes through the hip with each step, and on the stairs even more.</p></div>
+              <div class="oa-risk__item" id="oa-risk-injury"><span class="oa-risk__n">03 / 05</span><h3>A past injury</h3><p>An old injury or fracture around the hip can change how the joint moves, and how it wears over the years.</p></div>
+              <div class="oa-risk__item" id="oa-risk-overuse"><span class="oa-risk__n">04 / 05</span><h3>Joint overuse</h3><p>Years of heavy, repeated load, from physical work or high-impact sport, add to the wear on the cartilage.</p></div>
+              <div class="oa-risk__item" id="oa-risk-ra"><span class="oa-risk__n">05 / 05</span><h3>Rheumatoid arthritis</h3><p>A history of inflammatory arthritis, such as rheumatoid arthritis, can damage the joint surfaces.</p></div>
+            </div>
+            <div class="oa-risk__dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span><span></span></div>
+            <p class="oa-risk__note">Having a risk factor does not mean you will develop osteoarthritis, and it can affect people with none of them.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- COMMON PROBLEMS -->
     <section class="section section--sand" id="problems" data-cd-section>
       <div class="container">
         <div class="section-head">
           <div class="reveal"><span class="eyebrow">Common hip problems</span><h2 class="h2">When the hip <em>starts to complain.</em></h2></div>
           <div class="reveal" style="--d:.1s">
-            <p class="lead">Hip problems can bring a mix of symptoms:</p>
-            <ul class="cd-symptoms"><li>Groin or outer-hip pain</li><li>Stiffness</li><li>Limping</li><li>Restricted movement</li><li>Clicking or catching</li><li>Pain at night</li></ul>
+            <p class="lead">Osteoarthritis symptoms usually develop slowly, and they change through the day. Scroll to follow a typical day with an arthritic hip.</p>
+          </div>
+        </div>
+        <!-- A DAY WITH HIP ARTHRITIS: 24-hour dial, the hand sweeps 6 am → 6 am with the scroll; the ring lights up with how the hip
+             typically feels (wording from the symptoms FAQ below). assets/js/oa-motion.js + assets/css/oa-motion.css (.oa-day) -->
+        <div class="oa-day" data-oa-day>
+          <div class="oa-dial reveal" aria-hidden="true">
+            <span class="oa-dial__ring"></span><span class="oa-dial__glow"></span><span class="oa-dial__ticks"></span>
+            <span class="oa-dial__h" style="left:50%;top:25%">12am</span>
+            <span class="oa-dial__h" style="left:75%;top:50%">6am</span>
+            <span class="oa-dial__h" style="left:50%;top:75%">12pm</span>
+            <span class="oa-dial__h" style="left:25%;top:50%">6pm</span>
+            <span class="oa-dial__mk" style="--m:105deg;--c:#ff5a4a"><i></i></span>
+            <span class="oa-dial__mk" style="--m:165deg;--c:#1f9fd8"><i></i></span>
+            <span class="oa-dial__mk" style="--m:285deg;--c:#f07a4a"><i></i></span>
+            <span class="oa-dial__mk" style="--m:30deg;--c:#c9824f"><i></i></span>
+            <span class="oa-dial__hand"></span>
+            <span class="oa-dial__core"><span class="oa-dial__time">06:00</span><span class="oa-dial__state"><span>Stiff on waking</span><span>Eases as you move</span><span>Sore after a busy day</span><span>Can ache at rest</span><span class="is-on">A typical day</span></span></span>
+          </div>
+          <div>
+            <ol class="oa-moments" aria-label="How hip osteoarthritis often feels through the day">
+              <li class="oa-moment reveal" style="--c:#ff5a4a;--d:0.00s" data-h="7"><time>07:00</time><div><b>Stiff on waking</b><p>Joints often feel stiff after a night’s rest, and the first steps can be the hardest.</p></div></li>
+              <li class="oa-moment reveal" style="--c:#1f9fd8;--d:0.07s" data-h="11"><time>11:00</time><div><b>Eases as you move</b><p>Gentle movement usually loosens the joint as the morning goes on.</p></div></li>
+              <li class="oa-moment reveal" style="--c:#f07a4a;--d:0.14s" data-h="19"><time>19:00</time><div><b>Sore after a busy day</b><p>Pain tends to build with use: long walks, stairs or a day on your feet.</p></div></li>
+              <li class="oa-moment reveal" style="--c:#c9824f;--d:0.21s" data-h="2"><time>02:00</time><div><b>Can ache at rest</b><p>Some people find the hip aches after sitting still for long, or at night.</p></div></li>
+            </ol>
+            <p class="oa-day__note reveal">A typical pattern only: everyone’s hip is different, and symptoms can change as the condition progresses.</p>
           </div>
         </div>
         <div class="cd-problems">
@@ -198,7 +258,7 @@
           <article class="cd-problem reveal" style="--d:.12s"><b>Hip bursitis</b><span>Calming the irritated bursa that causes outer-hip pain.</span><a class="cd-problem__link" href="hip-bursitis-treatment.html">Hip bursitis →</a></article>
           <article class="cd-problem reveal" style="--d:.16s"><b>Sports injuries</b><span>Sprains, strains and overuse injuries of the hip in active people.</span><a class="cd-problem__link" href="sports-injury-treatment.html">Sports injuries →</a></article>
         </div>
-        <p class="cd-note reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Many people find their symptoms are worse first thing in the morning, after activity, or after sitting still for a long time.</span></p>
+        <p class="cd-note reveal" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Many people find their symptoms are worse first thing in the morning, after activity, or after sitting still for a long time.</span></p>
       </div>
     </section>
 
@@ -207,7 +267,7 @@
       <div class="container">
         <div class="section-head">
           <div class="reveal"><span class="eyebrow">Conventional hip pain treatment</span><h2 class="h2">What is usually <em>tried first.</em></h2></div>
-          <p class="lead reveal" style="--d:.1s">Knee pain treatment aims to ease pain, address the cause, manage symptoms and improve how the hip works. Care at home usually starts with R.I.C.E.</p>
+          <p class="lead reveal" style="--d:.1s">Hip osteoarthritis treatment aims to ease pain, address the cause, manage symptoms and improve how the hip works. Care at home usually starts with R.I.C.E.</p>
         </div>
         <div class="cd-rice" data-rice><!-- hover / tap a card to show its photo; the first is active by default (condition.js) -->
           <article class="reveal is-active" tabindex="0" data-letter="R"><img class="cd-rice__img" src="assets/img/rice-rest.webp" width="900" height="600" alt="Older woman resting in an armchair at home" loading="lazy" decoding="async"><b><em>R</em>est</b><p>Avoid the movements that bring on the pain, and give the hip time to settle.</p></article>
@@ -245,6 +305,22 @@
             <li>Uses only autologous cells taken from you</li>
             <li>Can be repeated if needed, unlike surgery</li>
           </ul>
+        </div>
+        <!-- CELLS AT WORK: canvas loop — your own cells drift into a cracked cartilage surface, the red inflammation calms and the
+             surface smooths; the three steps light up in time (illustrative). assets/js/oa-motion.js + assets/css/oa-motion.css (.oa-cells) -->
+        <div class="oa-cells reveal" data-oa-cells>
+          <div class="oa-cells__stage"><canvas class="oa-cells__canvas" aria-hidden="true"></canvas><span class="oa-cells__tag">Illustrative</span>
+            <p class="sr-only">Animation: a close-up of the worn cartilage surface on the ball of the hip, rough and cracked with red inflammation in the cracks. Glowing cells drift down and settle into the cracks, small calming signals rise from them, the red fades and the surface becomes smoother and glossy.</p></div>
+          <div class="oa-cells__body">
+            <span class="eyebrow">How it aims to work</span>
+            <h3>Your own cells, <em>where the hip needs them.</em></h3>
+            <ol class="oa-steps">
+              <li class="oa-step is-on"><b>Delivered to the joint</b><p>Cells and platelets concentrated from your own sample are injected into the worn joint.</p><i aria-hidden="true"></i></li>
+              <li class="oa-step"><b>Calming inflammation</b><p>They release natural anti-inflammatory signals that aim to settle pain and swelling.</p><i aria-hidden="true"></i></li>
+              <li class="oa-step"><b>Supporting repair over months</b><p>Over the following months, the aim is a build-up of healthier tissue in the joint.</p><i aria-hidden="true"></i></li>
+            </ol>
+            <p class="oa-cells__note">Illustrative only. Improvement is usually gradual and results vary between patients.</p>
+          </div>
         </div>
         <p class="small reveal" style="margin-top:22px;color:rgba(255,255,255,.6)">Your consultant decides which therapy is most suitable for your case. Outcomes vary between patients and cannot be guaranteed.</p>
       </div>

@@ -1,55 +1,154 @@
-    <section class="page-hero page-hero--media on-dark">
-      <div class="page-hero__bg"><img src="assets/img/life-grandchild.webp" alt="" style="object-position:50% 35%"></div>
+    <!-- RESULTS LANDING PAGE (hub). New sections use the rh- prefix: styles assets/css/results-hub.css, behaviour assets/js/results-hub.js.
+         Content comes from the same data as the three testimonial pages: MEDICA_WRITTEN (testimonials.js), MEDICA_VIDEOS (video-data.js)
+         and MEDICA_PODCASTS (podcast-data.js). -->
+
+    <!-- HERO: copy on the left; on the right a fanned deck of three media cards (a written story, a video, a podcast) that shuffles -->
+    <section class="rh-hero on-dark">
+      <span class="rh-hero__aura rh-hero__aura--a" aria-hidden="true"></span><span class="rh-hero__aura rh-hero__aura--b" aria-hidden="true"></span>
+      <span class="rh-hero__rings" aria-hidden="true"><i></i><i></i><i></i></span>
       <div class="container">
-        <nav class="crumbs fade-in" style="--d:.1s" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Results</span></nav>
-        <span class="eyebrow fade-in" style="--d:.15s">Patient stories &amp; research</span>
-        <h1 class="h1"><span class="line"><span style="--i:0">Stairs. Gardens.</span></span><span class="line"><span style="--i:1"><em>Grandchildren.</em></span></span></h1>
-        <p class="lead fade-in" style="--d:.7s">The results that matter are the everyday ones. Here is what our patients tell us, and the research that sits behind the treatments.</p>
-        <div class="hero__stats fade-in" style="--d:.9s;grid-template-columns:repeat(3,1fr);max-width:760px">
-          <div class="stat"><b><span data-count="6000">6,000</span><sup>+</sup></b><span>patients treated</span></div>
-          <div class="stat"><b><span data-count="10000">10,000</span><sup>+</sup></b><span>treatments completed</span></div>
-          <div class="stat"><b><span data-count="100">100</span><sup>+</sup></b><span>video testimonials</span></div>
+        <div class="rh-hero__grid">
+          <div class="rh-hero__copy">
+            <nav class="crumbs fade-in" style="--d:.1s" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Results</span></nav>
+            <span class="eyebrow fade-in" style="--d:.15s">Results</span>
+            <h1 class="h1"><span class="line"><span style="--i:0">Real people.</span></span><span class="line"><span style="--i:1"><em>Real results.</em></span></span></h1>
+            <p class="lead fade-in" style="--d:.7s">Hear it from the people we have treated. Read their stories, watch them on camera or listen to longer conversations, then see the research behind the treatments.</p>
+            <div class="rh-hero__cta fade-in" style="--d:.85s">
+              <a class="btn btn--plasma" href="#hear">Start exploring <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+              <a class="link" href="#research">See the research</a>
+            </div>
+          </div>
+          <div class="rh-deck fade-in" style="--d:.45s" data-rh-deck></div>
         </div>
+        <dl class="rh-ribbon fade-in" style="--d:1s">
+          <div><dt>Patients treated</dt><dd><span data-count="6000">6,000</span><sup>+</sup></dd></div>
+          <div><dt>Written stories</dt><dd><span data-count="136" data-rh-n="written">136</span></dd></div>
+          <div><dt>Video stories</dt><dd><span data-count="188" data-rh-n="videos">188</span></dd></div>
+          <div><dt>Podcast episodes</dt><dd><span data-count="29" data-rh-n="podcasts">29</span></dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="section" id="stories">
+    <!-- PORTALS: three ways to hear from patients -->
+    <section class="section rh-portals-sec" id="hear">
       <div class="container">
         <div class="section-head">
-          <div class="reveal"><span class="eyebrow">Written testimonials</span><h2 class="h2">In their <em>own words.</em></h2></div>
-          <div class="section-head__aside reveal" style="--d:.1s"><p class="lead">Unedited feedback from patients treated at our clinics. Individual results vary and cannot be guaranteed.</p><a class="link" href="https://medicastemcells.com/video-testimonials/" target="_blank" rel="noopener">Watch video testimonials</a></div>
+          <div class="reveal"><span class="eyebrow">Three ways to hear it</span><h2 class="h2">Read it, watch it, <em>or listen.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">Every story here comes from a patient treated at our clinics. Individual results vary and cannot be guaranteed.</p>
         </div>
-        <div data-testimonials><!-- all written testimonials from medicastemcells.com, rendered by assets/js/testimonials.js --></div>
+        <div class="rh-portals">
+          <a class="rh-portal rh-portal--read reveal" href="patient-stories.html">
+            <span class="rh-portal__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="pen" d="M30 8l10 10-20 20H10V28z"/><path class="line" d="M8 44h32"/></svg></span>
+            <span class="rh-portal__n"><b data-rh-n="written">136</b> written stories</span>
+            <h3>Read their stories</h3>
+            <p>Written feedback, exactly as patients wrote it. Search by what matters to you.</p>
+            <span class="rh-portal__go">Patient stories <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="rh-portal rh-portal--watch reveal" style="--d:.08s" href="video-testimonials.html">
+            <span class="rh-portal__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="ring" cx="24" cy="24" r="18"/><path class="tri" d="M20 16.5v15l12-7.5z"/></svg></span>
+            <span class="rh-portal__n"><b data-rh-n="videos">188</b> video stories</span>
+            <h3>Watch them on camera</h3>
+            <p>Short videos of patients talking about their treatment and recovery.</p>
+            <span class="rh-portal__go">Video testimonials <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="rh-portal rh-portal--listen reveal" style="--d:.16s" href="podcast-testimonials.html">
+            <span class="rh-portal__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect class="b b1" x="9" y="14" width="4" height="20" rx="2"/><rect class="b b2" x="17" y="9" width="4" height="30" rx="2"/><rect class="b b3" x="25" y="16" width="4" height="16" rx="2"/><rect class="b b4" x="33" y="11" width="4" height="26" rx="2"/></svg></span>
+            <span class="rh-portal__n"><b data-rh-n="podcasts">29</b> podcast episodes</span>
+            <h3>Listen to the podcast</h3>
+            <p>Longer, unhurried conversations about life before and after treatment.</p>
+            <span class="rh-portal__go">Podcast testimonials <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="section section--ink on-dark">
+    <!-- READ: a swipeable carousel of short written stories -->
+    <section class="section rh-read-sec" id="stories">
+      <div class="container">
+        <div class="rh-head">
+          <div class="reveal"><span class="eyebrow">Read</span><h2 class="h2">In their <em>own words.</em></h2></div>
+          <div class="rh-head__side reveal" style="--d:.1s">
+            <div class="rh-nav"><button type="button" class="rh-nav__btn" data-rh-prev aria-label="Previous stories"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="rh-nav__btn" data-rh-next aria-label="Next stories"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+            <a class="link" href="patient-stories.html">Read all <span data-rh-n="written">136</span> stories</a>
+          </div>
+        </div>
+      </div>
+      <div class="rh-rail reveal" data-rh-rail tabindex="0" aria-label="Patient stories, scroll sideways for more"></div>
+      <div class="container"><div class="rh-progress" aria-hidden="true"><i data-rh-progress></i></div></div>
+    </section>
+
+    <!-- WATCH: featured video mosaic -->
+    <section class="section rh-watch-sec on-dark" id="videos">
+      <span class="rh-watch-sec__glow" aria-hidden="true"></span>
+      <div class="container">
+        <div class="rh-head">
+          <div class="reveal"><span class="eyebrow">Watch</span><h2 class="h2">On camera, <em>in their words.</em></h2></div>
+          <div class="rh-head__side reveal" style="--d:.1s"><a class="link" href="video-testimonials.html">Browse all <span data-rh-n="videos">188</span> videos</a></div>
+        </div>
+        <div class="rh-mosaic reveal" data-rh-videos></div>
+      </div>
+    </section>
+
+    <!-- LISTEN: podcast episodes as record sleeves -->
+    <section class="section rh-listen-sec" id="podcasts">
+      <div class="container">
+        <div class="rh-head">
+          <div class="reveal"><span class="eyebrow">Listen</span><h2 class="h2">Longer <em>conversations.</em></h2></div>
+          <div class="rh-head__side reveal" style="--d:.1s"><a class="link" href="podcast-testimonials.html">All <span data-rh-n="podcasts">29</span> episodes</a></div>
+        </div>
+        <div class="rh-sleeves" data-rh-podcasts></div>
+      </div>
+    </section>
+
+    <!-- player used by the video and podcast previews -->
+    <div class="rh-box" data-rh-box hidden role="dialog" aria-modal="true" aria-label="Patient testimonial player">
+      <div class="rh-box__scrim" data-rh-close></div>
+      <div class="rh-box__panel">
+        <button type="button" class="rh-box__close" data-rh-close aria-label="Close the player"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="rh-box__media" data-rh-media></div>
+        <p class="rh-box__cap" data-rh-cap></p>
+      </div>
+    </div>
+
+    <!-- WHAT PATIENTS REPORT: framed photo with a turning light edge; the four changes as glass tiles with small looping icons -->
+    <section class="section section--ink on-dark rs-given">
+      <span class="rs-given__aura" aria-hidden="true"></span>
       <div class="container">
         <div class="split split--tall">
-          <div class="img-reveal"><img src="assets/img/life-garden.webp" alt="A woman gardening comfortably on her knees" loading="lazy"></div>
+          <div class="rs-given__media">
+            <div class="img-reveal"><img src="assets/img/life-garden.webp" alt="A woman gardening comfortably on her knees" loading="lazy"></div>
+            <span class="rs-given__badge" aria-hidden="true"><i></i>Everyday life</span>
+          </div>
           <div class="reveal stack">
             <span class="eyebrow">What patients report</span>
             <h2 class="h2">Small things, <em>given back.</em></h2>
             <p class="lead">Most patients experience reduced pain and improved mobility over time. These are the changes they mention most often.</p>
-            <ul class="ticks" style="margin-top:24px"><li>Sleeping through the night on the affected side</li><li>Fewer painkillers, or none at all</li><li>Getting in and out of the car with ease</li><li>Walking further, climbing stairs, returning to hobbies</li></ul>
+            <ul class="rs-tiles">
+              <li class="rs-tile" style="--i:0"><span class="rs-tile__ico rs-tile__ico--sleep" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="moon" d="M24 8.5a12 12 0 1 0 8 19.6A10 10 0 0 1 24 8.5z"/><text class="z z1" x="27" y="15">z</text><text class="z z2" x="31" y="10">z</text></svg></span>Sleeping through the night on the affected side</li>
+              <li class="rs-tile" style="--i:1"><span class="rs-tile__ico rs-tile__ico--pill" aria-hidden="true"><svg viewBox="0 0 40 40"><g class="pill"><rect x="9" y="15" width="22" height="10" rx="5"/><path d="M20 15v10"/></g><path class="cross" d="M8 32L32 8"/></svg></span>Fewer painkillers, or none at all</li>
+              <li class="rs-tile" style="--i:2"><span class="rs-tile__ico rs-tile__ico--car" aria-hidden="true"><svg viewBox="0 0 40 40"><g class="car"><path d="M7 25v-4l3-6h20l3 6v4z"/><circle cx="13" cy="26" r="3"/><circle cx="27" cy="26" r="3"/></g><path class="road" d="M4 33h32"/></svg></span>Getting in and out of the car with ease</li>
+              <li class="rs-tile" style="--i:3"><span class="rs-tile__ico rs-tile__ico--stairs" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 32h8v-7h8v-7h8v-7h4"/><circle class="step" cx="10" cy="28" r="2.4"/></svg></span>Walking further, climbing stairs, returning to hobbies</li>
+            </ul>
             <a class="btn btn--plasma" href="book.html" style="margin-top:20px">Book a consultation <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="research">
+    <!-- RESEARCH: the publications as cover cards (built by assets/js/results-motion.js from MEDICA.publications) -->
+    <section class="section rs-research" id="research">
       <div class="container">
         <div class="section-head">
           <div class="reveal"><span class="eyebrow">Our studies &amp; results</span><h2 class="h2">The research <em>behind the care.</em></h2></div>
           <p class="lead reveal" style="--d:.1s">Regenerative treatments have been used in clinical practice for degenerative knees, hips and shoulders for many years. Our doctors contribute their own reviews and studies.</p>
         </div>
-        <div data-pubs></div>
+        <div class="rs-pubcount reveal" data-rs-pubcount></div>
+        <div class="rs-pubs" data-rs-pubs></div>
         <p class="small reveal" style="margin-top:26px">Further clinical trials on regenerative therapies are widely published and openly available, for example on PubMed.</p>
       </div>
     </section>
 
-    <section class="section section--tight section--sand">
+    <section class="section section--tight section--sand rs-articles">
       <div class="container">
         <div class="section-head">
           <div class="reveal"><span class="eyebrow">Insights &amp; updates</span><h2 class="h2">Keep <em>reading.</em></h2></div>
