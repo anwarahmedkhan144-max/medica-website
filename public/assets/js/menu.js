@@ -99,7 +99,7 @@
       ["Patient stories", "patient-stories.html", "Real feedback from people we have treated", "heart"],
       ["Video Testimonials", "video-testimonials.html", "Watch patients share their treatment stories", "play"],
       ["Podcast Testimonials", "podcast-testimonials.html", "Listen to patients talk about their recovery", "mic"]] },
-    { label: "Resources", href: "faq.html", children: [
+    { label: "Resources", href: "resources.html", children: [
       ["FAQs", "faq.html", "Straight answers before you decide", "help"],
       ["Research & studies", "publications.html", "Published studies behind our treatments", "book"],
       ["Articles & insights", "articles.html", "Expert guides and practical tips", "doc"]] },
