@@ -4,7 +4,7 @@
    - [data-vt-reel]      hero: three slowly drifting columns of video thumbnails
    - [data-vt-count]     filled with the number of videos (optionally data-vt-count="knee" for one area)
    - [data-vt-featured]  the newest story as a large player, with an "up next" list beside it
-   - [data-vt-library]   all videos: area filters with a sliding indicator, 12 at a time, "Show more"
+   - [data-vt-library]   all videos: area filters with a sliding indicator, all videos shown at once
    - lightbox            opens from any card; previous / next (buttons, arrow keys), Esc or the backdrop closes it */
 (function () {
   'use strict';
@@ -59,10 +59,11 @@
     '<button type="button" class="vt-box__close" data-close aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
   document.body.appendChild(box);
   var list = V, at = 0, opener = null;
-  var embed = function (v) { return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1'; };
+  var embed = function (v) { return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&enablejsapi=1'; };
   var load = function () {
     var v = list[at];
     box.querySelector('.vt-box__player').innerHTML = '<iframe src="' + embed(v) + '" title="' + esc(label(v)) + ' — video testimonial" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    if (window.mscNoCaptions) window.mscNoCaptions(box.querySelector('.vt-box__player iframe'));   // hide YouTube auto-subtitles
     box.querySelector('.vt-box__meta b').textContent = v.name || v.title;
     box.querySelector('.vt-box__meta span').textContent = v.name ? v.title : areaTxt(v);
     box.querySelector('.vt-box__pos').textContent = (at + 1) + ' / ' + list.length;
@@ -132,26 +133,35 @@
 
   /* ---------- library ---------- */
   document.querySelectorAll('[data-vt-library]').forEach(function (root) {
-    var PAGE = 12, filter = 'all', shown = PAGE;
+    var PAGE = 12, filter = 'all', shown = Infinity; // show every video (no "Show more" button)
     var keys = ['all'].concat(ORDER.filter(function (k) { return count(k); }));
     root.innerHTML = '<div class="vt-lib__bar"><div class="vt-chips" role="group" aria-label="Filter videos by area">' + keys.map(function (k) {
       return '<button type="button" class="vt-chip' + (k === 'all' ? ' is-active' : '') + '" data-f="' + k + '" aria-pressed="' + (k === 'all') + '">' + (k === 'all' ? 'All videos' : LABEL[k]) + ' <span>' + count(k) + '</span></button>';
     }).join('') + '<span class="vt-chips__ind" aria-hidden="true"></span></div><p class="vt-lib__count" aria-live="polite"></p></div>' +
-      '<div class="vt-grid"></div><div class="vt-lib__more"><button type="button" class="vt-more">Show more videos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>';
-    var grid = root.querySelector('.vt-grid'), chips = root.querySelector('.vt-chips'), ind = root.querySelector('.vt-chips__ind'), more = root.querySelector('.vt-lib__more'), cnt = root.querySelector('.vt-lib__count');
+      '<div class="vt-grid"></div>';
+    var grid = root.querySelector('.vt-grid'), chips = root.querySelector('.vt-chips'), ind = root.querySelector('.vt-chips__ind'), cnt = root.querySelector('.vt-lib__count');
     var cur = function () { return V.filter(function (v) { return has(v, filter); }); };
+    var WAVE = '<span class="vt-card__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
     var card = function (v, k) {
-      return '<button type="button" class="vt-card" data-ix="' + k + '" style="--k:' + (k % PAGE) + '" aria-label="Play: ' + esc(label(v)) + '">' +
-        '<span class="vt-card__media">' + img(v, 'vt-card__img') + '<span class="vt-card__shade"></span><span class="vt-play">' + PLAY + '</span><span class="vt-card__sheen"></span></span>' +
-        '<span class="vt-card__body"><b>' + esc(v.name || v.title) + '</b><small>' + esc(v.name ? v.title : areaTxt(v)) + '</small></span></button>';
+      var area = areaTxt(v) || 'Patient story';
+      return '<button type="button" class="vt-card" data-ix="' + k + '" style="--k:' + (k % 4) + '" aria-label="Play: ' + esc(label(v)) + '">' +
+        '<span class="vt-card__frame">' +
+          '<span class="vt-card__media">' + img(v, 'vt-card__img') + '<span class="vt-card__shade"></span>' +
+            '<span class="vt-card__tag" aria-hidden="true"><i></i>' + esc(area) + '</span>' +
+            '<span class="vt-card__sheen"></span></span>' +
+          '<span class="vt-card__body"><span class="vt-card__txt"><b>' + esc(v.name || v.title) + '</b><small>' + esc(v.name ? v.title : area) + '</small></span>' + WAVE + '<span class="vt-card__cta" aria-hidden="true"><span class="vt-play">' + PLAY + '<i></i></span></span></span>' +
+        '</span></button>';
     };
+    // cards fade and rise in as they scroll into view (a few at a time, so 188 cards never animate at once)
+    var seen = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); seen.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: .08 }) : null;
     var render = function (append) {
       var l = cur(), from = append ? grid.children.length : 0;
       if (!append) grid.innerHTML = '';
       grid.insertAdjacentHTML('beforeend', l.slice(from, shown).map(function (v, j) { return card(v, from + j); }).join(''));
-      [].slice.call(grid.children).slice(from).forEach(function (c) { if (!reduce) c.classList.add('vt-enter'); });
-      cnt.textContent = 'Showing ' + Math.min(shown, l.length) + ' of ' + l.length + ' videos';
-      more.hidden = shown >= l.length;
+      [].slice.call(grid.children).slice(from).forEach(function (c) { if (seen) { c.classList.add('vt-enter'); seen.observe(c); } });
+      cnt.textContent = 'Showing all ' + l.length + ' videos';
     };
     var moveInd = function () {
       var a = chips.querySelector('.vt-chip.is-active'); if (!a) return;
@@ -159,15 +169,20 @@
     };
     chips.addEventListener('click', function (e) {
       var c = e.target.closest('.vt-chip'); if (!c) return;
-      filter = c.dataset.f; shown = PAGE;
+      filter = c.dataset.f; shown = Infinity;
       chips.querySelectorAll('.vt-chip').forEach(function (x) { var on = x === c; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', on); });
       moveInd(); render(false);
     });
-    more.addEventListener('click', function () { shown += PAGE; render(true); });
     grid.addEventListener('click', function (e) { var c = e.target.closest('.vt-card'); if (c) open(cur(), +c.dataset.ix, c); });
     grid.addEventListener('pointermove', function (e) {
       var c = e.target.closest('.vt-card'); if (!c) return;
-      var b = c.getBoundingClientRect(); c.style.setProperty('--mx', ((e.clientX - b.left) / b.width * 100).toFixed(1) + '%'); c.style.setProperty('--my', ((e.clientY - b.top) / b.height * 100).toFixed(1) + '%');
+      var b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      if (!reduce && e.pointerType === 'mouse') { c.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg'); }
+    });
+    grid.addEventListener('pointerout', function (e) {
+      var c = e.target.closest('.vt-card'); if (!c || c.contains(e.relatedTarget)) return;
+      c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
     });
     addEventListener('resize', moveInd, { passive: true });
     render(false); moveInd(); setTimeout(moveInd, 500);

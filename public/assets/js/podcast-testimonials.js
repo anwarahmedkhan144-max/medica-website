@@ -43,7 +43,7 @@
     var media = play
       ? (e.mp4
         ? '<video src="' + e.mp4 + '" poster="' + esc(e.cover) + '" controls autoplay playsinline></video>'
-        : '<iframe src="https://www.youtube-nocookie.com/embed/' + e.id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Podcast episode ' + e.ep + ' with ' + esc(e.name) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')
+        : '<iframe src="https://www.youtube-nocookie.com/embed/' + e.id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&enablejsapi=1" title="Podcast episode ' + e.ep + ' with ' + esc(e.name) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')
       : '<button type="button" class="pc-player__cover" data-pc-go aria-label="Play episode ' + e.ep + ' with ' + esc(e.name) + '">' +
         '<img src="' + esc(e.cover) + '" alt="" referrerpolicy="no-referrer" data-yt="' + e.id + '">' +
         '<span class="pc-player__btn">' + PLAY + '<i></i><i></i></span></button>';
@@ -62,6 +62,7 @@
           '</div>' +
         '</div>' +
       '</div>';
+    if (window.mscNoCaptions) window.mscNoCaptions(player.querySelector("iframe"));   // hide YouTube auto-subtitles
     player.classList.remove("is-swap"); void player.offsetWidth; player.classList.add("is-swap");
   }
 
@@ -88,7 +89,7 @@
       return '<li class="pc-ep" data-ix="' + e.ix + '" style="--k:' + k + '">' +
         '<button type="button" data-pc-pick="' + e.ix + '">' +
           '<span class="pc-ep__no">' + pad(e.ep) + '</span>' +
-          '<span class="pc-ep__thumb"><img src="' + small(e) + '" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="pc-ep__play">' + PLAY + '</span></span>' +
+          '<span class="pc-ep__thumb"><img src="' + esc(e.cover) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-yt="' + e.id + '"><span class="pc-ep__play">' + PLAY + '</span></span>' +
           '<span class="pc-ep__txt"><b>' + esc(e.name) + '</b><span>' + esc(e.area) + '</span></span>' +
           '<span class="pc-ep__wave" aria-hidden="true">' + wave(e, 22) + '</span>' +
           '<span class="pc-ep__eq" aria-hidden="true"><i class="pc-eq"><b></b><b></b><b></b><b></b></i></span>' +

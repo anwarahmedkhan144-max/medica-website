@@ -1,3 +1,11 @@
+/* YouTube embeds: switch off the auto-generated subtitles. The embed URL asks for no captions (cc_load_policy=0) and, because
+   some viewers have captions on by default, the captions module is also unloaded through the player API once it has started.
+   Visitors can still turn subtitles on with the CC button. */
+window.mscNoCaptions = function (f) {
+  if (!f) return;
+  var send = function () { try { ["captions", "cc"].forEach(function (m) { f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unloadModule", args: [m] }), "*"); }); } catch (e) {} };
+  f.addEventListener("load", function () { [400, 1200, 2500, 4500, 8000].forEach(function (t) { setTimeout(send, t); }); });
+};
 /* Medica Stem Cells — site behaviour, chrome and motion */
 (() => {
   const M = window.MEDICA;

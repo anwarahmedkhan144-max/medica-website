@@ -11,7 +11,7 @@
   const WP = (window.MEDICA_WP && window.MEDICA_WP.pages) || {};
   const STATIC = !!(window.MEDICA_WP && window.MEDICA_WP.static);
   const SITE = "https://medicastemcells.com";
-  const FALLBACK = { "index.html": "/", "book.html": "/book-appointment/", "approach.html": "/our-approach/", "doctors.html": "/doctors/", "results.html": "/testimonials/", "clinics.html": "/contact-us/", "faq.html": "/faq/", "treatments.html": "/regenerative-therapy-non-surgical/", "knee-surgery-alternative.html": "/knee-surgery-alternative/" };
+  const FALLBACK = { "index.html": "/", "book.html": "/book-appointment/", "approach.html": "/our-approach/", "doctors.html": "/doctors/", "results.html": "/testimonials/", "clinics.html": "/contact-us/", "faq.html": "/faq/", "publications.html": "/publications/", "articles.html": "/articles/", "treatments.html": "/regenerative-therapy-non-surgical/", "knee-surgery-alternative.html": "/knee-surgery-alternative/" };
   // condition pages built by .claude/build-conditions.ps1 (same names as the live pages on medicastemcells.com)
   const CONDITION_PAGES = ["knee-arthritis-osteoarthritis", "knee-meniscus-treatment", "acl-injury-treatment-without-surgery", "hip-surgery-alternative",
     "osteoarthritis-treatment", "hip-bursitis-treatment", "shoulder-surgery-alternative", "rotator-cuff-tear", "shoulder-labrum-slap-tear", "shoulder-impingement",
@@ -101,8 +101,8 @@
       ["Podcast Testimonials", "podcast-testimonials.html", "Listen to patients talk about their recovery", "mic"]] },
     { label: "Resources", href: "faq.html", children: [
       ["FAQs", "faq.html", "Straight answers before you decide", "help"],
-      ["Research & studies", "results.html#research", "Published studies behind our treatments", "book"],
-      ["Articles & insights", "results.html#articles", "Expert guides and practical tips", "doc"]] },
+      ["Research & studies", "publications.html", "Published studies behind our treatments", "book"],
+      ["Articles & insights", "articles.html", "Expert guides and practical tips", "doc"]] },
     { label: "Clinics", href: "clinics.html", children: [
       ["Our clinics", "clinics.html", "Locations across Ireland and the UK", "pin"],
       ["Am I a candidate?", "index.html#candidate", "Four quick questions, instant guidance", "check"],

@@ -4,14 +4,15 @@
   "canonical": "",
   "themeColor": "#0b2a45",
   "page": "faq",
-  "bodyClass": "",
+  "bodyClass": "fq-page",
   "css": [
     "assets/css/site.css",
     "assets/css/menu.css",
     "assets/css/clinics.css",
     "assets/css/bodymap.css",
     "assets/css/chat.css",
-    "assets/css/custom.css"
+    "assets/css/custom.css",
+    "assets/css/faq-motion.css"
   ],
   "preload": [],
   "scripts": [
@@ -34,6 +35,14 @@
     {
       "src": "assets/js/chat.js",
       "defer": false
+    },
+    {
+      "src": "assets/js/faq-data.js",
+      "defer": true
+    },
+    {
+      "src": "assets/js/faq-motion.js",
+      "defer": true
     }
   ]
 }

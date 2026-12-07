@@ -248,3 +248,40 @@
 .rs-stories .ts-grid.rs-masonry { columns: auto; display: flex; align-items: flex-start; gap: 24px; }
 .rs-stories .rs-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .rs-stories .rs-masonry .ts-card { margin: 0; }
+
+/* ---------- testimonials slider (one sideways row; behaviour: results-motion.js) ---------- */
+.rs-stories .ts-more { display: none; }
+.rs-slider { position: relative; }
+.rs-stories .ts-grid.rs-track { columns: auto; display: flex; align-items: stretch; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-left: 6px; scrollbar-width: none; cursor: grab;
+  margin: -20px -6px -40px; padding: 20px 6px 40px; outline: none; }
+.rs-stories .rs-track::-webkit-scrollbar { display: none; }
+.rs-stories .rs-track:focus-visible { box-shadow: inset 0 0 0 2px var(--plasma); border-radius: 26px; }
+.rs-stories .rs-track.is-drag { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.rs-stories .rs-track.is-drag .ts-card { pointer-events: none; }
+.rs-stories .rs-track .ts-card { flex: 0 0 calc((100% - 48px) / 3); margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; }
+.rs-stories .rs-track .ts-card footer { margin-top: auto; }
+.rs-stories .rs-track .ts-card .ts-read { align-self: flex-start; margin-bottom: 18px; }
+.rs-sl-ui { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+.rs-sl-btn { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #fff; cursor: pointer;
+  background: linear-gradient(145deg, #10406a, #0b2a45); border: 1px solid rgba(127, 211, 247, .25); box-shadow: 0 16px 30px -16px rgba(11, 42, 69, .8);
+  transition: transform .35s var(--ease-out), box-shadow .35s, opacity .3s, background .3s; }
+.rs-sl-btn svg { width: 20px; height: 20px; transition: transform .35s var(--ease-out); }
+.rs-sl-btn:hover:not(:disabled) { transform: translateY(-2px); background: linear-gradient(145deg, #1386c4, #0b2a45); box-shadow: 0 20px 34px -14px rgba(0, 94, 150, .8); }
+.rs-sl-btn[data-dir="1"]:hover:not(:disabled) svg { transform: translateX(3px); }
+.rs-sl-btn[data-dir="-1"]:hover:not(:disabled) svg { transform: translateX(-3px); }
+.rs-sl-btn:disabled { opacity: .35; cursor: default; }
+.rs-sl-btn:focus-visible { outline: 2px solid var(--plasma); outline-offset: 3px; }
+.rs-sl-prog { flex: 1; height: 4px; border-radius: 4px; background: rgba(11, 42, 69, .1); overflow: hidden; }
+.rs-sl-prog i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #0b2a45, var(--plasma), #5fe0b4); transform-origin: left; transform: scaleX(.04); transition: transform .5s var(--ease-out); }
+.rs-sl-count { min-width: 92px; text-align: center; font-size: .86rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rs-sl-ui .rs-sl-btn[data-dir="-1"] { order: 0; } .rs-sl-ui .rs-sl-btn[data-dir="1"] { order: 3; }
+@media (max-width: 1040px) { .rs-stories .rs-track .ts-card { flex-basis: calc((100% - 24px) / 2); } }
+@media (max-width: 700px) {
+  .rs-stories .ts-grid.rs-track { gap: 14px; }
+  .rs-stories .rs-track .ts-card { flex-basis: 86%; }
+  .rs-sl-btn { width: 44px; height: 44px; }
+  .rs-sl-count { min-width: 64px; font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .rs-sl-prog i, .rs-sl-btn, .rs-sl-btn svg { transition: none; } }
+.rs-stories .ts-count { display: none; }   /* the slider counter shows the position instead */

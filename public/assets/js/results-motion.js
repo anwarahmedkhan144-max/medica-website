@@ -92,32 +92,63 @@
         if (!reduce) { c.classList.add('rs-enter'); }
       });
     };
-    // stable masonry: cards are placed once into fixed columns (shortest column first), so opening "Read more" only makes
-    // its own column longer. With CSS columns the browser re-balances every column and cards jump about.
-    var nCols = function () { return innerWidth < 700 ? 1 : innerWidth < 1040 ? 2 : 3; }, colsNow = 0, mo = null;
-    var layout = function () {
-      if (mo) mo.disconnect();
-      var cards = [].slice.call(grid.querySelectorAll('.ts-card')).sort(function (a, b) { return a.dataset.ix - b.dataset.ix; });
-      colsNow = nCols();
-      var cols = [];
-      for (var i = 0; i < colsNow; i++) { var d = document.createElement('div'); d.className = 'rs-col'; cols.push(d); }
-      [].slice.call(grid.querySelectorAll('.rs-col')).forEach(function (d) { d.remove(); });
-      cols.forEach(function (d) { grid.appendChild(d); });
-      var h = cols.map(function () { return 0; });
-      cards.forEach(function (c) { var k = h.indexOf(Math.min.apply(null, h)); cols[k].appendChild(c); h[k] += c.offsetHeight + 24; });
-      // a few deep-navy cards, spaced diagonally so two never sit on top of each other
-      cols.forEach(function (d, ci) { [].slice.call(d.children).forEach(function (c, j) { c.classList.toggle('rs-navy', (j + ci * 2) % 3 === 0); }); });
-      grid.classList.add('rs-masonry');
-      if (mo) mo.observe(grid, { childList: true });
+    // slider: the cards sit in one row that scrolls sideways (snap, arrow buttons, mouse drag, keyboard arrows); a progress
+    // bar and counter show where you are. Reaching the end loads the next batch through testimonials.js's own "Show more"
+    // button (hidden), keeping the scroll position.
+    var mo = null, keep = null, total = 0;
+    var ARR = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (d < 0 ? 'M20 12H4M10 6l-6 6 6 6' : 'M4 12h16M14 6l6 6-6 6') + '"/></svg>'; };
+    var wrap, prog, cnt, prev, next, moreBtn, moreBox;
+    var build = function () {
+      wrap = document.createElement('div'); wrap.className = 'rs-slider';
+      grid.parentNode.insertBefore(wrap, grid); wrap.appendChild(grid);
+      grid.classList.add('rs-track'); grid.setAttribute('tabindex', '0'); grid.setAttribute('role', 'region'); grid.setAttribute('aria-label', 'Patient testimonials, scroll sideways');
+      wrap.insertAdjacentHTML('beforeend', '<div class="rs-sl-ui"><button type="button" class="rs-sl-btn" data-dir="-1" aria-label="Previous testimonials">' + ARR(-1) + '</button>' +
+        '<div class="rs-sl-prog" aria-hidden="true"><i></i></div><span class="rs-sl-count" aria-hidden="true"></span>' +
+        '<button type="button" class="rs-sl-btn" data-dir="1" aria-label="Next testimonials">' + ARR(1) + '</button></div>');
+      prog = wrap.querySelector('.rs-sl-prog i'); cnt = wrap.querySelector('.rs-sl-count');
+      prev = wrap.querySelector('[data-dir="-1"]'); next = wrap.querySelector('[data-dir="1"]');
+      moreBox = root.querySelector('.ts-more'); moreBtn = moreBox && moreBox.querySelector('.btn');
+    };
+    var cards = function () { return grid.querySelectorAll('.ts-card'); };
+    var step = function () { var c = cards()[0]; return c ? c.offsetWidth + parseFloat(getComputedStyle(grid).columnGap || 24) : grid.clientWidth; };
+    var update = function () {
+      var max = grid.scrollWidth - grid.clientWidth, s = step(), x = grid.scrollLeft;
+      var m = (root.querySelector('.ts-count') || {}).textContent || ''; var mm = m.match(/of\s+([\d,]+)/); total = mm ? +mm[1].replace(/,/g, '') : cards().length;
+      var per = Math.max(1, Math.round(grid.clientWidth / s)), first = Math.round(x / s) + 1, last = Math.min(cards().length, first + per - 1);
+      cnt.textContent = (per > 1 ? first + '–' + last : first) + ' / ' + total;
+      prog.style.transform = 'scaleX(' + Math.max(.04, Math.min(1, last / Math.max(1, total))).toFixed(3) + ')';
+      prev.disabled = x < 4; next.disabled = x > max - 4 && (!moreBox || moreBox.hidden);
+      if (x > max - s * 1.5 && moreBox && !moreBox.hidden && keep === null) { keep = x; moreBtn.click(); }
     };
     var onRender = function () {
       [].slice.call(grid.children).forEach(function (c, i) { if (c.classList.contains('ts-card')) c.dataset.ix = i; });
-      dress(); layout();
+      dress();
+      cards().forEach(function (c, i) { c.classList.toggle('rs-navy', i % 3 === 0); });
+      grid.scrollLeft = keep !== null ? keep : 0; keep = null;
+      update();
     };
     if (grid) {
-      onRender();
-      if ('MutationObserver' in window) { mo = new MutationObserver(function () { if (grid.querySelector(':scope > .ts-card')) onRender(); }); mo.observe(grid, { childList: true }); }
-      addEventListener('resize', function () { if (nCols() !== colsNow) layout(); }, { passive: true });
+      build(); onRender();
+      if ('MutationObserver' in window) { mo = new MutationObserver(function () { if (grid.querySelector(':scope > .ts-card:not([data-rs])')) onRender(); }); mo.observe(grid, { childList: true }); }
+      grid.addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update, { passive: true });
+      wrap.addEventListener('click', function (e) {
+        var b = e.target.closest('.rs-sl-btn'); if (!b) return;
+        var per = Math.max(1, Math.floor(grid.clientWidth / step()));
+        grid.scrollBy({ left: +b.dataset.dir * step() * per, behavior: reduce ? 'auto' : 'smooth' });
+      });
+      // mouse drag (touch already scrolls natively); a drag never counts as a click on "Read more"
+      var dx = null, sx = 0, moved = 0;
+      grid.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; dx = e.clientX; sx = grid.scrollLeft; moved = 0; });
+      addEventListener('pointermove', function (e) {
+        if (dx === null) return; var d = e.clientX - dx; moved = Math.max(moved, Math.abs(d));
+        if (moved > 5) { grid.classList.add('is-drag'); grid.scrollLeft = sx - d; }
+      });
+      addEventListener('pointerup', function () {
+        if (dx === null) return; dx = null;
+        if (grid.classList.contains('is-drag')) { var s = step(), x = grid.scrollLeft; grid.classList.remove('is-drag'); grid.scrollTo({ left: Math.round(x / s) * s, behavior: reduce ? 'auto' : 'smooth' }); }
+      });
+      grid.addEventListener('click', function (e) { if (moved > 5) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
       // closing a long card: if its top has scrolled out of view, bring the card back to the top of the screen
       root.addEventListener('click', function (e) {
         var btn = e.target.closest('.ts-read'); if (!btn) return;

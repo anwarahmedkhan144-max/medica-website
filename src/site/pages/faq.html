@@ -1,15 +1,61 @@
-    <section class="page-hero on-dark">
+    <!-- HERO: copy + live search on the left; an orbit of floating questions around a glowing core on the right (clicking a
+         bubble opens that answer). Behaviour: assets/js/faq-motion.js; styles: assets/css/faq-motion.css (prefix fq-). -->
+    <section class="page-hero on-dark fq-hero">
       <canvas data-cells></canvas>
-      <div class="container">
-        <nav class="crumbs fade-in" style="--d:.1s" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>FAQ</span></nav>
-        <span class="eyebrow fade-in" style="--d:.15s">Frequently asked questions</span>
-        <h1 class="h1"><span class="line"><span style="--i:0">Straight answers,</span></span><span class="line"><span style="--i:1"><em>before you decide.</em></span></span></h1>
-        <p class="lead fade-in" style="--d:.7s">Everything patients ask us about regenerative treatment — how it works, how it feels, how long it takes and what it can and cannot promise.</p>
+      <span class="fq-hero__aura" aria-hidden="true"></span>
+      <div class="container fq-hero__grid">
+        <div class="fq-hero__copy">
+          <nav class="crumbs fade-in" style="--d:.1s" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>FAQ</span></nav>
+          <span class="eyebrow fade-in" style="--d:.15s">Frequently asked questions</span>
+          <h1 class="h1"><span class="line"><span style="--i:0">Straight answers,</span></span><span class="line"><span style="--i:1"><em>before you decide.</em></span></span></h1>
+          <p class="lead fade-in" style="--d:.7s">Everything patients ask us about regenerative treatment — how it works, how it feels, how long it takes and what it can and cannot promise.</p>
+          <form class="fq-search fade-in" style="--d:.85s" role="search" data-fq-search-form>
+            <label class="sr-only" for="fq-q">Search the questions</label>
+            <svg class="fq-search__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+            <input id="fq-q" type="search" placeholder="Search 21 answers — try “recovery” or “GP”" autocomplete="off" data-fq-search>
+            <kbd aria-hidden="true">/</kbd>
+          </form>
+          <div class="fq-popular fade-in" style="--d:1s" data-fq-popular><span>Popular:</span></div>
+        </div>
+        <div class="fq-orbit" data-fq-orbit aria-label="Popular questions">
+          <span class="fq-orbit__ring fq-orbit__ring--1" aria-hidden="true"></span>
+          <span class="fq-orbit__ring fq-orbit__ring--2" aria-hidden="true"></span>
+          <span class="fq-orbit__ring fq-orbit__ring--3" aria-hidden="true"></span>
+          <div class="fq-orbit__core" aria-hidden="true"><span>?</span><i></i><i></i></div>
+        </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container"><div data-faq></div></div>
+    <!-- QUICK FACTS: five short facts taken from the answers below; each opens the question it comes from -->
+    <section class="fq-facts-sec" aria-label="Quick facts">
+      <div class="container">
+        <ul class="fq-facts" data-fq-facts></ul>
+      </div>
+    </section>
+
+    <!-- THE QUESTIONS: sticky topic rail (with a "read" progress ring) + the questions grouped by topic -->
+    <section class="section fq-main" id="questions">
+      <div class="container">
+        <div class="fq-layout">
+          <aside class="fq-rail" aria-label="Topics">
+            <div class="fq-rail__card">
+              <div class="fq-progress" aria-live="polite">
+                <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="is-fill" cx="22" cy="22" r="19" data-fq-ring/></svg>
+                <p><b data-fq-read>0</b> of <span data-fq-total>21</span><span>questions read</span></p>
+              </div>
+              <nav class="fq-topics" data-fq-topics></nav>
+              <button type="button" class="fq-expand" data-fq-expand aria-pressed="false">Open all answers</button>
+            </div>
+            <a class="fq-rail__help" href="tel:+35312988000">
+              <span class="fq-rail__pulse" aria-hidden="true"></span>
+              <span><b>Can’t find it?</b>Call +353 (0) 1 298 8000</span>
+            </a>
+          </aside>
+          <div class="fq-groups" data-fq-groups>
+            <p class="fq-count" aria-live="polite" data-fq-count></p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="section section--tight" style="padding-bottom:0;padding-top:0">

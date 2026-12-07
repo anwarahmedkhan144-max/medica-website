@@ -48,7 +48,8 @@
     lastFocus = document.activeElement;
     media.innerHTML = item.mp4
       ? '<video src="' + item.mp4 + '" controls autoplay playsinline></video>'
-      : '<iframe src="https://www.youtube-nocookie.com/embed/' + item.id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + esc(item.name) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      : '<iframe src="https://www.youtube-nocookie.com/embed/' + item.id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&enablejsapi=1" title="' + esc(item.name) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    if (window.mscNoCaptions) window.mscNoCaptions(media.querySelector("iframe"));   // hide YouTube auto-subtitles
     cap.innerHTML = (item.kind === "podcast" ? '<span class="rh-chip">Podcast · EP ' + item.ep + "</span>" : '<span class="rh-chip">Video story</span>') + "<b>" + esc(item.name) + "</b>" + (item.area ? " · " + esc(item.area) : "");
     box.hidden = false; document.documentElement.classList.add("rh-lock");
     requestAnimationFrame(function () { box.classList.add("is-open"); });

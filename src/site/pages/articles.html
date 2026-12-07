@@ -1,0 +1,78 @@
+    <!-- HERO: copy, live search and counters on the left; a shuffling 3D deck of the latest articles on the right.
+         Behaviour: assets/js/articles-motion.js (data: assets/js/articles-data.js); styles: assets/css/articles-motion.css (prefix ar-). -->
+    <section class="page-hero on-dark ar-hero">
+      <canvas data-cells></canvas>
+      <span class="ar-hero__aura" aria-hidden="true"></span>
+      <span class="ar-hero__words" aria-hidden="true" data-ar-words></span>
+      <div class="container ar-hero__grid">
+        <div class="ar-hero__copy">
+          <nav class="crumbs fade-in" style="--d:.1s" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="faq.html">Resources</a><span>/</span><span>Articles</span></nav>
+          <span class="eyebrow fade-in" style="--d:.15s">Articles &amp; insights</span>
+          <h1 class="h1"><span class="line"><span style="--i:0">Read up on</span></span><span class="line"><span style="--i:1"><em>your recovery.</em></span></span></h1>
+          <p class="lead fade-in" style="--d:.7s">Plain-English guides from our clinical team on joint pain, sports injuries, PRP and stem cell therapy — what works, what to expect and how to look after your joints.</p>
+          <form class="ar-search fade-in" style="--d:.85s" role="search" data-ar-search-form>
+            <label class="sr-only" for="ar-q">Search the articles</label>
+            <svg class="ar-search__ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+            <input id="ar-q" type="search" autocomplete="off" placeholder="Search articles — try “meniscus” or “PRP”" data-ar-search>
+            <kbd aria-hidden="true">/</kbd>
+          </form>
+          <ul class="ar-hero__stats fade-in" style="--d:1s">
+            <li><b><span data-ar-total>83</span></b><span>articles</span></li>
+            <li><b><span data-ar-topics>8</span></b><span>topics</span></li>
+            <li><b><span data-ar-avg>6</span><small>min</small></b><span>average read</span></li>
+          </ul>
+        </div>
+        <div class="ar-deck" data-ar-deck aria-label="Latest articles">
+          <div class="ar-deck__cards" data-ar-deck-cards></div>
+          <div class="ar-deck__ui">
+            <span class="ar-deck__label"><i></i>Latest</span>
+            <div class="ar-deck__dots" data-ar-deck-dots role="group" aria-label="Choose a latest article"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC RIBBON: every topic gliding past; click one to filter the library -->
+    <section class="ar-ribbon" aria-label="Topics">
+      <div class="ar-ribbon__track" data-ar-ribbon></div>
+    </section>
+
+    <!-- THE LIBRARY: sticky filter bar (topics, sort, count) + all articles as a magazine grid -->
+    <section class="section ar-lib" id="library">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">The library</span><h2 class="h2">Every article, <em>all in one place.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">Choose a topic or search above. Each article opens in full on medicastemcells.com.</p>
+        </div>
+        <div class="ar-bar" data-ar-bar>
+          <div class="ar-chips" role="group" aria-label="Filter articles by topic" data-ar-chips><span class="ar-chips__ind" aria-hidden="true"></span></div>
+          <div class="ar-bar__end">
+            <p class="ar-count" aria-live="polite" data-ar-count></p>
+            <button type="button" class="ar-sort" data-ar-sort aria-label="Sort: newest first">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg><span>Newest first</span>
+            </button>
+          </div>
+        </div>
+        <div class="ar-grid" data-ar-grid></div>
+        <div class="ar-empty" data-ar-empty hidden>
+          <b>No articles match “<span data-ar-term></span>”.</b>
+          <p>Try a shorter word or another topic — or <a href="book.html">ask our team directly</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" style="padding-bottom:0;padding-top:0">
+      <div class="cta-band on-dark">
+        <img src="assets/img/cells-poster.webp" alt="" loading="lazy">
+        <video data-src="assets/video/cells.mp4" data-lazy muted loop playsinline preload="none" aria-hidden="true"></video>
+        <div class="cta-band__inner">
+          <span class="eyebrow reveal">Reading is a good start</span>
+          <h2 class="display reveal" style="--d:.1s">Talk it through <em>with a specialist.</em></h2>
+          <p class="lead reveal" style="--d:.2s">Tell us about your joint and we will explain honestly whether regenerative treatment could help you.</p>
+          <div class="cta-band__actions reveal" style="--d:.3s">
+            <a class="btn btn--plasma" href="book.html">Book a consultation</a>
+            <a class="btn btn--ghost" href="tel:+35312988000">Call +353 (0) 1 298 8000</a>
+          </div>
+        </div>
+      </div>
+    </section>
