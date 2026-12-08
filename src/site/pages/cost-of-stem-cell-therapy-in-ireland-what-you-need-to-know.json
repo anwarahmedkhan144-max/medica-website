@@ -1,0 +1,44 @@
+{
+  "title": "Cost of Stem Cell Therapy in Ireland – What You Need to Know | Medica Stem Cells",
+  "description": "Discover the real cost of stem cell therapy in Ireland. Learn what affects pricing, treatment options, and how to choose the right clinic for safe,…",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "cost-of-stem-cell-therapy-in-ireland-what-you-need-to-know",
+  "bodyClass": "at-page",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/custom.css",
+    "assets/css/article-motion.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/article-motion.js",
+      "defer": true
+    }
+  ]
+}

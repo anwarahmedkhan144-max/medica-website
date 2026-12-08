@@ -20,7 +20,7 @@
   var md = function (s) { return esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (m, t, h) { return '<a href="' + h + '">' + t + "</a>"; }); };
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
   var PIMG = function (p) { return p.img || "assets/img/publications/paper-" + pad(p.n) + ".webp"; };
-  var BURL = function (a) { return "https://medicastemcells.com/" + a.s + "/"; };
+  var BURL = function (a) { return a.s + ".html"; };   // article pages built by .claude/build-articles.cjs
   var BNAME = {}; BT.forEach(function (t) { BNAME[t.key] = t.name; });
   var bshort = function (k) { return { cells: "Regenerative", hipback: "Hip & back", hands: "Hand & foot", health: "Joint health", sports: "Sports" }[k] || BNAME[k] || k; };
   var seenIO = function (cb, opts) { return "IntersectionObserver" in window ? new IntersectionObserver(function (es, o) { es.forEach(function (en) { if (en.isIntersecting) { cb(en.target); o.unobserve(en.target); } }); }, opts || { threshold: .15 }) : null; };
@@ -45,7 +45,7 @@
   var INDEX = [];
   FAQ.forEach(function (f) { INDEX.push({ g: "faq", t: f.q, sub: plain(f.a[0] || ""), hay: (f.q + " " + f.a.map(plain).join(" ")).toLowerCase(), href: "faq.html#" + fid(f.q) }); });
   PUB.forEach(function (p) { INDEX.push({ g: "pub", t: p.title, sub: p.type + (p.journal ? " · " + p.journal : ""), hay: (p.title + " " + (p.tags || []).join(" ") + " " + (p.keys || []).join(" ") + " " + p.type).toLowerCase(), href: "publications.html#paper-" + p.n }); });
-  BLOG.forEach(function (a) { INDEX.push({ g: "art", t: a.t, sub: date(a.d) + " · " + a.m + " min read", hay: (a.t + " " + a.x + " " + (BNAME[a.k] || "")).toLowerCase(), href: BURL(a), ext: true }); });
+  BLOG.forEach(function (a) { INDEX.push({ g: "art", t: a.t, sub: date(a.d) + " · " + a.m + " min read", hay: (a.t + " " + a.x + " " + (BNAME[a.k] || "")).toLowerCase(), href: BURL(a) }); });
   var GROUP = { faq: "Questions", pub: "Research", art: "Articles" };
   var input = $("[data-rs-search]"), box = $("[data-rs-results]"), find = $("[data-rs-find]"), active = -1, hits = [];
   var hl = function (s, words) {
@@ -73,7 +73,7 @@
       html += "</div>";
     });
     box.innerHTML = total ? '<p class="rs-results__n">' + total + " result" + (total === 1 ? "" : "s") + "</p>" + html
-      : '<p class="rs-results__none">Nothing matches “' + esc(input.value.trim()) + '”. Try a shorter word, or <a href="book.html">ask our team directly</a>.</p>';
+      : '<p class="rs-results__none">Nothing matches “' + esc(input.value.trim()) + '”. Try a shorter word, or <a href="book-appointment.html">ask our team directly</a>.</p>';
     box.hidden = false; input.setAttribute("aria-expanded", "true"); find.classList.add("is-open"); active = -1; paint();
   };
   if (input) {
@@ -152,7 +152,7 @@
   var bento = $("[data-rs-bento]");
   if (bento) {
     bento.innerHTML = BLOG.slice(0, 5).map(function (a, i) {
-      return '<a class="rs-post' + (i === 0 ? " rs-post--big" : "") + ' ar-t--' + a.k + '" href="' + BURL(a) + '" target="_blank" rel="noopener" style="--k:' + i + '">' +
+      return '<a class="rs-post' + (i === 0 ? " rs-post--big" : "") + ' ar-t--' + a.k + '" href="' + BURL(a) + '" style="--k:' + i + '">' +
         '<span class="rs-post__img"><img src="' + a.i + '" alt="' + esc(a.alt || "") + '" width="720" height="480" loading="lazy" decoding="async"></span>' +
         '<span class="rs-post__body"><span class="rs-post__meta"><i>' + esc(bshort(a.k)) + "</i>" + date(a.d) + " · " + a.m + " min read</span>" +
         '<span class="rs-post__title">' + esc(a.t) + "</span>" + (i === 0 ? '<span class="rs-post__ex">' + esc(a.x) + "</span>" : "") +

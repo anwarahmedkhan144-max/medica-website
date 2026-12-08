@@ -1,7 +1,7 @@
 /* Medica website: chat widget with two panels.
    1) "Chat"  — a guided assistant that answers from the site content in data.js (window.MEDICA):
                 FAQs, body areas, clinics, doctors and contact details. No server or AI service needed.
-   2) "Request a callback" — a short enquiry form. PROTOTYPE: like book.html it shows a thank-you
+   2) "Request a callback" — a short enquiry form. PROTOTYPE: like book-appointment.html it shows a thank-you
                 message but does not send anything yet (connect it to email / a form service before going live).
    Load after data.js. Works on the static site and on WordPress (wp-chat.js). */
 (() => {
@@ -204,7 +204,7 @@
 
     // booking / callback
     if (has("book", "booking", "appointment", "callback", "consultation", "consult") || phrase(/call me|call back/))
-      return { html: `<p>You can book a consultation online, or I can arrange for our team to call you back at a time that suits.</p><div class="mchat__actions"><a class="mchat__cta" href="book.html">Book online</a>${callbackBtn.replace("mchat__cta", "mchat__cta mchat__cta--ghost")}</div><p class="mchat__meta">No GP referral needed.</p>`, chips: ["What happens at the consultation?", "Find a clinic", "Talk to a person"] };
+      return { html: `<p>You can book a consultation online, or I can arrange for our team to call you back at a time that suits.</p><div class="mchat__actions"><a class="mchat__cta" href="book-appointment.html">Book online</a>${callbackBtn.replace("mchat__cta", "mchat__cta mchat__cta--ghost")}</div><p class="mchat__meta">No GP referral needed.</p>`, chips: ["What happens at the consultation?", "Find a clinic", "Talk to a person"] };
 
     // price
     if (has("price", "prices", "cost", "costs", "fee", "fees", "expensive", "insurance", "pay", "payment") || phrase(/how much/))

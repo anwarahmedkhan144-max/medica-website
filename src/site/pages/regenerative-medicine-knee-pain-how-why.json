@@ -1,0 +1,44 @@
+{
+  "title": "Regenerative Medicine & Knee Pain. How & Why? | Medica Stem Cells",
+  "description": "Regenerative medicine for knee pain explained: how PRP and stem cell injections work, what trials show and who may benefit. See if you are a candidate.",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "regenerative-medicine-knee-pain-how-why",
+  "bodyClass": "at-page",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/custom.css",
+    "assets/css/article-motion.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/article-motion.js",
+      "defer": true
+    }
+  ]
+}

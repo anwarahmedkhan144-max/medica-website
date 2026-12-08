@@ -1,0 +1,44 @@
+{
+  "title": "PRP Therapy for Knee Pain – How to know if you are a good candidate | Medica Stem Cells",
+  "description": "Learn how to know if you’re a good candidate for PRP therapy for knee pain. Covers arthritis, sports injuries, recovery goals, and treatment suitability.",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "prp-therapy-for-knee-pain-how-to-know-if-you-are-a-good-candidate",
+  "bodyClass": "at-page",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/custom.css",
+    "assets/css/article-motion.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/article-motion.js",
+      "defer": true
+    }
+  ]
+}

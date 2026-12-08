@@ -11,7 +11,7 @@
   const WP = (window.MEDICA_WP && window.MEDICA_WP.pages) || {};
   const STATIC = !!(window.MEDICA_WP && window.MEDICA_WP.static);
   const SITE = "https://medicastemcells.com";
-  const FALLBACK = { "index.html": "/", "book.html": "/book-appointment/", "approach.html": "/our-approach/", "doctors.html": "/doctors/", "results.html": "/testimonials/", "clinics.html": "/contact-us/", "faq.html": "/faq/", "publications.html": "/publications/", "articles.html": "/articles/", "treatments.html": "/regenerative-therapy-non-surgical/", "knee-surgery-alternative.html": "/knee-surgery-alternative/" };
+  const FALLBACK = { "index.html": "/", "book-appointment.html": "/book-appointment/", "approach.html": "/our-approach/", "doctors.html": "/doctors/", "results.html": "/testimonials/", "clinics.html": "/contact-us/", "faq.html": "/faq/", "publications.html": "/publications/", "articles.html": "/articles/", "am-i-candidate.html": "/candidate-form/", "treatments.html": "/regenerative-therapy-non-surgical/", "knee-surgery-alternative.html": "/knee-surgery-alternative/" };
   // condition pages built by .claude/build-conditions.ps1 (same names as the live pages on medicastemcells.com)
   const CONDITION_PAGES = ["knee-arthritis-osteoarthritis", "knee-meniscus-treatment", "acl-injury-treatment-without-surgery", "hip-surgery-alternative",
     "osteoarthritis-treatment", "hip-bursitis-treatment", "shoulder-surgery-alternative", "rotator-cuff-tear", "shoulder-labrum-slap-tear", "shoulder-impingement",
@@ -27,9 +27,9 @@
 
   /* ---------- 1. link resolution ---------- */
   function mapHref(h) {
-    const m = /^(?:\.\/)?([a-z-]+\.html)(\?[^#]*)?(#.*)?$/.exec(h || "");
+    const m = /^(?:\.\/)?([a-z0-9-]+\.html)(\?[^#]*)?(#.*)?$/.exec(h || "");
     if (!m) return null;
-    const [, file, query = "", hash = ""] = m; // keep ?query (e.g. book.html?area=Knees pre-fills the form)
+    const [, file, query = "", hash = ""] = m; // keep ?query (e.g. book-appointment.html?area=Knees pre-fills the form)
     // static site: every page is a sibling .html file, so any page name links to itself (new pages need no setup)
     if (STATIC) return file === here && hash && !query ? hash : file + query + hash;
     if (WP[file]) return WP[file] === here && hash && !query ? hash : WP[file] + query + hash;
@@ -39,6 +39,8 @@
     const slug = file.replace(/\.html$/, "");
     if (LIVE_NAME[slug]) return SITE + "/" + LIVE_NAME[slug] + "/" + hash;
     if (CONDITION_PAGES.includes(slug)) return SITE + "/" + slug + "/" + hash;
+    // article pages (built by .claude/build-articles.cjs) share their name with the live post: /<slug>/
+    if (/^[a-z0-9]+(-[a-z0-9]+){2,}$/.test(slug)) return SITE + "/" + slug + "/" + hash;
     return null;
   }
   const url = (h) => mapHref(h) || (/^https?:|^#/.test(h) ? h : SITE + "/" + String(h).replace(/^\/+/, ""));
@@ -105,8 +107,8 @@
       ["Articles & insights", "articles.html", "Expert guides and practical tips", "doc"]] },
     { label: "Clinics", href: "clinics.html", children: [
       ["Our clinics", "clinics.html", "Locations across Ireland and the UK", "pin"],
-      ["Am I a candidate?", "index.html#candidate", "Four quick questions, instant guidance", "check"],
-      ["Book a consultation", "book.html", "Pick a clinic and a time that suits you", "cal"]] },
+      ["Am I a candidate?", "am-i-candidate.html", "Four quick questions, instant guidance", "check"],
+      ["Book a consultation", "book-appointment.html", "Pick a clinic and a time that suits you", "cal"]] },
     { label: "Doctors", href: "doctors.html" },
   ];
   const pathOf = (h) => { const r = url(h); return r.startsWith("#") ? here : r.split("#")[0]; };
@@ -170,7 +172,7 @@
       <aside class="mx-promo">
         <div class="mx-promo__imgs">${AREAS.map((a, i) => `<img src="${a.img}" alt="" loading="lazy" data-k="${a.k}"${i ? "" : ' class="is-active"'}>`).join("")}</div>
         <div class="mx-promo__body"><span class="mx-kicker">Not sure where to start?</span><h4>Find out if regenerative treatment is right for you</h4>
-          <a class="mx-promo__btn" href="${url("index.html#candidate")}">Am I a candidate? ${arrowR}</a>
+          <a class="mx-promo__btn" href="${url("am-i-candidate.html")}">Am I a candidate? ${arrowR}</a>
           ${phone ? `<a class="mx-promo__tel" href="tel:${phone.replace(/\(0\)/g, "").replace(/[^+\d]/g, "")}">or call ${phone}</a>` : ""}</div>
       </aside>
     </div>`;

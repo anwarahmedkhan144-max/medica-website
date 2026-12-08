@@ -16,7 +16,7 @@
   var NAME = {}; T.forEach(function (t) { NAME[t.key] = t.name; });
   var short = function (k) { return { cells: "Regenerative", hipback: "Hip & back", hands: "Hand & foot", health: "Joint health", sports: "Sports" }[k] || NAME[k]; };
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  var url = function (a) { return SITE + a.s + "/"; };
+  var url = function (a) { return a.s + ".html"; };   // each article has its own page (built by .claude/build-articles.cjs)
   var count = function (k) { return k === "all" ? B.length : B.filter(function (a) { return a.k === k; }).length; };
 
   /* ---------- counters ---------- */
@@ -40,7 +40,7 @@
   if (deck) {
     var cards = deck.querySelector("[data-ar-deck-cards]"), dots = deck.querySelector("[data-ar-deck-dots]"), latest = B.slice(0, 4), front = 0, timer = 0, paused = false;
     cards.innerHTML = latest.map(function (a, i) {
-      return '<a class="ar-dcard" href="' + url(a) + '" target="_blank" rel="noopener" data-i="' + i + '">' +
+      return '<a class="ar-dcard" href="' + url(a) + '" data-i="' + i + '">' +
         '<span class="ar-dcard__img"><img src="' + a.i + '" alt="" width="720" height="480" decoding="async"' + (i ? ' loading="lazy"' : "") + '></span>' +
         '<span class="ar-dcard__body"><span class="ar-dcard__meta"><b>' + esc(short(a.k)) + '</b>' + date(a.d) + ' · ' + a.m + ' min read</span>' +
         '<span class="ar-dcard__title">' + esc(a.t) + '</span><span class="ar-dcard__go">Read the article ' + ARROW + '</span></span>' +
@@ -79,7 +79,7 @@
   }, { threshold: .08, rootMargin: "0px 0px -4% 0px" }) : null;
   var card = function (a, i) {
     var ring = Math.min(1, a.m / 15);
-    return '<a class="ar-card ar-t--' + a.k + (i === 0 ? " ar-card--lead" : "") + (seen ? " ar-enter" : "") + '" href="' + url(a) + '" target="_blank" rel="noopener" style="--k:' + (i % 3) + '">' +
+    return '<a class="ar-card ar-t--' + a.k + (i === 0 ? " ar-card--lead" : "") + (seen ? " ar-enter" : "") + '" href="' + url(a) + '" style="--k:' + (i % 3) + '">' +
       '<span class="ar-card__media"><img src="' + a.i + '" alt="' + esc(a.alt) + '" width="720" height="480" loading="lazy" decoding="async"><span class="ar-card__shade"></span>' +
       '<span class="ar-card__topic">' + esc(short(a.k)) + '</span></span>' +
       '<span class="ar-card__body"><span class="ar-card__meta"><time datetime="' + a.d + '">' + date(a.d) + '</time>' +
@@ -113,6 +113,9 @@
       chips.appendChild(b);
     });
     chips.addEventListener("click", function (e) { var c = e.target.closest(".ar-chip"); if (c) setFilter(c.dataset.f); });
+    // articles.html?topic=knee (the topic link on each article page) opens with that topic chosen
+    var askT = new URLSearchParams(location.search).get("topic");
+    if (askT && T.some(function (t) { return t.key === askT; })) requestAnimationFrame(function () { setFilter(askT); });
     sortBtn.addEventListener("click", function () {
       newest = !newest; sortBtn.classList.toggle("is-old", !newest);
       sortBtn.querySelector("span").textContent = newest ? "Newest first" : "Oldest first";

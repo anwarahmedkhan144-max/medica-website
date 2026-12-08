@@ -40,7 +40,7 @@ window.mscNoCaptions = function (f) {
           </nav>
           <div class="header-cta">
             <a class="header-phone" href="tel:${M.phone.ieHref}"><span>${M.hours}</span>${M.phone.ie}</a>
-            <a class="btn btn--plasma btn--sm" href="book.html">Book consultation ${ICON.arrow}</a>
+            <a class="btn btn--plasma btn--sm" href="book-appointment.html">Book consultation ${ICON.arrow}</a>
             <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
           </div>
         </div>`;
@@ -51,7 +51,7 @@ window.mscNoCaptions = function (f) {
           ${[{ label: 'Home', href: 'index.html' }, ...M.nav].map((n, i) => `<a href="${n.href}" style="--i:${i}">${n.label}<small>0${i + 1}</small></a>`).join('')}
         </nav>
         <div class="mobile-menu__foot">
-          <a class="btn btn--plasma btn--block" href="book.html">Book a consultation ${ICON.arrow}</a>
+          <a class="btn btn--plasma btn--block" href="book-appointment.html">Book a consultation ${ICON.arrow}</a>
           <a class="btn btn--ghost btn--block" href="tel:${M.phone.ieHref}">${ICON.phone} ${M.phone.ie}</a>
           <p class="small">${M.hours} · No GP referral needed</p>
         </div>`;
@@ -103,7 +103,7 @@ window.mscNoCaptions = function (f) {
             </div>
             <div>
               <h4>Explore</h4>
-              <ul>${M.nav.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}<li><a href="book.html">Book a consultation</a></li></ul>
+              <ul>${M.nav.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}<li><a href="book-appointment.html">Book a consultation</a></li></ul>
             </div>
             <div>
               <h4>Treatments</h4>
@@ -146,7 +146,7 @@ window.mscNoCaptions = function (f) {
       });
       const sticky = document.createElement('div');
       sticky.className = 'sticky-cta';
-      sticky.innerHTML = `<a class="btn btn--ghost on-dark" style="color:#fff;border-color:rgba(255,255,255,.3)" href="tel:${M.phone.ieHref}">${ICON.phone} Call</a><a class="btn btn--plasma" href="book.html">Book consultation</a>`;
+      sticky.innerHTML = `<a class="btn btn--ghost on-dark" style="color:#fff;border-color:rgba(255,255,255,.3)" href="tel:${M.phone.ieHref}">${ICON.phone} Call</a><a class="btn btn--plasma" href="book-appointment.html">Book consultation</a>`;
       if (page !== 'book') document.body.appendChild(sticky);
     }
   }
@@ -189,7 +189,7 @@ window.mscNoCaptions = function (f) {
                 <h3 class="h3" style="--k:1">${a.name}</h3>
                 <p style="--k:2">${a.blurb}</p>
                 <ul class="explorer__conds" style="--k:3">${a.conditions.map(c => `<li>${c[2] ? `<a href="${c[2]}">${c[0]}</a>` : c[0]}</li>`).join('')}</ul>
-                <div class="explorer__cta" style="--k:4"><a class="btn btn--plasma btn--sm" href="treatments.html#${a.key}">Explore ${a.name.toLowerCase()} treatment ${ICON.arrow}</a><a class="link" href="book.html?area=${encodeURIComponent(a.name)}">Book an assessment</a></div>
+                <div class="explorer__cta" style="--k:4"><a class="btn btn--plasma btn--sm" href="treatments.html#${a.key}">Explore ${a.name.toLowerCase()} treatment ${ICON.arrow}</a><a class="link" href="book-appointment.html?area=${encodeURIComponent(a.name)}">Book an assessment</a></div>
               </article>`).join('')}
           </div>
         </div>`;
@@ -371,7 +371,7 @@ window.mscNoCaptions = function (f) {
         <p style="color:var(--ink);font-weight:700;margin-top:8px">${d.role}</p>
         <div class="tags">${d.creds.map(c => `<span class="tag">${c}</span>`).join('')}</div>
         ${d.bio.map(p => `<p>${p}</p>`).join('')}
-        <a class="btn btn--plasma" style="margin-top:28px" href="book.html">Book a consultation ${ICON.arrow}</a>`;
+        <a class="btn btn--plasma" style="margin-top:28px" href="book-appointment.html">Book a consultation ${ICON.arrow}</a>`;
       dlg.classList.add('is-open'); document.body.style.overflow = 'hidden';
       $('.dialog__box', dlg).scrollTop = 0;
     });
@@ -545,7 +545,7 @@ window.mscNoCaptions = function (f) {
             <h2 class="h2">${a.name}</h2>
             <p class="lead">${a.blurb}</p>
             <div class="cond-rows">${a.conditions.map(c => c[2] ? `<a class="cond-row cond-row--link" href="${c[2]}"><b>${c[0]}</b><span>${c[1]} <em class="cond-row__more">Read more →</em></span></a>` : `<div class="cond-row"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('')}</div>
-            <a class="btn" href="book.html?area=${encodeURIComponent(a.name)}">Book a ${a.name.toLowerCase()} assessment ${ICON.arrow}</a>
+            <a class="btn" href="book-appointment.html?area=${encodeURIComponent(a.name)}">Book a ${a.name.toLowerCase()} assessment ${ICON.arrow}</a>
           </div>
         </section>`).join('');
     });
@@ -732,6 +732,7 @@ window.mscNoCaptions = function (f) {
     pick(COUNTRIES[0]); check(false);
   }
   const phones = (scope) => $$('input[type=tel][data-phone]', scope).forEach(phoneField);
+  window.mscPhones = phones; // page scripts (e.g. am-i-candidate.html) use the same phone field with its country picker
 
   function candidate() {
     const openers = $$('[data-candidate-open]'); if (!openers.length) return;
@@ -779,7 +780,7 @@ window.mscNoCaptions = function (f) {
               <span class="eyebrow">Your result</span>
               <h3 class="quiz__q" style="margin:12px 0 10px" data-r-title></h3>
               <p style="color:var(--muted)" data-r-text></p>
-              ${lead ? '<button class="quiz__back" style="margin-top:14px" data-restart>↻ Start again</button>' : `<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn btn--plasma" data-r-cta href="book.html">Book a consultation ${ICON.arrow}</a><button class="btn btn--ghost" data-restart>Start again</button></div>`}
+              ${lead ? '<button class="quiz__back" style="margin-top:14px" data-restart>↻ Start again</button>' : `<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="btn btn--plasma" data-r-cta href="book-appointment.html">Book a consultation ${ICON.arrow}</a><button class="btn btn--ghost" data-restart>Start again</button></div>`}
               <p class="small" style="margin-top:16px">This is a guide, not a diagnosis. Suitability for treatment is only confirmed at a clinical consultation.</p>
             </div>
           </div>
@@ -789,7 +790,7 @@ window.mscNoCaptions = function (f) {
             <p class="small">A member of our team will call you to talk through your result and answer your questions.</p>
             <div class="field-row"><div class="field"><label for="cl-name">Full name</label><input id="cl-name" name="name" autocomplete="name" required><p class="field__err">Please enter your name.</p></div><div class="field"><label for="cl-phone">Phone number</label><input id="cl-phone" name="phone" type="tel" autocomplete="tel" required data-phone></div></div>
             <div class="field"><label for="cl-email">Email (optional)</label><input id="cl-email" name="email" type="email" autocomplete="email"><p class="field__err">Please enter a valid email address.</p></div>
-            <div class="cand-lead__act"><button class="btn btn--plasma" type="submit">Request a call back ${ICON.arrow}</button><a class="link" data-r-cta href="book.html">Or book online</a></div>
+            <div class="cand-lead__act"><button class="btn btn--plasma" type="submit">Request a call back ${ICON.arrow}</button><a class="link" data-r-cta href="book-appointment.html">Or book online</a></div>
             <p class="proto-note">Design prototype — this form is not yet connected, so nothing is sent.</p>
           </form>
           <div class="success cand-done" hidden>
@@ -820,7 +821,7 @@ window.mscNoCaptions = function (f) {
         $('[data-r-title]', root).textContent = copy[0];
         $('[data-r-text]', root).textContent = copy[1];
         $('[data-r-label]', root).textContent = copy[2];
-        $('[data-r-cta]', root).href = 'book.html?area=' + encodeURIComponent(area);
+        $('[data-r-cta]', root).href = 'book-appointment.html?area=' + encodeURIComponent(area);
         const bar = $('.ring .bar', root); bar.style.strokeDashoffset = 408;
         requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.strokeDashoffset = 408 - 408 * [.38, .68, .94][tier]; }));
       };
@@ -876,7 +877,7 @@ window.mscNoCaptions = function (f) {
       const params = new URLSearchParams(location.search);
       const state = { intent: 'Consultation', clinic: '', date: '', time: '', area: params.get('area') || '' };
       // data-booking="calendar" (homepage): one thing per step — a month calendar (picking a day moves on), then the time slots
-      // (picking one moves on), then the clinic, details and confirm; plain data-booking (book.html): clinic, then a 14-day strip + times
+      // (picking one moves on), then the clinic, details and confirm; plain data-booking (book-appointment.html): clinic, then a 14-day strip + times
       const cal = root.dataset.booking === 'calendar';
       const order = cal ? ['date', 'time', 'clinic', 'details', 'confirm'] : ['clinic', 'when', 'details', 'confirm'];
       const labels = cal ? ['Date', 'Time', 'Clinic', 'Your details', 'Confirm'] : ['Clinic', 'Date & time', 'Your details', 'Confirm'];

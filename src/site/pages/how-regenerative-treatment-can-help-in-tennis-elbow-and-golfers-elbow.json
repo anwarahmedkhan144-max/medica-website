@@ -1,0 +1,44 @@
+{
+  "title": "How Regenerative Treatment Can Help in Tennis Elbow and Golfer’s Elbow | Medica Stem Cells",
+  "description": "When the tendons damaged beyond the body’s ability to repair, Regenerative Treatment is an excellent treatment option for Tennis elbow or Golfer's Elbow at…",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "how-regenerative-treatment-can-help-in-tennis-elbow-and-golfers-elbow",
+  "bodyClass": "at-page",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/custom.css",
+    "assets/css/article-motion.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/article-motion.js",
+      "defer": true
+    }
+  ]
+}

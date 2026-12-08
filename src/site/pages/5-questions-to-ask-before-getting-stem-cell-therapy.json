@@ -1,0 +1,44 @@
+{
+  "title": "5 Questions to Ask Before Getting Stem Cell Therapy | Medica Stem Cells",
+  "description": "Planning stem cell therapy in Ireland? Ask these 5 crucial questions about treatment safety, clinic expertise, costs, and expected results before making a…",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "5-questions-to-ask-before-getting-stem-cell-therapy",
+  "bodyClass": "at-page",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/custom.css",
+    "assets/css/article-motion.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/article-motion.js",
+      "defer": true
+    }
+  ]
+}

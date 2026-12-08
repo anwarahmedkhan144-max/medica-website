@@ -1,0 +1,44 @@
+{
+  "title": "Do’s and Don’ts in the 48 Hours After Stem Cell Treatment | Medica Stem Cells",
+  "description": "Discover the essential do's and don'ts in the first 48 hours after stem cell treatment. Learn expert recovery tips for patients in Ireland and Belfast, UK.",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "dos-and-donts-48-hours-after-stem-cell-treatment",
+  "bodyClass": "at-page",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/custom.css",
+    "assets/css/article-motion.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/article-motion.js",
+      "defer": true
+    }
+  ]
+}

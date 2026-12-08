@@ -1,0 +1,44 @@
+{
+  "title": "Can Stem Cell Therapy Delay or Avoid Knee Replacement Surgery? | Medica Stem Cells",
+  "description": "Can stem cell therapy delay or avoid knee replacement? What the latest research says about this alternative to knee replacement. Ask about candidacy today.",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "stem-cell-therapy-knee-replacement-alternative",
+  "bodyClass": "at-page",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/custom.css",
+    "assets/css/article-motion.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/article-motion.js",
+      "defer": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "The Truth About Stem Cell Therapy Recovery Times | Medica Stem Cells",
+  "description": "Learn the truth about stem cell therapy recovery times. Discover what to expect after treatment and factors affecting healing in Dublin and Belfast.",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "the-truth-about-stem-cell-therapy-recovery-times",
+  "bodyClass": "at-page",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/custom.css",
+    "assets/css/article-motion.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/article-motion.js",
+      "defer": true
+    }
+  ]
+}

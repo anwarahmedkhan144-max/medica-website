@@ -1,0 +1,189 @@
+    <!-- HERO: copy + live availability on the left, the booking concierge card on the right -->
+    <section class="page-hero on-dark bk-hero">
+      <div class="bk-hero__fx" aria-hidden="true">
+        <canvas data-cells></canvas>
+        <span class="bk-aurora"><i></i><i></i><i></i></span>
+        <svg class="bk-dial" viewBox="0 0 600 600">
+          <defs><linearGradient id="bk-dial-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3f7"/><stop offset="1" stop-color="#008ecf" stop-opacity="0"/></linearGradient></defs>
+          <circle class="bk-dial__ring" cx="300" cy="300" r="290"/>
+          <circle class="bk-dial__ticks" cx="300" cy="300" r="262"/>
+          <circle class="bk-dial__ring bk-dial__ring--in" cx="300" cy="300" r="200"/>
+          <g class="bk-dial__hand"><path d="M300 300V60" stroke="url(#bk-dial-g)"/><circle cx="300" cy="60" r="6"/></g>
+          <g class="bk-dial__hand bk-dial__hand--slow"><path d="M300 300V130"/></g>
+          <circle class="bk-dial__hub" cx="300" cy="300" r="9"/>
+        </svg>
+      </div>
+      <div class="container bk-hero__grid">
+        <div class="bk-hero__copy">
+          <nav class="crumbs fade-in" style="--d:.1s" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Book an appointment</span></nav>
+          <span class="eyebrow fade-in" style="--d:.15s">Book your consultation</span>
+          <h1 class="h1 bk-title"><span class="line"><span style="--i:0">Let's find out</span></span><span class="line"><span style="--i:1"><em>if we can help.</em></span></span></h1>
+          <p class="lead fade-in" style="--d:.6s">Choose a clinic and a time that suits you. Our team will call to confirm your appointment — no GP referral needed.</p>
+          <p class="bk-next fade-in" style="--d:.75s"><i aria-hidden="true"></i><span>Next available day</span><b data-bk-first>—</b></p>
+          <ul class="bk-trust fade-in" style="--d:.9s">
+            <li><b data-count="13">13</b><span>clinics</span></li>
+            <li><b data-count="7">7</b><span>countries</span></li>
+            <li><b>Mon–Sat</b><span>appointments</span></li>
+          </ul>
+          <ul class="bk-badges fade-in" style="--d:1s">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>No GP referral needed</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Your details stay private</li>
+          </ul>
+        </div>
+
+        <!-- booking concierge -->
+        <div class="bk-card fade-in" style="--d:.35s" id="bk-form" data-bk>
+          <span class="bk-card__glow" aria-hidden="true"></span>
+          <div class="bk-card__head">
+            <ol class="bk-steps" aria-label="Booking progress">
+              <li class="is-on" data-bk-dot="0" aria-current="step"><i>1</i><span>Clinic</span></li>
+              <li data-bk-dot="1"><i>2</i><span>Date &amp; time</span></li>
+              <li data-bk-dot="2"><i>3</i><span>Details</span></li>
+              <li data-bk-dot="3"><i>4</i><span>Confirm</span></li>
+            </ol>
+            <span class="bk-progress" aria-hidden="true"><b data-bk-bar></b></span>
+          </div>
+
+          <!-- live summary that fills in as choices are made -->
+          <div class="bk-live" data-bk-live>
+            <span data-bk-live-k="clinic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><em>Clinic</em></span>
+            <span data-bk-live-k="date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><em>Day</em></span>
+            <span data-bk-live-k="time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><em>Time</em></span>
+          </div>
+
+          <form class="bk-form" novalidate data-bk-form>
+            <!-- 1: what + where -->
+            <fieldset class="bk-step is-on" data-bk-step="0">
+              <legend class="bk-step__q" tabindex="-1">How can we help?</legend>
+              <div class="bk-types" role="radiogroup" aria-label="Request type" data-bk-types>
+                <button type="button" role="radio" aria-checked="true" class="is-on" data-v="Consultation">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a4 4 0 008 0V3"/><path d="M10 13v2a5 5 0 0010 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+                  <b>Consultation</b><small>Meet a consultant</small></button>
+                <button type="button" role="radio" aria-checked="false" data-v="Call back">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+                  <b>Call back</b><small>We phone you</small></button>
+                <button type="button" role="radio" aria-checked="false" data-v="Brochure">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h9l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>
+                  <b>Brochure</b><small>Guide by email</small></button>
+              </div>
+              <div class="bk-label-row"><span class="bk-label" id="bk-clinic-l">Choose your clinic</span>
+                <div class="bk-tabs" role="tablist" aria-label="Region" data-bk-tabs></div></div>
+              <div class="bk-clinics" role="radiogroup" aria-labelledby="bk-clinic-l" data-bk-clinics></div>
+              <p class="bk-err" data-bk-err="0" role="alert"></p>
+            </fieldset>
+
+            <!-- 2: when -->
+            <fieldset class="bk-step" data-bk-step="1">
+              <legend class="bk-step__q" tabindex="-1">When suits you?</legend>
+              <p class="bk-hint" data-bk-when-hint>Pick a preferred day and time. Our team will call to confirm the exact appointment.</p>
+              <div class="bk-month"><b data-bk-month></b><div class="bk-arrows"><button type="button" data-bk-scroll="-1" aria-label="Earlier days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-bk-scroll="1" aria-label="Later days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+              <div class="bk-days" role="radiogroup" aria-label="Day" data-bk-days></div>
+              <span class="bk-label">Time window</span>
+              <div class="bk-slots" role="radiogroup" aria-label="Time window" data-bk-slots></div>
+              <p class="bk-err" data-bk-err="1" role="alert"></p>
+            </fieldset>
+
+            <!-- 3: details -->
+            <fieldset class="bk-step" data-bk-step="2">
+              <legend class="bk-step__q" tabindex="-1">Your details</legend>
+              <p class="bk-hint">We only use these to arrange your appointment.</p>
+              <div class="bk-row">
+                <div class="field bk-field"><label for="bk-name">Full name</label><input id="bk-name" name="name" autocomplete="name" required><p class="field__err">Please enter your name.</p></div>
+                <div class="field bk-field"><label for="bk-phone">Phone number</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" required data-phone></div>
+              </div>
+              <div class="field bk-field"><label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" required><p class="field__err">Please enter a valid email address.</p></div>
+              <span class="bk-label">Where is the pain? <em>(optional)</em></span>
+              <div class="bk-areas" role="group" aria-label="Area of concern" data-bk-areas></div>
+              <div class="field bk-field"><label for="bk-msg">Anything we should know? <em>(optional)</em></label><textarea id="bk-msg" name="message" rows="3" maxlength="800" placeholder="How long have you had it, and what have you tried so far?"></textarea></div>
+            </fieldset>
+
+            <!-- 4: confirm -->
+            <fieldset class="bk-step" data-bk-step="3">
+              <legend class="bk-step__q" tabindex="-1">Check and confirm</legend>
+              <p class="bk-hint">Please give at least 48 hours' notice if you need to cancel.</p>
+              <div class="bk-ticket"><dl data-bk-sum></dl></div>
+              <p class="proto-note">Design prototype — this form is not yet connected, so nothing is sent when you confirm.</p>
+            </fieldset>
+
+            <div class="bk-nav">
+              <button type="button" class="bk-back" data-bk-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+              <button type="button" class="bk-btn" data-bk-next><span data-bk-next-t>Continue</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </form>
+
+          <!-- done -->
+          <div class="bk-done" hidden data-bk-done>
+            <div class="bk-done__tick" aria-hidden="true"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="41"/><path d="M29 47l12 12 23-25"/></svg><span class="bk-burst"></span></div>
+            <h2 class="bk-done__h" tabindex="-1">Thank you, <span data-bk-first-name></span>.</h2>
+            <p class="bk-hint">Your request is with our team. We will call you in your chosen time window to confirm everything.</p>
+            <div class="bk-ticket"><dl data-bk-sum2></dl></div>
+            <div class="bk-done__acts">
+              <button type="button" class="bk-btn" data-bk-ics><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18M12 14v4M10 16h4"/></svg><span>Add to calendar</span></button>
+              <a class="bk-back" href="index.html">Back to home</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YOUR VISIT: four stages, a line that draws as you scroll -->
+    <section class="section bk-journey-sec">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">What happens next</span><h2 class="h2">From booking to <em>your own plan.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">No pressure and no obligation at any point. You will always know what comes next.</p>
+        </div>
+        <ol class="bk-journey" data-bk-journey>
+          <li style="--k:0"><span class="bk-journey__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18M9 16l2 2 4-4"/></svg></span><small>Step 01</small><h3>You book</h3><p>Choose a clinic, a day and a time window. It takes about two minutes.</p></li>
+          <li style="--k:1"><span class="bk-journey__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><small>Step 02</small><h3>We call to confirm</h3><p>A member of our team phones you to confirm your appointment.</p></li>
+          <li style="--k:2"><span class="bk-journey__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span><small>Step 03</small><h3>Meet your consultant</h3><p>An orthopaedic consultant examines the joint. Imaging is arranged if clinically needed.</p></li>
+          <li style="--k:3"><span class="bk-journey__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><small>Step 04</small><h3>Your personal plan</h3><p>You receive honest, personalised advice — including whether treatment is right for you.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PREFER TO TALK: contact tiles + open-now status -->
+    <section class="section bk-talk-sec">
+      <div class="container">
+        <div class="bk-talk reveal">
+          <div class="bk-talk__copy">
+            <span class="eyebrow">Prefer to talk?</span>
+            <h2 class="h2">Speak to a <em>real person.</em></h2>
+            <p class="bk-open" data-bk-open><i aria-hidden="true"></i><span>Monday to Saturday, 9am – 6pm</span></p>
+          </div>
+          <div class="bk-talk__tiles">
+            <a class="bk-tile" href="tel:+35312988000"><span class="bk-tile__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><small>Ireland</small><b>+353 (0) 1 298 8000</b><svg class="bk-tile__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a class="bk-tile" href="tel:+442081682000"><span class="bk-tile__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><small>United Kingdom</small><b>+44 (0) 20 8168 2000</b><svg class="bk-tile__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a class="bk-tile" href="mailto:info@medicastemcells.com"><span class="bk-tile__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span><small>Email</small><b>info@medicastemcells.com</b><svg class="bk-tile__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="bk-ribbon" aria-hidden="true"><div class="bk-ribbon__track" data-bk-ribbon></div></div>
+    </section>
+
+    <!-- NOT READY: the one-minute check -->
+    <section class="section bk-check-sec" id="assessment">
+      <div class="container">
+        <div class="bk-check">
+          <div class="reveal bk-check__copy">
+            <span class="eyebrow">Not ready to book?</span>
+            <h2 class="h2">Start with a <em>one-minute check.</em></h2>
+            <p class="lead">Four quick questions about your joint health, and an instant steer on whether a consultation makes sense.</p>
+            <a class="bk-link" href="am-i-candidate.html">Or tell us about your joint in detail<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="reveal bk-check__quiz" style="--d:.15s"><div data-quiz></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE YOU BOOK: questions -->
+    <section class="section bk-faq-sec">
+      <div class="container bk-faq-wrap">
+        <div class="reveal bk-faq-head">
+          <span class="eyebrow">Before you book</span>
+          <h2 class="h2">Common <em>questions.</em></h2>
+          <a class="bk-link" href="faq.html">See all questions<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="bk-faq reveal" style="--d:.1s" data-bk-faq></div>
+      </div>
+    </section>

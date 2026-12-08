@@ -1,0 +1,44 @@
+{
+  "title": "Managing Meniscus Tears: Why Stem Cells Are Changing the Game | Medica Stem Cells",
+  "description": "Explore meniscus tear treatment in Dublin and Belfast. Learn how stem cell therapy may support non-surgical recovery and who may be a candidate.",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "meniscus-tear-treatment-stem-cell-therapy",
+  "bodyClass": "at-page",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/custom.css",
+    "assets/css/article-motion.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/article-motion.js",
+      "defer": true
+    }
+  ]
+}

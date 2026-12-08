@@ -1,17 +1,18 @@
 {
-  "title": "Book a consultation — Medica Stem Cells",
-  "description": "Book a consultation, request a call back or ask for our brochure. No GP referral needed.",
+  "title": "Treat Thumb Osteoarthritis with PRP Treatment | Medica Stem Cells",
+  "description": "Regenerative treatment including cell therapy & PRP therapy, can help to reduce your pain levels and offer faster recovery in a shorter time suffering from…",
   "canonical": "",
   "themeColor": "#0b2a45",
-  "page": "book",
-  "bodyClass": "",
+  "page": "treat-thumb-osteoarthritis-with-prp-treatment",
+  "bodyClass": "at-page",
   "css": [
     "assets/css/site.css",
     "assets/css/menu.css",
     "assets/css/clinics.css",
     "assets/css/bodymap.css",
     "assets/css/chat.css",
-    "assets/css/custom.css"
+    "assets/css/custom.css",
+    "assets/css/article-motion.css"
   ],
   "preload": [],
   "scripts": [
@@ -34,6 +35,10 @@
     {
       "src": "assets/js/chat.js",
       "defer": false
+    },
+    {
+      "src": "assets/js/article-motion.js",
+      "defer": true
     }
   ]
 }

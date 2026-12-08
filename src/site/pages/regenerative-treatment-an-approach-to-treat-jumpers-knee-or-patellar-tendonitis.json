@@ -1,0 +1,44 @@
+{
+  "title": "Regenerative Treatment: An Approach to Treat Jumper’s Knee or Patellar Tendonitis | Medica Stem Cells",
+  "description": "Jumper’s knee or patellar tendonitis is very common in runners. Start treatment for jumper’s knee as soon as possible after the injury is sustained at…",
+  "canonical": "",
+  "themeColor": "#0b2a45",
+  "page": "regenerative-treatment-an-approach-to-treat-jumpers-knee-or-patellar-tendonitis",
+  "bodyClass": "at-page",
+  "css": [
+    "assets/css/site.css",
+    "assets/css/menu.css",
+    "assets/css/clinics.css",
+    "assets/css/bodymap.css",
+    "assets/css/chat.css",
+    "assets/css/custom.css",
+    "assets/css/article-motion.css"
+  ],
+  "preload": [],
+  "scripts": [
+    {
+      "src": "assets/js/data.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/site.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/menu.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/clinics.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/chat.js",
+      "defer": false
+    },
+    {
+      "src": "assets/js/article-motion.js",
+      "defer": true
+    }
+  ]
+}
