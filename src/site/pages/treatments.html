@@ -1,4 +1,4 @@
-    <!-- HERO: copy on the left; a living cell under a glass lens on the right; a ticker of every condition along the bottom -->
+    <!-- HERO: copy on the left; an orbit of the seven areas we treat around a living cell, with a same-day timeline card; a ticker of every condition along the bottom -->
     <section class="page-hero on-dark tr-hero">
       <div class="tr-hero__fx" aria-hidden="true"><canvas data-cells></canvas><div class="tr-aurora"><i></i><i></i><i></i></div><div class="tr-hero__grid-lines"></div></div>
       <div class="container tr-hero__grid">
@@ -18,44 +18,56 @@
           </ul>
         </div>
 
-        <div class="tr-lens fade-in" style="--d:.35s" data-tr-lens aria-hidden="true">
-          <span class="tr-lens__ring tr-lens__ring--a"></span>
-          <span class="tr-lens__ring tr-lens__ring--b"></span>
-          <span class="tr-lens__sweep"></span>
-          <div class="tr-lens__glass">
-            <svg class="tr-cell" viewBox="0 0 400 400">
-              <defs>
-                <radialGradient id="tr-cell-body" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#bfe8fb" stop-opacity=".7"/><stop offset=".55" stop-color="#4cc0f2" stop-opacity=".34"/><stop offset="1" stop-color="#008ecf" stop-opacity=".06"/></radialGradient>
-                <radialGradient id="tr-cell-nuc" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#7fd3f7"/><stop offset="1" stop-color="#008ecf"/></radialGradient>
-                <filter id="tr-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-              </defs>
-              <path class="tr-cell__body" fill="url(#tr-cell-body)" stroke="#7fd3f7" stroke-width="2.5" stroke-opacity=".9"
-                d="M200 62c62 0 132 38 136 116 4 74-52 156-130 158-80 2-142-60-142-132 0-80 66-142 136-142z">
-                <animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
-                  values="M200 62c62 0 132 38 136 116 4 74-52 156-130 158-80 2-142-60-142-132 0-80 66-142 136-142z;
-                          M206 70c70 4 126 52 124 120-2 76-62 144-134 140-76-4-136-66-130-138 6-74 70-126 140-122z;
-                          M194 58c66-4 140 46 138 122-2 70-58 152-136 150-76-2-136-68-134-140 2-78 64-128 132-132z;
-                          M200 62c62 0 132 38 136 116 4 74-52 156-130 158-80 2-142-60-142-132 0-80 66-142 136-142z"/>
-              </path>
-              <g class="tr-cell__orgs" fill="#7fd3f7">
-                <circle cx="130" cy="150" r="7" opacity=".7"/><circle cx="270" cy="250" r="9" opacity=".6"/><circle cx="150" cy="270" r="5" opacity=".8"/>
-                <circle cx="280" cy="140" r="6" opacity=".7"/><circle cx="215" cy="300" r="4" opacity=".9"/><circle cx="110" cy="215" r="4" opacity=".8"/>
-                <ellipse cx="255" cy="195" rx="16" ry="7" opacity=".35" transform="rotate(-30 255 195)"/><ellipse cx="160" cy="205" rx="14" ry="6" opacity=".35" transform="rotate(40 160 205)"/>
-              </g>
-              <circle class="tr-cell__nuc" cx="205" cy="198" r="46" fill="url(#tr-cell-nuc)" filter="url(#tr-glow)"/>
-              <circle cx="190" cy="186" r="9" fill="#fff" opacity=".7"/>
-            </svg>
-            <span class="tr-lens__scan"></span>
+        <div class="tr-orbit fade-in" style="--d:.35s" data-tr-orbit>
+          <div class="tr-orbit__map">
+            <span class="tr-orbit__ring tr-orbit__ring--a" aria-hidden="true"></span>
+            <span class="tr-orbit__ring tr-orbit__ring--b" aria-hidden="true"></span>
+            <span class="tr-orbit__ring tr-orbit__ring--c" aria-hidden="true"></span>
+            <span class="tr-orbit__sweep" aria-hidden="true"></span>
+            <svg class="tr-orbit__beam" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tr-beam-g" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="50" y2="4" data-tr-beam-g><stop offset="0" stop-color="#7fd3f7" stop-opacity="0"/><stop offset="1" stop-color="#7fd3f7"/></linearGradient></defs><line x1="50" y1="50" x2="50" y2="4" stroke="url(#tr-beam-g)" stroke-width=".5" data-tr-beam/></svg>
+            <div class="tr-orbit__core" aria-hidden="true">
+              <svg class="tr-cell" viewBox="0 0 400 400">
+                <defs>
+                  <radialGradient id="tr-cell-body" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#bfe8fb" stop-opacity=".7"/><stop offset=".55" stop-color="#4cc0f2" stop-opacity=".34"/><stop offset="1" stop-color="#008ecf" stop-opacity=".06"/></radialGradient>
+                  <radialGradient id="tr-cell-nuc" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#7fd3f7"/><stop offset="1" stop-color="#008ecf"/></radialGradient>
+                  <filter id="tr-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <path class="tr-cell__body" fill="url(#tr-cell-body)" stroke="#7fd3f7" stroke-width="2.5" stroke-opacity=".9"
+                  d="M200 62c62 0 132 38 136 116 4 74-52 156-130 158-80 2-142-60-142-132 0-80 66-142 136-142z">
+                  <animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+                    values="M200 62c62 0 132 38 136 116 4 74-52 156-130 158-80 2-142-60-142-132 0-80 66-142 136-142z;
+                            M206 70c70 4 126 52 124 120-2 76-62 144-134 140-76-4-136-66-130-138 6-74 70-126 140-122z;
+                            M194 58c66-4 140 46 138 122-2 70-58 152-136 150-76-2-136-68-134-140 2-78 64-128 132-132z;
+                            M200 62c62 0 132 38 136 116 4 74-52 156-130 158-80 2-142-60-142-132 0-80 66-142 136-142z"/>
+                </path>
+                <g class="tr-cell__orgs" fill="#7fd3f7">
+                  <circle cx="130" cy="150" r="7" opacity=".7"/><circle cx="270" cy="250" r="9" opacity=".6"/><circle cx="150" cy="270" r="5" opacity=".8"/>
+                  <circle cx="280" cy="140" r="6" opacity=".7"/><circle cx="215" cy="300" r="4" opacity=".9"/><circle cx="110" cy="215" r="4" opacity=".8"/>
+                </g>
+                <circle class="tr-cell__nuc" cx="205" cy="198" r="46" fill="url(#tr-cell-nuc)" filter="url(#tr-glow)"/>
+                <circle cx="190" cy="186" r="9" fill="#fff" opacity=".7"/>
+              </svg>
+              <span class="tr-orbit__scan"></span>
+            </div>
+            <div class="tr-orbit__read" aria-live="polite"><small>Now viewing</small><b data-tr-oname>Knee</b><span data-tr-ocount>conditions</span></div>
+            <nav class="tr-orbit__nodes" data-tr-nodes aria-label="Areas we treat"></nav>
           </div>
-          <span class="tr-chip tr-chip--1"><i></i>Local anaesthetic</span>
-          <span class="tr-chip tr-chip--2"><i></i>Walk in, walk out</span>
-          <span class="tr-chip tr-chip--3"><i></i>Your own cells</span>
+          <div class="tr-day" data-tr-day>
+            <div class="tr-day__top"><span>Your treatment day</span><b>Same day</b></div>
+            <ol>
+              <li><i></i>Arrive at the clinic</li>
+              <li><i></i>Local anaesthetic</li>
+              <li><i></i>Treatment with your own cells</li>
+              <li><i></i>Walk out and go home</li>
+            </ol>
+            <div class="tr-day__bar"><i data-tr-daybar></i></div>
+          </div>
         </div>
       </div>
       <div class="tr-ticker" data-tr-ticker aria-label="Conditions we treat"></div>
     </section>
 
-    <section class="section section--ink on-dark" style="padding-top:20px">
+    <section class="section section--ink on-dark" style="padding-top:clamp(64px, 7vw, 100px)">
       <div class="container"><div data-bodymap></div></div>
     </section>
 

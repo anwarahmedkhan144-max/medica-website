@@ -12,7 +12,7 @@
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
-  /* ---------- hero: counters, lens tilt, conditions ticker ---------- */
+  /* ---------- hero: counters, area orbit, same-day card, conditions ticker ---------- */
   var total = areas.reduce(function (s, a) { return s + a.conditions.length; }, 0);
   $$('[data-tr-count]').forEach(function (el) {
     var to = el.dataset.trCount === '30' && total ? total : +el.dataset.trCount;
@@ -29,16 +29,67 @@
     }, 900);
   });
 
-  var lens = $('[data-tr-lens]');
-  if (lens && fine && !reduce) {
-    var glass = $('.tr-lens__glass', lens);
-    lens.parentNode.addEventListener('pointermove', function (e) {
-      var r = lens.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      glass.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
-      glass.style.setProperty('--rx', (-y * 14).toFixed(2) + 'deg');
+  /* hero orbit: the seven areas sit round a living cell; a beam picks one at a time, hover or focus takes over */
+  var orbit = $('[data-tr-orbit]');
+  if (orbit && areas.length) {
+    var nodesEl = $('[data-tr-nodes]', orbit), beam = $('[data-tr-beam]', orbit), beamG = $('[data-tr-beam-g]', orbit);
+    var oname = $('[data-tr-oname]', orbit), ocount = $('[data-tr-ocount]', orbit), core = $('.tr-orbit__core', orbit);
+    var R = 44, pts = [];
+    nodesEl.innerHTML = areas.map(function (a, i) {
+      var ang = -Math.PI / 2 + i / areas.length * Math.PI * 2, x = 50 + Math.cos(ang) * R, y = 50 + Math.sin(ang) * R;
+      pts.push([x, y]);
+      return '<a class="tr-node" href="#' + esc(a.key) + '" style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;--k:' + i + '"><i></i><span>' + esc(a.name) + '</span></a>';
+    }).join('');
+    var nodes = $$('.tr-node', nodesEl), on = -1, hold = false, timer = null;
+    var pick = function (i) {
+      if (i === on) return;
+      on = i;
+      nodes.forEach(function (n, k) { n.classList.toggle('is-on', k === i); });
+      var p = pts[i];
+      beam.setAttribute('x2', p[0]); beam.setAttribute('y2', p[1]); beamG.setAttribute('x2', p[0]); beamG.setAttribute('y2', p[1]);
+      var svg = beam.ownerSVGElement;
+      svg.classList.remove('is-fire'); void svg.getBoundingClientRect(); svg.classList.add('is-fire');
+      var a = areas[i], n = a.conditions.length, read = oname.parentNode;
+      read.classList.remove('is-swap'); void read.offsetWidth; read.classList.add('is-swap');
+      oname.textContent = a.name; ocount.textContent = n + (n === 1 ? ' condition we treat' : ' conditions we treat');
+    };
+    pick(0);
+    var tick = function () { if (!hold) pick((on + 1) % nodes.length); };
+    if (!reduce) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { clearInterval(timer); if (e.isIntersecting) timer = setInterval(tick, 2400); });
+      }).observe(orbit);
+    }
+    nodes.forEach(function (n, k) {
+      var go = function () { hold = true; pick(k); };
+      n.addEventListener('pointerenter', go); n.addEventListener('focus', go);
+      n.addEventListener('pointerleave', function () { hold = false; }); n.addEventListener('blur', function () { hold = false; });
     });
-    lens.parentNode.addEventListener('pointerleave', function () { glass.style.setProperty('--ry', '0deg'); glass.style.setProperty('--rx', '0deg'); });
+    if (fine && !reduce) {
+      orbit.parentNode.addEventListener('pointermove', function (e) {
+        var r = orbit.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        core.style.setProperty('--ry', (x * 16).toFixed(2) + 'deg'); core.style.setProperty('--rx', (-y * 16).toFixed(2) + 'deg');
+      });
+      orbit.parentNode.addEventListener('pointerleave', function () { core.style.setProperty('--ry', '0deg'); core.style.setProperty('--rx', '0deg'); });
+    }
+  }
+
+  /* same-day card: steps light up in turn along a progress bar, then it starts again */
+  var day = $('[data-tr-day]');
+  if (day) {
+    var steps = $$('li', day), dbar = $('[data-tr-daybar]', day), ds = -1, dtimer = null;
+    var stepTo = function (i) {
+      ds = i;
+      steps.forEach(function (s, k) { s.classList.toggle('is-done', k < i); s.classList.toggle('is-on', k === i); });
+      dbar.style.width = ((i + 1) / steps.length * 100) + '%';
+    };
+    if (reduce) stepTo(steps.length - 1);
+    else {
+      stepTo(0);
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { clearInterval(dtimer); if (e.isIntersecting) dtimer = setInterval(function () { stepTo(ds >= steps.length - 1 ? 0 : ds + 1); }, 1800); });
+      }).observe(day);
+    }
   }
 
   var ticker = $('[data-tr-ticker]');
