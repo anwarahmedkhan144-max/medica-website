@@ -27,6 +27,8 @@ const { meta } = Astro.props as { meta: PageMeta };
   <title>{meta.title}</title>
   <meta name="description" content={meta.description}>
   {meta.canonical && <link rel="canonical" href={meta.canonical}>}
+  {/* the GitHub Pages preview build (NOINDEX=1) stays out of search results, so it never competes with medicastemcells.com */}
+  {process.env.NOINDEX === '1' && <meta name="robots" content="noindex, nofollow">}
   <meta name="theme-color" content={meta.themeColor || '#0b2a45'}>
   <Fragment set:html={shell.icons} />
   {(meta.preload || []).map((href) => <link rel="preload" as="image" href={href}>)}
