@@ -105,35 +105,36 @@
       <div class="container"><div data-prp></div></div>
     </section>
 
-    <!-- REGENERATIVE vs SURGERY: animated downtime bars, then a comparison board -->
+    <!-- REGENERATIVE TREATMENT AT A GLANCE: a recovery timeline that fills in, then six feature cards -->
     <section class="section section--ink on-dark ap-vs-sec">
       <div class="ap-vs-sec__fx" aria-hidden="true"><i></i><i></i></div>
       <div class="container">
         <div class="section-head">
-          <div class="reveal"><span class="eyebrow">Regenerative treatment vs. surgery</span><h2 class="h2">A gentler route, <em>worth exploring first.</em></h2></div>
-          <p class="lead reveal" style="--d:.1s">Surgery has its place. But for many patients there is a less invasive option to consider before it.</p>
+          <div class="reveal"><span class="eyebrow">Regenerative treatment at a glance</span><h2 class="h2">A gentler route, <em>back to everyday life.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">Treatment with your own cells, carried out as a day procedure under local anaesthetic, with a short recovery.</p>
         </div>
 
         <div class="ap-bars reveal" data-ap-bars>
-          <p class="ap-bars__title">Typical time away from normal life</p>
-          <div class="ap-bar ap-bar--ours"><span>Regenerative treatment</span><div class="ap-bar__track"><i style="--w:14%"></i></div><b>About two weeks</b></div>
-          <div class="ap-bar"><span>Conventional surgery</span><div class="ap-bar__track"><i style="--w:100%"></i></div><b>Often months</b></div>
+          <p class="ap-bars__title">Your recovery timeline</p>
+          <div class="ap-time">
+            <div class="ap-time__track" aria-hidden="true"><i></i></div>
+            <ol>
+              <li style="--k:0"><span class="ap-time__dot"></span><small>Treatment day</small><b>Home the same day</b><p>A day procedure of up to two hours, and you are awake throughout.</p></li>
+              <li style="--k:1"><span class="ap-time__dot"></span><small>The next two weeks</small><b>Take it easy</b><p>Gentle activity while your body responds to the treatment.</p></li>
+              <li style="--k:2"><span class="ap-time__dot"></span><small>After about two weeks</small><b>Back to normal life</b><p>Most people return to their usual routine, guided by your consultant.</p></li>
+            </ol>
+          </div>
         </div>
 
-        <div class="ap-vs reveal" role="table" aria-label="Regenerative treatment compared with conventional surgery">
-          <div class="ap-vs__head" role="row">
-            <span role="columnheader"><span class="sr-only">Topic</span></span>
-            <span role="columnheader" class="ap-vs__ours"><i aria-hidden="true"></i>Regenerative treatment<small>Explore first</small></span>
-            <span role="columnheader" class="ap-vs__them">Conventional surgery</span>
-          </div>
-          <div class="ap-vs__row" role="row"><span role="rowheader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg>Anaesthetic</span><span role="cell" class="ap-vs__ours">Local only — you are awake throughout</span><span role="cell" class="ap-vs__them">Usually general anaesthetic</span></div>
-          <div class="ap-vs__row" role="row"><span role="rowheader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg>Setting</span><span role="cell" class="ap-vs__ours">Day procedure, up to two hours</span><span role="cell" class="ap-vs__them">Hospital admission</span></div>
-          <div class="ap-vs__row" role="row"><span role="rowheader"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Downtime</span><span role="cell" class="ap-vs__ours">Take it easy for about two weeks</span><span role="cell" class="ap-vs__them">Often months of recovery</span></div>
-          <div class="ap-vs__row" role="row"><span role="rowheader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12c0 5-8 9-8 9s-8-4-8-9a5 5 0 0 1 8-4 5 5 0 0 1 8 4z"/></svg>Wounds</span><span role="cell" class="ap-vs__ours">Injection-based — no wounds or scars</span><span role="cell" class="ap-vs__them">Surgical incisions</span></div>
-          <div class="ap-vs__row" role="row"><span role="rowheader"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Material</span><span role="cell" class="ap-vs__ours">Your own cells — no risk of rejection</span><span role="cell" class="ap-vs__them">May involve implants</span></div>
-          <div class="ap-vs__row" role="row"><span role="rowheader"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Repeatable</span><span role="cell" class="ap-vs__ours">Can be repeated if necessary</span><span role="cell" class="ap-vs__them">Revision surgery is complex</span></div>
-        </div>
-        <p class="small reveal" style="margin-top:20px">General comparison for information only. Outcomes vary between patients and cannot be guaranteed; your consultant will discuss the benefits and risks of every option.</p>
+        <ul class="ap-feats">
+          <li class="ap-feat reveal"><span class="ap-feat__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></span><small>Anaesthetic</small><b>Local only — you are awake throughout</b></li>
+          <li class="ap-feat reveal" style="--d:.06s"><span class="ap-feat__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg></span><small>Setting</small><b>Day procedure, up to two hours</b></li>
+          <li class="ap-feat reveal" style="--d:.12s"><span class="ap-feat__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><small>Downtime</small><b>Take it easy for about two weeks</b></li>
+          <li class="ap-feat reveal" style="--d:.18s"><span class="ap-feat__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12c0 5-8 9-8 9s-8-4-8-9a5 5 0 0 1 8-4 5 5 0 0 1 8 4z"/></svg></span><small>Wounds</small><b>Injection-based — no wounds or scars</b></li>
+          <li class="ap-feat reveal" style="--d:.24s"><span class="ap-feat__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><small>Material</small><b>Your own cells — no risk of rejection</b></li>
+          <li class="ap-feat reveal" style="--d:.3s"><span class="ap-feat__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span><small>Repeatable</small><b>Can be repeated if necessary</b></li>
+        </ul>
+        <p class="small reveal" style="margin-top:20px">General information only. Outcomes vary between patients and cannot be guaranteed; your consultant will discuss the benefits and risks with you.</p>
       </div>
     </section>
 
