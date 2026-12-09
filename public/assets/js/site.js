@@ -120,7 +120,7 @@ window.mscNoCaptions = function (f) {
           <div class="footer-bottom">
             <p>Treatment availability depends on location and clinical suitability. Individual results vary and cannot be guaranteed. The information on this site does not replace a medical consultation.</p>
             <div class="footer-bottom__end">
-              <p>© ${new Date().getFullYear()} Medica Stem Cells · <a href="https://medicastemcells.com/legal-statement/">Legal</a> · <a href="https://medicastemcells.com/booking-cancellation-refund-policy/">Cancellation policy</a></p>
+              <p>© ${new Date().getFullYear()} Medica Stem Cells · <a href="https://medicastemcells.com/legal-statement/">Legal</a> · <a href="privacy-policy.html">Privacy</a> · <a href="booking-cancellation-refund-policy.html">Cancellation policy</a></p>
               <a class="to-top" href="#top" data-to-top>Back to top <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></a>
             </div>
           </div>

@@ -64,5 +64,5 @@ window.MEDICA_FAQS = [
   { t: "visit", q: "Do I need a GP referral or a GP referral letter?", a: [
     "No, you do not need a GP referral or a GP referral letter. We have a team of orthopaedic consultants and surgeons, pain management experts, general practitioners (GP’s), chartered physiotherapists. All our doctors are trained and registered with IMC in Ireland and GMC registered in the UK. You can [call the nearest clinic](clinics.html) to book an appointment or [submit a callback request](book-appointment.html) through our website."] },
   { t: "visit", q: "Cancellation Policy", a: [
-    "If you are unable to keep your appointment for any reason, please notify us at least 48 hours in advance to avoid any cancellation charges. [Read more](https://medicastemcells.com/booking-cancellation-refund-policy/)"] }
+    "If you are unable to keep your appointment for any reason, please notify us at least 48 hours in advance to avoid any cancellation charges. [Read more](booking-cancellation-refund-policy.html)"] }
 ];
