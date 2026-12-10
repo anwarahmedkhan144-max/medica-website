@@ -90,13 +90,13 @@ window.MEDICA = {
   ],
 
   therapies: [
-    { name: 'Non-surgical regenerative therapy', tag: 'Core treatment', href: 'https://medicastemcells.com/regenerative-therapy-non-surgical/', text: 'Biologic material harvested from your own body — from fat tissue or bone marrow — is concentrated and injected into the painful area to support the body\'s natural healing process.' },
-    { name: 'Platelet-rich plasma (PRP)', tag: 'Core treatment', href: 'https://medicastemcells.com/platelet-rich-plasma-prp-therapy/', text: 'A portion of your own blood with a platelet concentration five to ten times above baseline, used to promote healing of injured tendons, ligaments, muscles and joints.' },
+    { name: 'Non-surgical regenerative therapy', tag: 'Core treatment', href: 'regenerative-therapy-non-surgical.html', text: 'Biologic material harvested from your own body — from fat tissue or bone marrow — is concentrated and injected into the painful area to support the body\'s natural healing process.' },
+    { name: 'Platelet-rich plasma (PRP)', tag: 'Core treatment', href: 'platelet-rich-plasma-prp-therapy.html', text: 'A portion of your own blood with a platelet concentration five to ten times above baseline, used to promote healing of injured tendons, ligaments, muscles and joints.' },
     { name: 'Back pain treatment', tag: 'Pain management', text: 'Advanced, non-surgical treatment from consultants in pain management and anaesthesia to relieve back pain and restore mobility.' },
     { name: 'Sports injury treatment', tag: 'Sports medicine', text: 'For athletes and active people who want to return to sport without the downtime of surgery.' },
     { name: 'Joint preservation', tag: 'Prevention', text: 'Early, proactive care for joints that are starting to wear — before pain decides what you can and cannot do.' },
-    { name: 'Physiotherapy', tag: 'Rehabilitation', href: 'https://medicastemcells.com/physiotherapy/', text: 'Chartered physiotherapists guide your recovery with structured rehabilitation, included in the full treatment package at Irish clinics.' },
-    { name: 'Aesthetics', tag: 'Regenerative aesthetics', href: 'https://medicastemcells.com/aesthetics/', text: 'Microneedling, facial rejuvenation, wrinkle and hair-loss treatments built on the same regenerative science.' }
+    { name: 'Physiotherapy', tag: 'Rehabilitation', href: 'physiotherapy.html', text: 'Chartered physiotherapists guide your recovery with structured rehabilitation, included in the full treatment package at Irish clinics.' },
+    { name: 'Aesthetics', tag: 'Regenerative aesthetics', href: 'aesthetics.html', text: 'Microneedling, facial rejuvenation, wrinkle and hair-loss treatments built on the same regenerative science.' }
   ],
 
   doctors: [

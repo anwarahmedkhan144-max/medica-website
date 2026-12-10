@@ -11,7 +11,7 @@
   const WP = (window.MEDICA_WP && window.MEDICA_WP.pages) || {};
   const STATIC = !!(window.MEDICA_WP && window.MEDICA_WP.static);
   const SITE = "https://medicastemcells.com";
-  const FALLBACK = { "index.html": "/", "book-appointment.html": "/book-appointment/", "approach.html": "/our-approach/", "doctors.html": "/doctors/", "results.html": "/testimonials/", "clinics.html": "/contact-us/", "faq.html": "/faq/", "publications.html": "/publications/", "articles.html": "/articles/", "am-i-candidate.html": "/candidate-form/", "treatments.html": "/regenerative-therapy-non-surgical/", "knee-surgery-alternative.html": "/knee-surgery-alternative/" };
+  const FALLBACK = { "index.html": "/", "book-appointment.html": "/book-appointment/", "approach.html": "/our-approach/", "doctors.html": "/doctors/", "results.html": "/testimonials/", "clinics.html": "/contact-us/", "faq.html": "/faq/", "publications.html": "/publications/", "articles.html": "/articles/", "am-i-candidate.html": "/candidate-form/", "treatments.html": "/regenerative-therapy-non-surgical/", "knee-surgery-alternative.html": "/knee-surgery-alternative/", "aesthetics.html": "/aesthetics/", "physiotherapy.html": "/physiotherapy/" };
   // condition pages built by .claude/build-conditions.ps1 (same names as the live pages on medicastemcells.com)
   const CONDITION_PAGES = ["knee-arthritis-osteoarthritis", "knee-meniscus-treatment", "acl-injury-treatment-without-surgery", "hip-surgery-alternative",
     "osteoarthritis-treatment", "hip-bursitis-treatment", "shoulder-surgery-alternative", "rotator-cuff-tear", "shoulder-labrum-slap-tear", "shoulder-impingement",
@@ -88,10 +88,10 @@
   const MENU = [
     { label: "Conditions Treated", mega: true },
     { label: "Procedures", href: "treatments.html#therapies", children: [
-      ["Non-surgical Regenerative Therapy", "https://medicastemcells.com/regenerative-therapy-non-surgical/", "Your own cells to support natural healing", "drop"],
-      ["Platelet Rich Plasma Therapy", "https://medicastemcells.com/platelet-rich-plasma-prp-therapy/", "Concentrated platelets from your own blood", "vial"],
-      ["Aesthetics", "https://medicastemcells.com/aesthetics/", "Regenerative skin and hair treatments", "spark"],
-      ["Physiotherapy", "https://medicastemcells.com/physiotherapy/", "Guided rehabilitation and recovery", "move"]] },
+      ["Non-surgical Regenerative Therapy", "regenerative-therapy-non-surgical.html", "Your own cells to support natural healing", "drop"],
+      ["Platelet Rich Plasma Therapy", "platelet-rich-plasma-prp-therapy.html", "Concentrated platelets from your own blood", "vial"],
+      ["Aesthetics", "aesthetics.html", "Regenerative skin and hair treatments", "spark"],
+      ["Physiotherapy", "physiotherapy.html", "Guided rehabilitation and recovery", "move"]] },
     { label: "Treatments", href: "treatments.html", children: [
       ["All treatments", "treatments.html", "Every condition we treat, by body area", "grid"],
       ["Therapies we offer", "treatments.html#therapies", "PRP, regenerative therapy, physio and more", "drop"],
