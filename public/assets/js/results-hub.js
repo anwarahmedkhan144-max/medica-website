@@ -368,7 +368,7 @@
   if (mag && (M.articles || []).length) {
     var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
     mag.innerHTML = M.articles.slice(0, 3).map(function (a, i) {
-      return '<a class="rh-art' + (i === 0 ? " rh-art--lead" : "") + ' reveal" style="--d:' + (i * 0.1).toFixed(2) + 's" href="' + esc(a.href) + '" target="_blank" rel="noopener">' +
+      return '<a class="rh-art' + (i === 0 ? " rh-art--lead" : "") + ' reveal" style="--d:' + (i * 0.1).toFixed(2) + 's" href="' + esc(a.href) + '"' + (/^https?:/.test(a.href) ? ' target="_blank" rel="noopener"' : '') + '>' +
         '<span class="rh-art__img">' + (a.img ? '<img src="' + esc(a.img) + '" alt="' + esc(a.alt || "") + '" loading="lazy" width="900" height="600">' : "") + "</span>" +
         '<span class="rh-art__body"><span class="rh-art__cat">' + esc(a.cat) + "</span>" +
         '<span class="rh-art__title">' + esc(a.title) + "</span>" +

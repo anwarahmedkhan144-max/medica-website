@@ -530,7 +530,7 @@ window.mscNoCaptions = function (f) {
       // data-articles="feature": one large lead article + two side cards (styles in custom.css); default: 3 equal cards
       const feature = el.dataset.articles === 'feature';
       el.classList.add(feature ? 'articles-feature' : 'cards-3');
-      el.innerHTML = M.articles.map((a, i) => `<a class="article${a.img ? ' article--img' : ''} reveal" style="--d:${i * .1}s" href="${a.href}" target="_blank" rel="noopener">${a.img ? `<span class="article__img"><img src="${a.img}" alt="${a.alt || ''}" loading="lazy" width="900" height="600"></span>` : ''}<span class="tag tag--plasma" style="align-self:flex-start">${a.cat}</span><h3 class="h3">${a.title}</h3><p>${a.text}</p><span class="link">Read article ${ICON.right}</span>${feature ? `<span class="article__go" aria-hidden="true">${ICON.right}</span>` : ''}</a>`).join('');
+      el.innerHTML = M.articles.map((a, i) => `<a class="article${a.img ? ' article--img' : ''} reveal" style="--d:${i * .1}s" href="${a.href}"${/^https?:/.test(a.href) ? ' target="_blank" rel="noopener"' : ''}>${a.img ? `<span class="article__img"><img src="${a.img}" alt="${a.alt || ''}" loading="lazy" width="900" height="600"></span>` : ''}<span class="tag tag--plasma" style="align-self:flex-start">${a.cat}</span><h3 class="h3">${a.title}</h3><p>${a.text}</p><span class="link">Read article ${ICON.right}</span>${feature ? `<span class="article__go" aria-hidden="true">${ICON.right}</span>` : ''}</a>`).join('');
     });
     $$('[data-therapies]').forEach(el => {
       el.classList.add('therapy-grid');

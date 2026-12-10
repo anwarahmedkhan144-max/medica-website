@@ -11,7 +11,8 @@
     "assets/css/clinics.css",
     "assets/css/bodymap.css",
     "assets/css/chat.css",
-    "assets/css/custom.css"
+    "assets/css/custom.css",
+    "assets/css/home-booking.css"
   ],
   "preload": [
     "assets/img/hero-poster.webp"
@@ -36,6 +37,10 @@
     {
       "src": "assets/js/chat.js",
       "defer": false
+    },
+    {
+      "src": "assets/js/home-booking.js",
+      "defer": true
     }
   ]
 }
