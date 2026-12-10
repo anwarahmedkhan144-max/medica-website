@@ -1,0 +1,12 @@
+knee-bones.glb — real human knee bones from a CT scan of a full leg
+
+Source: NIH 3D (National Institutes of Health 3D Print Exchange), creator "SquareL"
+  Human femur              https://3d.nih.gov/entries/3DPX-000168
+  Human tibia and fibula   https://3d.nih.gov/entries/3DPX-000169
+  Human patella            https://3d.nih.gov/entries/3DPX-000170
+Licence: Public Domain — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)
+  No attribution required; commercial use allowed.
+
+Changes: the three "repaired for printing" GLB files were merged (they share one CT coordinate system, units mm),
+per-corner normals removed, vertices welded, simplified to ~35% with meshoptimizer and meshopt-compressed
+(6.8 MB -> 109 KB). For illustration only; not for clinical or diagnostic use.

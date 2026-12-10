@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treatments &amp; conditions — Medica Stem Cells</title>
+  <meta name="description" content="Non-surgical regenerative treatment for knee, hip, shoulder, elbow, hand, foot and back conditions, including PRP therapy.">
+  
+  
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b2a45">
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/menu.css"><link rel="stylesheet" href="assets/css/clinics.css"><link rel="stylesheet" href="assets/css/bodymap.css"><link rel="stylesheet" href="assets/css/chat.css"><link rel="stylesheet" href="assets/css/custom.css"><link rel="stylesheet" href="assets/css/treatments-motion.css">
+  <noscript><style>[data-glass3d] :is(.msc-knee__glassimg, .cd-tear__still, .cd-mfn__still) { opacity: 1 !important; }</style></noscript>
+</head>
+<body data-page="treatments" class="tr-page">
+  <div id="files-missing" style="display:none;position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b2a45;color:#fff;font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:40px 24px">
+    <div style="max-width:580px;margin:8vh auto">
+      <h1 style="font-size:28px;line-height:1.2;margin:0 0 14px">Please unzip the folder first</h1>
+      <p style="margin:0 0 14px">This page can't find its design files (the <b>assets</b> folder). This happens when a page is opened from <b>inside the zip file</b>, or when the assets folder was not uploaded.</p>
+      <ol style="margin:0 0 14px;padding-left:22px">
+        <li><b>Windows:</b> right-click the zip file &rarr; <b>Extract All&hellip;</b> &rarr; <b>Extract</b>.<br><b>Mac:</b> double-click the zip file.</li>
+        <li>Open the new <b>medica-website</b> folder and double-click <b>index.html</b>.</li>
+      </ol>
+      <p style="margin:0;font-size:14px;opacity:.7">Keep the .html pages and the assets folder together in the same folder.</p>
+    </div>
+  </div>
+  <script>if (!getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()) document.getElementById('files-missing').style.display = 'block';</script>
+  <header data-site-header></header>
+  <main>
+        <!-- HERO: copy on the left; an orbit of the seven areas we treat around a living cell, with a same-day timeline card; a ticker of every condition along the bottom -->
+    <section class="page-hero on-dark tr-hero">
+      <div class="tr-hero__fx" aria-hidden="true"><canvas data-cells></canvas><div class="tr-aurora"><i></i><i></i><i></i></div><div class="tr-hero__grid-lines"></div></div>
+      <div class="container tr-hero__grid">
+        <div class="tr-hero__copy">
+          <nav class="crumbs fade-in" style="--d:.1s" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Treatments</span></nav>
+          <span class="tr-kicker fade-in" style="--d:.15s"><i aria-hidden="true"></i>What we treat</span>
+          <h1 class="h1 tr-title"><span class="line"><span style="--i:0">Same-day treatment,</span></span><span class="line"><span style="--i:1"><em>no operating theatre.</em></span></span></h1>
+          <p class="lead fade-in" style="--d:.7s">Orthobiologic treatments are walk-in, walk-out procedures performed under local anaesthesia, with a much shorter recovery time than surgery. Choose an area to see what we treat.</p>
+          <div class="tr-hero__cta fade-in" style="--d:.85s">
+            <a class="tr-btn tr-btn--blue" href="#conditions">Explore conditions<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+            <a class="tr-btn tr-btn--glass" href="book-appointment.html">Book a consultation<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <ul class="tr-facts fade-in" style="--d:1s">
+            <li><b><span data-tr-count="7">7</span></b><span>areas of the body</span></li>
+            <li><b><span data-tr-count="30">30</span></b><span>conditions we assess</span></li>
+            <li><b>Local</b><span>anaesthesia only</span></li>
+          </ul>
+        </div>
+
+        <div class="tr-orbit fade-in" style="--d:.35s" data-tr-orbit>
+          <div class="tr-orbit__map">
+            <span class="tr-orbit__ring tr-orbit__ring--a" aria-hidden="true"></span>
+            <span class="tr-orbit__ring tr-orbit__ring--b" aria-hidden="true"></span>
+            <span class="tr-orbit__ring tr-orbit__ring--c" aria-hidden="true"></span>
+            <span class="tr-orbit__sweep" aria-hidden="true"></span>
+            <svg class="tr-orbit__beam" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tr-beam-g" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="50" y2="4" data-tr-beam-g><stop offset="0" stop-color="#7fd3f7" stop-opacity="0"/><stop offset="1" stop-color="#7fd3f7"/></linearGradient></defs><line x1="50" y1="50" x2="50" y2="4" stroke="url(#tr-beam-g)" stroke-width=".5" data-tr-beam/></svg>
+            <div class="tr-orbit__core" aria-hidden="true">
+              <svg class="tr-cell" viewBox="0 0 400 400">
+                <defs>
+                  <radialGradient id="tr-cell-body" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#bfe8fb" stop-opacity=".7"/><stop offset=".55" stop-color="#4cc0f2" stop-opacity=".34"/><stop offset="1" stop-color="#008ecf" stop-opacity=".06"/></radialGradient>
+                  <radialGradient id="tr-cell-nuc" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#7fd3f7"/><stop offset="1" stop-color="#008ecf"/></radialGradient>
+                  <filter id="tr-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <path class="tr-cell__body" fill="url(#tr-cell-body)" stroke="#7fd3f7" stroke-width="2.5" stroke-opacity=".9"
+                  d="M200 62c62 0 132 38 136 116 4 74-52 156-130 158-80 2-142-60-142-132 0-80 66-142 136-142z">
+                  <animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+                    values="M200 62c62 0 132 38 136 116 4 74-52 156-130 158-80 2-142-60-142-132 0-80 66-142 136-142z;
+                            M206 70c70 4 126 52 124 120-2 76-62 144-134 140-76-4-136-66-130-138 6-74 70-126 140-122z;
+                            M194 58c66-4 140 46 138 122-2 70-58 152-136 150-76-2-136-68-134-140 2-78 64-128 132-132z;
+                            M200 62c62 0 132 38 136 116 4 74-52 156-130 158-80 2-142-60-142-132 0-80 66-142 136-142z"/>
+                </path>
+                <g class="tr-cell__orgs" fill="#7fd3f7">
+                  <circle cx="130" cy="150" r="7" opacity=".7"/><circle cx="270" cy="250" r="9" opacity=".6"/><circle cx="150" cy="270" r="5" opacity=".8"/>
+                  <circle cx="280" cy="140" r="6" opacity=".7"/><circle cx="215" cy="300" r="4" opacity=".9"/><circle cx="110" cy="215" r="4" opacity=".8"/>
+                </g>
+                <circle class="tr-cell__nuc" cx="205" cy="198" r="46" fill="url(#tr-cell-nuc)" filter="url(#tr-glow)"/>
+                <circle cx="190" cy="186" r="9" fill="#fff" opacity=".7"/>
+              </svg>
+              <span class="tr-orbit__scan"></span>
+            </div>
+            <div class="tr-orbit__read" aria-live="polite"><small>Now viewing</small><b data-tr-oname>Knee</b><span data-tr-ocount>conditions</span></div>
+            <nav class="tr-orbit__nodes" data-tr-nodes aria-label="Areas we treat"></nav>
+          </div>
+          <div class="tr-day" data-tr-day>
+            <div class="tr-day__top"><span>Your treatment day</span><b>Same day</b></div>
+            <ol>
+              <li><i></i>Arrive at the clinic</li>
+              <li><i></i>Local anaesthetic</li>
+              <li><i></i>Treatment with your own cells</li>
+              <li><i></i>Walk out and go home</li>
+            </ol>
+            <div class="tr-day__bar"><i data-tr-daybar></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="tr-ticker" data-tr-ticker aria-label="Conditions we treat"></div>
+    </section>
+
+    <section class="section section--ink on-dark" style="padding-top:clamp(64px, 7vw, 100px)">
+      <div class="container"><div data-bodymap></div></div>
+    </section>
+
+    <!-- CONDITIONS BY AREA: a pinned photo stage that wipes between areas as each block is reached -->
+    <section class="section tr-areas-sec" id="conditions">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:20px">
+          <div class="reveal"><span class="eyebrow">Conditions by area</span><h2 class="h2">Every plan is <em>built around you.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">Our doctors assess each patient individually before recommending appropriate options. Not every treatment is suitable for every person or available at every clinic.</p>
+        </div>
+        <nav class="tr-anav reveal" aria-label="Jump to an area" data-tr-anav></nav>
+        <div class="tr-areas" data-tr-areas></div>
+      </div>
+    </section>
+
+    <!-- THERAPIES: two featured core treatments with motion graphics, then the wider care cards -->
+    <section class="section section--ink on-dark tr-ther-sec" id="therapies">
+      <div class="tr-ther-sec__fx" aria-hidden="true"><i></i><i></i></div>
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">What we offer</span><h2 class="h2">Therapies that work <em>with your body.</em></h2></div>
+          <div class="section-head__aside reveal" style="--d:.1s"><p class="lead">Your consultant decides which line of therapy, or combination, is most suited to your case.</p><a class="link" href="approach.html">How treatment works</a></div>
+        </div>
+        <div class="tr-core" data-tr-core></div>
+        <div class="tr-more" data-tr-more></div>
+      </div>
+    </section>
+
+    <!-- SPORTS: layered photo with floating chips, ticks and a two-step recovery strip -->
+    <section class="section tr-sport-sec" id="sport">
+      <div class="container tr-sport">
+        <div class="tr-sport__media reveal" data-tr-sport>
+          <span class="tr-sport__back" aria-hidden="true"></span>
+          <div class="tr-sport__img"><img src="assets/img/life-golf.webp" alt="A man finishing a golf swing at sunrise" loading="lazy" decoding="async" width="1400" height="1738"></div>
+          <span class="tr-float tr-float--a"><i aria-hidden="true"></i>Tendons, ligaments &amp; muscles</span>
+          <span class="tr-float tr-float--b"><b>No</b>surgical lay-off</span>
+        </div>
+        <div class="tr-sport__copy reveal" style="--d:.1s">
+          <span class="eyebrow">Sports injuries</span>
+          <h2 class="h2">Back in the game, <em>sooner.</em></h2>
+          <p class="lead">Athletes and active people choose regenerative treatment to avoid the long lay-off that follows surgery.</p>
+          <div class="tr-back" data-tr-back>
+            <div class="tr-back__step"><small>Desk work</small><b>Immediately</b></div>
+            <div class="tr-back__track" aria-hidden="true"><i></i><span></span></div>
+            <div class="tr-back__step"><small>Build activity back up</small><b>After two weeks</b></div>
+          </div>
+          <p class="tr-back__note">Most patients return to desk work immediately and build activity back up after two weeks.</p>
+          <ul class="tr-ticks">
+            <li>Tendon, ligament and muscle injuries</li>
+            <li>Guided rehabilitation with chartered physiotherapists</li>
+            <li>Recovery plans built around your sport</li>
+          </ul>
+          <div class="tr-sport__btns">
+            <a class="tr-btn tr-btn--blue" href="book-appointment.html">Book an assessment<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="tr-link" href="sports-injury-treatment.html">Sports injury treatment<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" style="padding-bottom:0">
+      <div class="cta-band on-dark">
+        <img src="assets/img/cells-poster.webp" alt="" loading="lazy">
+        <video data-src="assets/video/cells.mp4" data-lazy muted loop playsinline preload="none" aria-hidden="true"></video>
+        <div class="cta-band__inner">
+          <span class="eyebrow reveal">Not sure where to start?</span>
+          <h2 class="display reveal" style="--d:.1s">Find out if it's <em>right for you.</em></h2>
+          <div class="cta-band__actions reveal" style="--d:.2s">
+            <a class="btn btn--plasma" href="index.html#candidate">Take the 1-minute check</a>
+            <a class="btn btn--ghost" href="book-appointment.html">Book a consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer data-site-footer></footer>
+  <script>window.MEDICA_WP = { static: true };</script>
+  
+  <script src="assets/js/data.js" defer></script><script src="assets/js/site.js" defer></script><script src="assets/js/menu.js" defer></script><script src="assets/js/clinics.js" defer></script><script src="assets/js/chat.js" defer></script><script src="assets/js/treatments-motion.js" defer></script>
+  
+</body></html>

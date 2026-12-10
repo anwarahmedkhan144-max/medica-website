@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results — patient stories, videos, podcasts &amp; research | Medica Stem Cells</title>
+  <meta name="description" content="Read, watch and listen to patients treated at Medica Stem Cells, and see the research behind our non-surgical regenerative treatments.">
+  
+  
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b2a45">
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/menu.css"><link rel="stylesheet" href="assets/css/clinics.css"><link rel="stylesheet" href="assets/css/bodymap.css"><link rel="stylesheet" href="assets/css/chat.css"><link rel="stylesheet" href="assets/css/custom.css"><link rel="stylesheet" href="assets/css/results-motion.css"><link rel="stylesheet" href="assets/css/results-hub.css">
+  <noscript><style>[data-glass3d] :is(.msc-knee__glassimg, .cd-tear__still, .cd-mfn__still) { opacity: 1 !important; }</style></noscript>
+</head>
+<body data-page="results" class="rs-page rh-page">
+  <div id="files-missing" style="display:none;position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b2a45;color:#fff;font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;padding:40px 24px">
+    <div style="max-width:580px;margin:8vh auto">
+      <h1 style="font-size:28px;line-height:1.2;margin:0 0 14px">Please unzip the folder first</h1>
+      <p style="margin:0 0 14px">This page can't find its design files (the <b>assets</b> folder). This happens when a page is opened from <b>inside the zip file</b>, or when the assets folder was not uploaded.</p>
+      <ol style="margin:0 0 14px;padding-left:22px">
+        <li><b>Windows:</b> right-click the zip file &rarr; <b>Extract All&hellip;</b> &rarr; <b>Extract</b>.<br><b>Mac:</b> double-click the zip file.</li>
+        <li>Open the new <b>medica-website</b> folder and double-click <b>index.html</b>.</li>
+      </ol>
+      <p style="margin:0;font-size:14px;opacity:.7">Keep the .html pages and the assets folder together in the same folder.</p>
+    </div>
+  </div>
+  <script>if (!getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()) document.getElementById('files-missing').style.display = 'block';</script>
+  <header data-site-header></header>
+  <main>
+        <!-- RESULTS LANDING PAGE (hub). New sections use the rh- prefix: styles assets/css/results-hub.css, behaviour assets/js/results-hub.js.
+         Content comes from the same data as the three testimonial pages: MEDICA_WRITTEN (testimonials.js), MEDICA_VIDEOS (video-data.js)
+         and MEDICA_PODCASTS (podcast-data.js). -->
+
+    <!-- HERO: copy on the left; on the right a fanned deck of three media cards (a written story, a video, a podcast) that shuffles -->
+    <section class="rh-hero on-dark">
+      <span class="rh-hero__aura rh-hero__aura--a" aria-hidden="true"></span><span class="rh-hero__aura rh-hero__aura--b" aria-hidden="true"></span>
+      <span class="rh-hero__rings" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="container">
+        <div class="rh-hero__grid">
+          <div class="rh-hero__copy">
+            <nav class="crumbs fade-in" style="--d:.1s" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Results</span></nav>
+            <span class="eyebrow fade-in" style="--d:.15s">Results</span>
+            <h1 class="h1"><span class="line"><span style="--i:0">Real people.</span></span><span class="line"><span style="--i:1"><em>Real results.</em></span></span></h1>
+            <p class="lead fade-in" style="--d:.7s">Hear it from the people we have treated. Read their stories, watch them on camera or listen to longer conversations, then see the research behind the treatments.</p>
+            <div class="rh-hero__cta fade-in" style="--d:.85s">
+              <a class="btn btn--plasma" href="#stories">Start exploring <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+              <a class="link" href="#research">See the research</a>
+            </div>
+          </div>
+          <div class="rh-deck fade-in" style="--d:.45s" data-rh-deck></div>
+        </div>
+        <dl class="rh-ribbon fade-in" style="--d:1s">
+          <div><dt>Patients treated</dt><dd><span data-count="6000">6,000</span><sup>+</sup></dd></div>
+          <div><dt>Written stories</dt><dd><span data-count="136" data-rh-n="written">136</span></dd></div>
+          <div><dt>Video stories</dt><dd><span data-count="188" data-rh-n="videos">188</span></dd></div>
+          <div><dt>Podcast episodes</dt><dd><span data-count="29" data-rh-n="podcasts">29</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- QUOTE BAND: two rows of short patient quotes drifting in opposite directions (the same quotes are in the list below) -->
+    <section class="rs-band on-dark" aria-label="Short patient quotes">
+      <div data-rs-marquee aria-hidden="true"></div>
+    </section>
+
+    <section class="section rs-stories" id="stories" data-rs-stories>
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">Written testimonials</span><h2 class="h2">In their <em>own words.</em></h2></div>
+          <div class="section-head__aside reveal" style="--d:.1s"><p class="lead">Unedited feedback from patients treated at our clinics. Individual results vary and cannot be guaranteed.</p><a class="link" href="video-testimonials.html">Watch video testimonials</a></div>
+        </div>
+        <div data-testimonials><!-- all written testimonials from medicastemcells.com, rendered by assets/js/testimonials.js --></div>
+      </div>
+    </section>
+
+    <!-- VIDEO TESTIMONIALS: a 3D carousel. The front video is large, the others turn away behind it; a blurred copy of the
+         front thumbnail lights the background. Built by results-hub.js from MEDICA_VIDEOS. -->
+    <section class="section rh-cine on-dark" id="videos">
+      <span class="rh-cine__amb" data-rh-cineamb aria-hidden="true"></span>
+      <div class="container">
+        <div class="rh-head">
+          <div class="reveal"><span class="eyebrow">Video testimonials</span><h2 class="h2">See it <em>in their faces.</em></h2></div>
+          <div class="rh-head__side reveal" style="--d:.1s">
+            <div class="rh-nav"><button type="button" class="rh-nav__btn rh-nav__btn--dark" data-rh-cprev aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="rh-nav__btn rh-nav__btn--dark" data-rh-cnext aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+            <a class="link" href="video-testimonials.html">Browse all <span data-rh-n="videos">188</span> videos</a>
+          </div>
+        </div>
+      </div>
+      <div class="rh-cine__stage reveal" data-rh-cine aria-roledescription="carousel" aria-label="Video testimonials"></div>
+      <div class="container">
+        <div class="rh-cine__foot">
+          <p class="rh-cine__cap" data-rh-cinecap aria-live="polite"></p>
+          <div class="rh-cine__dots" data-rh-cinedots aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PODCAST TESTIMONIALS: episode cards with full covers, a light border that sweeps round on hover and live sound bars.
+         Built by results-hub.js from MEDICA_PODCASTS. -->
+    <section class="section rh-air" id="podcasts">
+      <svg class="rh-air__wave" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 C 120 40 240 160 360 100 S 600 40 720 100 960 160 1080 100 1320 40 1440 100"/><path d="M0 110 C 140 170 260 50 380 110 S 620 170 740 110 980 50 1100 110 1340 170 1440 110"/></svg>
+      <div class="container">
+        <div class="rh-head">
+          <div class="reveal"><span class="eyebrow">Podcast testimonials</span><h2 class="h2">Pull up a chair <em>and listen.</em></h2></div>
+          <div class="rh-head__side reveal" style="--d:.1s"><a class="link" href="podcast-testimonials.html">All <span data-rh-n="podcasts">29</span> episodes</a></div>
+        </div>
+        <div class="rh-eps" data-rh-eps></div>
+      </div>
+    </section>
+
+    <!-- WHAT PATIENTS REPORT: framed photo with a turning light edge; the four changes as glass tiles with small looping icons -->
+    <section class="section section--ink on-dark rs-given">
+      <span class="rs-given__aura" aria-hidden="true"></span>
+      <div class="container">
+        <div class="split split--tall">
+          <div class="rs-given__media">
+            <div class="img-reveal"><img src="assets/img/life-walking.webp" alt="Three older women walking together along a sunny park path" loading="lazy" width="1100" height="1650" style="object-position:50% 62%"><!-- photo: Nensi Patel on Unsplash (Unsplash License) --></div>
+            <span class="rs-given__badge" aria-hidden="true"><i></i>Everyday life</span>
+          </div>
+          <div class="reveal stack">
+            <span class="eyebrow">What patients report</span>
+            <h2 class="h2">Small things, <em>given back.</em></h2>
+            <p class="lead">Most patients experience reduced pain and improved mobility over time. These are the changes they mention most often.</p>
+            <ul class="rs-tiles">
+              <li class="rs-tile" style="--i:0"><span class="rs-tile__ico rs-tile__ico--sleep" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="moon" d="M24 8.5a12 12 0 1 0 8 19.6A10 10 0 0 1 24 8.5z"/><text class="z z1" x="27" y="15">z</text><text class="z z2" x="31" y="10">z</text></svg></span>Sleeping through the night on the affected side</li>
+              <li class="rs-tile" style="--i:1"><span class="rs-tile__ico rs-tile__ico--pill" aria-hidden="true"><svg viewBox="0 0 40 40"><g class="pill"><rect x="9" y="15" width="22" height="10" rx="5"/><path d="M20 15v10"/></g><path class="cross" d="M8 32L32 8"/></svg></span>Fewer painkillers, or none at all</li>
+              <li class="rs-tile" style="--i:2"><span class="rs-tile__ico rs-tile__ico--car" aria-hidden="true"><svg viewBox="0 0 40 40"><g class="car"><path d="M7 25v-4l3-6h20l3 6v4z"/><circle cx="13" cy="26" r="3"/><circle cx="27" cy="26" r="3"/></g><path class="road" d="M4 33h32"/></svg></span>Getting in and out of the car with ease</li>
+              <li class="rs-tile" style="--i:3"><span class="rs-tile__ico rs-tile__ico--stairs" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 32h8v-7h8v-7h8v-7h4"/><circle class="step" cx="10" cy="28" r="2.4"/></svg></span>Walking further, climbing stairs, returning to hobbies</li>
+            </ul>
+            <a class="btn btn--plasma" href="book-appointment.html" style="margin-top:20px">Book a consultation <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH: the publications as cover cards (built by assets/js/results-motion.js from MEDICA.publications) -->
+    <section class="section rs-research" id="research">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">Our studies &amp; results</span><h2 class="h2">The research <em>behind the care.</em></h2></div>
+          <p class="lead reveal" style="--d:.1s">Regenerative treatments have been used in clinical practice for degenerative knees, hips and shoulders for many years. Our doctors contribute their own reviews and studies.</p>
+        </div>
+        <div class="rs-pubcount reveal" data-rs-pubcount></div>
+        <div class="rs-pubs" data-rs-pubs></div>
+        <p class="small reveal" style="margin-top:26px">Further clinical trials on regenerative therapies are widely published and openly available, for example on PubMed.</p>
+        <p class="reveal" style="margin-top:18px"><a class="btn btn--plasma" href="publications.html">See all publications</a></p>
+      </div>
+    </section>
+
+    <section class="section section--tight section--sand rs-articles">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="eyebrow">Insights &amp; updates</span><h2 class="h2">Keep <em>reading.</em></h2></div>
+        </div>
+        <div data-articles></div>
+      </div>
+    </section>
+
+    <!-- player used by the video and podcast previews -->
+    <div class="rh-box" data-rh-box hidden role="dialog" aria-modal="true" aria-label="Patient testimonial player">
+      <div class="rh-box__scrim" data-rh-close></div>
+      <div class="rh-box__panel">
+        <button type="button" class="rh-box__close" data-rh-close aria-label="Close the player"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="rh-box__media" data-rh-media></div>
+        <p class="rh-box__cap" data-rh-cap></p>
+      </div>
+    </div>
+
+
+  </main>
+  <footer data-site-footer></footer>
+  <script>window.MEDICA_WP = { static: true };</script>
+  
+  <script src="assets/js/data.js" defer></script><script src="assets/js/site.js" defer></script><script src="assets/js/menu.js" defer></script><script src="assets/js/clinics.js" defer></script><script src="assets/js/chat.js" defer></script><script src="assets/js/testimonials.js" defer></script><script src="assets/js/video-data.js" defer></script><script src="assets/js/podcast-data.js" defer></script><script src="assets/js/results-motion.js" defer></script><script src="assets/js/results-hub.js" defer></script>
+  
+</body></html>

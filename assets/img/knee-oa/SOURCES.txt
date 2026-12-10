@@ -1,0 +1,65 @@
+﻿Photos used on knee-arthritis-osteoarthritis.html
+All from Unsplash under the Unsplash License (free for commercial use, no permission or credit required):
+https://unsplash.com/license
+Downloaded 2026-11-26, cropped and converted to .webp. Originals kept in .claude\stock\knee-oa\.
+
+hero.webp              https://unsplash.com/photos/man-in-yellow-and-black-stripe-polo-shirt-and-brown-pants-sitting-on-concrete-pathway-during-gRx3TEuruyA
+anatomy.webp           https://unsplash.com/photos/a-woman-sitting-on-a-bed-with-her-legs-crossed-dzhlKUgyI3M
+story.webp             https://unsplash.com/photos/man-and-woman-walking-on-road-during-daytime-PpZasS086os
+move.webp              https://unsplash.com/photos/a-woman-riding-a-bike-down-a-sidewalk-Qi7sA3FshFE
+wear-h.webp            https://unsplash.com/photos/woman-sitting-on-seashore-jeEedhJXoR0
+wear-w.webp            https://unsplash.com/photos/anatomical-view-of-human-leg-muscles-and-bones-BqJ2f1utdC8
+rice-rest.webp         https://unsplash.com/photos/a-person-sitting-in-a-chair-f-U6iHYUzO8
+rice-ice.webp          https://unsplash.com/photos/a-person-holding-a-watch-GBgIPXTOeh4
+rice-compression.webp  https://unsplash.com/photos/a-person-wearing-a-striped-shirt-Ea9npW5Q_GA
+rice-elevation.webp    https://unsplash.com/photos/patient-rests-on-a-bed-with-legs-in-bandages-2M1oM2bAcxo
+
+irish-couple.jpg       https://unsplash.com/photos/a-couple-of-people-walking-down-a-sidewalk-FXBpkG38cPM
+                       (listing: "An elderly couple walk along the seafront in Ballycastle, Northern Ireland.")
+
+X-ray style renders (modern theme, added 2026-11-26):
+xr-hero-legs.webp, xr-hero-body.webp  https://unsplash.com/photos/x-ray-of-a-human-skeleton-against-black-background-ygO4wgzG0zQ
+xr-move.webp           https://unsplash.com/photos/x-ray-of-human-feet-against-a-black-background-IhGonjnG148
+xr-card.webp           https://unsplash.com/photos/a-close-up-of-a-purple-object-with-holes-in-it-O_5c1U9-skY
+xr-band.webp           https://unsplash.com/photos/anatomical-view-of-human-leg-muscles-and-bones-BqJ2f1utdC8
+xr-anatomy.webp        https://unsplash.com/photos/a-pencil-drawing-of-a-flower-5sCwmFPQ0VM   (anatomical drawing of the knee joint)
+xr-wear.webp           https://unsplash.com/photos/white-ice-cream-cone-on-white-table-Iq7CXTzBNbQ   (knee joint models)
+Unused, kept for later: hero.webp, anatomy.webp, move.webp, wear-h.webp, wear-w.webp (earlier photo version of this page)
+
+knee-render.webp       own render from the page's 3D model (glass-knee-3d.js, runner.glb + knee-bones.glb, both CC0) - overview image since 2026-11-27
+
+knee-pain-beach.jpg    https://www.pexels.com/photo/tired-elderly-man-on-the-beach-sand-holding-his-leg-8638039/
+                       (Pexels License: free for commercial use, no credit required; 4:5 crop + warm grade; original in .claude\stock\knee-oa\) - overview image since 2026-11-27
+
+knee-models.jpg        https://unsplash.com/photos/white-ice-cream-cone-on-white-table-Iq7CXTzBNbQ (cropped to the three natural knee models; the metal-implant model is left out) - Wears over time card since 2026-11-27
+
+knee-models-stages.webp  supplied by the site owner (four knee models, healthy to worn) - Wears over time card since 2026-11-27
+
+../physio-knee.jpg     https://www.pexels.com/photo/physiotherapist-holding-patients-leg-5794025/ (replaced 14797757, kept in .claude\stock\physio-knee.previous.jpg) (Pexels License, free; 4:5 crop) - conventional care section on both knee pages since 2026-11-27
+
+../knee-pain-hands.jpg https://www.pexels.com/photo/man-during-sport-exercise-8084798/ (Pexels License, free; portrait crop + painted red 'pain' glow on the knee) - conventional care panel on both knee pages since 2026-11-27
+
+../articles/ (Keep reading cards, data.js articles, since 2026-11-27; Pexels License, square crops):
+  meniscus-knee-exam.jpg    https://www.pexels.com/photo/patient-sitting-during-examination-8313188/
+  rotator-cuff-swimmer.jpg  https://www.pexels.com/photo/a-woman-in-blue-swim-suit-7224430/
+  chronic-joint-pain.jpg    https://www.pexels.com/photo/elderly-man-pressing-his-thigh-with-both-hands-18851495/
+
+../articles/ now (2026-11-27): meniscus-knee-physio.webp, rotator-cuff-shoulder-pain.webp, chronic-knee-pain-sofa.webp - supplied by the site owner (Pexels picks moved to .claude\stock\articles-previous-*)
+
+../knee-meniscus/ (knee-meniscus-treatment.html, since 2026-11-27):
+  footballer-knee-brace.jpg  Pexels photo 37234920 (Pexels License), cropped to 4:5 for the overview
+  anatomy-3d.webp, anatomy-3d-inside.webp  stills rendered from the site's own 3D knee (assets/js/knee-joint-3d.js)
+  knee-injury-on-pitch.jpg   https://www.pexels.com/photo/injured-athlete-lying-on-grass-field-9517940/ (Pexels License), cropped; overview photo since 2026-11-27 (footballer-knee-brace.jpg kept as a spare)
+  anatomy-tear-3d.webp, anatomy-tear-3d-inside.webp  rendered from the site's own CT knee bones with .claude\qa\plateau-render.html (anatomy figure since 2026-11-30)
+
+../cond/<page>/ (condition pages' own image sets, since 2026-11-30):
+  *-3d.webp  rendered from BodyParts3D bone/muscle models (CC BY-SA 2.1 JP, credit: BodyParts3D, (c) The Database Center for Life Science) with .claude\qa\hip-render.html
+  treatment.jpg (Pexels License): hip-surgery-alternative 19831126, osteoarthritis-treatment 7927756, hip-labrum-tear 5794014, hip-tendon-tears 7298685, hip-bursitis-treatment 5794034
+  treatment.jpg (Pexels License): shoulder-surgery-alternative 30483023, rotator-cuff-tear 6094051, shoulder-labrum-slap-tear 9617052, shoulder-impingement 4506074, frozen-shoulder 5793706, shoulder-arthritis-treatment 7298437; shoulder *-3d.webp rendered with .claude\qa\shoulder-render.html
+  treatment.jpg (Pexels License): elbow-pain-treatment 20860585, tennis-and-golfers-elbow 5067811, elbow-bursitis 8624600, elbow-arthritis-osteoarthritis 8626074; elbow *-3d.webp rendered with .claude\qa\elbow-render.html
+  treatment.jpg (Pexels License): thumb-osteoarthritis 15209694, trigger-thumb-finger 30483047, de-quervains-tenosynovitis 7298388, radial-tenosynovitis 11989314; hand *-3d.webp rendered with .claude\qa\hand-render.html
+  treatment.jpg (Pexels License): plantar-fasciitis 20890282, ankle-ligament-tears 7298413, ankle-tendon-tears 7298418, arthritis-osteoarthritis 20860612; foot *-3d.webp rendered with .claude\qa\foot-render.html
+  treatment.jpg (Pexels License): back-pain-treatment 4506107; back *-3d.webp rendered with .claude\qa\back-render.html
+  treatment.jpg (Pexels License): sports-injury-treatment 7187821, joint-preservation-treatment 40165249; their *-3d.webp rendered with .claude\qa\body-render.html (?scene=leg / ?scene=body)
+  treatment.jpg (Pexels License): acl-injury-treatment-without-surgery 7339493, knee-arthritis-osteoarthritis 30483049; knee *-3d.webp rendered with .claude\qa\body-render.html?scene=knee
+  older-man-knee-pain-beach.jpg  https://www.pexels.com/photo/man-in-red-shirt-and-black-shorts-feeling-pain-in-his-legs-8638045/ (Pexels License), portrait crop; treatment-options arch since 2026-11-30 (original in .claude\stock\pexels-8638045.jpg)
